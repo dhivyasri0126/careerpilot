@@ -1,0 +1,33 @@
+package com.careerpilot.leetcode.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.Instant;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class CodingAssignmentDto {
+    private Long id;
+    private String title;
+    private String description;
+    private String problemUrl;
+    private String difficulty;
+    private String topic;
+    private String targetBatch;
+    private Instant dueDate;
+    private Integer requiredProblemsCount;
+    private String notes;
+    private Long createdByUserId;
+    private String createdByName;
+    private Instant createdAt;
+    private Instant updatedAt;
+
+    private long assignedCount;
+    private long completedCount;
+    private long pendingReviewCount;
+}

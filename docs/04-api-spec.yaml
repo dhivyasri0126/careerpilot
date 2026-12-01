@@ -1,0 +1,663 @@
+openapi: 3.1.1
+info:
+  title: CareerPilot API
+  version: 0.1.0
+  description: Machine-readable HTTP API contract for CareerPilot. This document is
+    the API source of truth. The initial compatibility baseline documents the existing
+    authentication endpoints without silently changing their paths, role names, or
+    successful response shapes. New domain resources are added only after their contracts
+    are approved. Target future resource APIs use /api/v1, while the existing /api/auth/*
+    endpoints remain compatibility-sensitive until a deliberate migration is approved.
+  license:
+    name: Proprietary
+servers:
+- url: /
+  description: Relative API base URL; environment supplies the host.
+tags:
+- name: Authentication
+  description: Existing authentication compatibility contract.
+- name: Test
+  description: Temporary development verification endpoint.
+- name: Learning Resources
+  description: Shared learning links for students and staff-managed resource catalog.
+paths:
+  /api/auth/register:
+    post:
+      tags:
+      - Authentication
+      summary: Register a student
+      description: Existing compatibility endpoint. The current implementation creates
+        a student account and returns a plain-text success message. Do not change
+        the path, request field names, or successful response media type without an
+        explicit migration.
+      operationId: registerStudent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+            examples:
+              student:
+                summary: Student registration
+                value:
+                  name: Student Name
+                  email: student@example.com
+                  password: password
+      responses:
+        '200':
+          description: Student registered successfully.
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: Student registered successfully
+        '400':
+          description: Validation failure or invalid request. Exact current error
+            body is implementation-defined until the error contract is migrated.
+        '409':
+          description: Email already exists, if mapped to conflict by the implementation.
+  /api/auth/login:
+    post:
+      tags:
+      - Authentication
+      summary: Authenticate a user
+      description: Existing compatibility endpoint. Successful responses contain token,
+        email, and role. The current role values are STUDENT, STAFF, and SUPER_ADMIN.
+        The response shape must not be changed silently.
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            examples:
+              student:
+                summary: Student login
+                value:
+                  email: student@example.com
+                  password: password
+      responses:
+        '200':
+          description: Authentication succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+              examples:
+                student:
+                  value:
+                    token: eyJhbGciOi...
+                    email: student@example.com
+                    role: STUDENT
+        '401':
+          description: Authentication failed.
+  /api/test/protected:
+    get:
+      tags:
+      - Test
+      summary: Verify protected access
+      description: Temporary development endpoint used to verify authenticated access.
+        It is not part of the product API and must be removed or deliberately reclassified
+        before production.
+      operationId: protectedTest
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Authenticated request accepted.
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: Authenticated user is not permitted.
+  /api/v1/students/leetcode/profile:
+    get:
+      tags:
+      - LeetCode Progress
+      summary: Get the authenticated student's LeetCode profile
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: The student's submitted public profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentLeetCodeProfile'
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The authenticated user is not a student.
+    post:
+      tags:
+      - LeetCode Progress
+      summary: Submit or update the student's public LeetCode profile URL
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - leetcodeUrl
+              properties:
+                leetcodeUrl:
+                  type: string
+                  format: uri
+                  pattern: '^https://(www\.)?leetcode\.com/(u/)?[A-Za-z0-9_\-\.]+/?$'
+      responses:
+        '200':
+          description: Profile URL saved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentLeetCodeProfile'
+        '400':
+          description: The profile URL is invalid.
+        '401':
+          description: Authentication is missing or invalid.
+  /api/v1/students/leetcode/snapshots:
+    get:
+      tags:
+      - LeetCode Progress
+      summary: List the authenticated student's LeetCode progress snapshots
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Snapshots ordered from newest to oldest.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LeetCodeProgressSnapshot'
+        '401':
+          description: Authentication is missing or invalid.
+  /api/v1/students/leetcode/sync:
+    post:
+      tags:
+      - LeetCode Progress
+      summary: Refresh public LeetCode statistics for the authenticated student
+      description: Fetches publicly available solved counts and contest rating from
+        LeetCode, then records an AUTOMATED progress snapshot. No LeetCode credentials
+        are collected or stored. Refresh is initiated by the student.
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Statistics were fetched and saved as a progress snapshot.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeetCodeProgressSnapshot'
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The authenticated user is not a student.
+        '404':
+          description: No profile is submitted or public statistics are unavailable.
+        '502':
+          description: LeetCode returned an invalid or inconsistent response.
+        '503':
+          description: LeetCode could not be reached or did not return profile data.
+  /api/v1/learning/catalog:
+    get:
+      tags:
+      - Learning Resources
+      summary: Read the shared learning catalog
+      description: Returns categories, topics, and resource links for authenticated users.
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: The categorized learning resource catalog.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningCatalog'
+        '401':
+          description: Authentication is missing or invalid.
+  /api/v1/staff/learning-resources:
+    post:
+      tags:
+      - Learning Resources
+      summary: Publish a learning resource link
+      description: Staff may create links in any topic. Students have read-only access.
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LearningResourceRequest'
+      responses:
+        '201':
+          description: The link was published.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningResource'
+        '400':
+          description: The request or HTTPS URL is invalid.
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The authenticated user is not Staff or Super Admin.
+  /api/v1/staff/learning-resources/{resourceId}:
+    parameters:
+    - name: resourceId
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+    put:
+      tags:
+      - Learning Resources
+      summary: Update a learning resource link
+      description: Staff may update links they created; Super Admin may update any link.
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LearningResourceRequest'
+      responses:
+        '200':
+          description: The link was updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningResource'
+        '400':
+          description: The request or HTTPS URL is invalid.
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The user cannot manage this link.
+        '404':
+          description: The resource was not found.
+    delete:
+      tags:
+      - Learning Resources
+      summary: Remove a learning resource link
+      description: Staff may remove links they created; Super Admin may remove any link.
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: The link was removed.
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The user cannot manage this link.
+        '404':
+          description: The resource was not found.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Bearer access token. The existing compatibility implementation
+        uses JWT. Token lifecycle, claims, rotation, revocation, and refresh strategy
+        are defined in the security specification.
+  schemas:
+    RegisterRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - name
+      - email
+      - password
+      properties:
+        name:
+          type: string
+          minLength: 1
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 1
+          writeOnly: true
+    LoginRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      - password
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 1
+          writeOnly: true
+    AuthResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - token
+      - email
+      - role
+      properties:
+        token:
+          type: string
+          description: Existing JWT access token.
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum:
+          - STUDENT
+          - STAFF
+          - SUPER_ADMIN
+    StudentLeetCodeProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          nullable: true
+        studentId:
+          type: integer
+          format: int64
+        userId:
+          type: integer
+          format: int64
+        studentName:
+          type: string
+          nullable: true
+        studentEmail:
+          type: string
+          format: email
+          nullable: true
+        leetcodeUrl:
+          type: string
+          format: uri
+          nullable: true
+        leetcodeUsername:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum:
+          - NOT_SUBMITTED
+          - SUBMITTED
+          - VERIFIED
+          - NEEDS_CORRECTION
+        staffFeedback:
+          type: string
+          nullable: true
+        verifiedByName:
+          type: string
+          nullable: true
+        verifiedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+          nullable: true
+        updatedAt:
+          type: string
+          format: date-time
+          nullable: true
+    LeetCodeProgressSnapshot:
+      type: object
+      required:
+      - studentId
+      - easySolved
+      - mediumSolved
+      - hardSolved
+      - totalSolved
+      - source
+      - snapshotDate
+      properties:
+        id:
+          type: integer
+          format: int64
+        studentId:
+          type: integer
+          format: int64
+        studentName:
+          type: string
+          nullable: true
+        easySolved:
+          type: integer
+          minimum: 0
+        mediumSolved:
+          type: integer
+          minimum: 0
+        hardSolved:
+          type: integer
+          minimum: 0
+        totalSolved:
+          type: integer
+          minimum: 0
+        contestRating:
+          type: number
+          nullable: true
+        targetProblems:
+          type: integer
+          minimum: 0
+        source:
+          type: string
+          enum:
+          - MANUAL
+          - AUTOMATED
+          - STUDENT_SUBMITTED
+        recordedByName:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        snapshotDate:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+          nullable: true
+        diffEasy:
+          type: integer
+          nullable: true
+        diffMedium:
+          type: integer
+          nullable: true
+        diffHard:
+          type: integer
+          nullable: true
+        diffTotal:
+          type: integer
+          nullable: true
+    LearningCatalog:
+      type: object
+      required:
+      - categories
+      properties:
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningCategory'
+    LearningCategory:
+      type: object
+      required:
+      - id
+      - name
+      - slug
+      - topics
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+          nullable: true
+        iconName:
+          type: string
+          nullable: true
+        topics:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningTopic'
+    LearningTopic:
+      type: object
+      required:
+      - id
+      - name
+      - slug
+      - resources
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+          nullable: true
+        resources:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningResource'
+    LearningResourceRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - topicId
+      - title
+      - resourceType
+      - url
+      - sourceName
+      properties:
+        topicId:
+          type: integer
+          format: int64
+          exclusiveMinimum: 0
+        title:
+          type: string
+          maxLength: 255
+        resourceType:
+          type: string
+          enum:
+          - LINK
+          - VIDEO
+          - PDF
+          - NOTE
+        url:
+          type: string
+          format: uri
+          pattern: '^https://'
+          maxLength: 1000
+        sourceName:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 2000
+          nullable: true
+    LearningResource:
+      allOf:
+      - $ref: '#/components/schemas/LearningResourceRequest'
+      - type: object
+        required:
+        - id
+        - topicName
+        - categoryName
+        - external
+        properties:
+          id:
+            type: integer
+            format: int64
+          topicName:
+            type: string
+          categoryName:
+            type: string
+          external:
+            type: boolean
+          createdByUserId:
+            type: integer
+            format: int64
+            nullable: true
+          createdAt:
+            type: string
+            format: date-time
+            nullable: true
+    ProblemDetails:
+      type: object
+      description: Target standard error representation for new/modernized APIs, based
+        on RFC 9457. It is not declared as the current error representation of the
+        legacy authentication endpoints until implementation is migrated.
+      required:
+      - type
+      - title
+      - status
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 100
+          maximum: 599
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri-reference
+x-careerpilot:
+  documentId: CP-DOC-04
+  status: baseline-with-implemented-leetcode-progress-api
+  contractPolicy:
+    existingCompatibilityEndpoints:
+    - /api/auth/register
+    - /api/auth/login
+    - /api/test/protected
+    - /api/v1/students/leetcode/profile
+    - /api/v1/students/leetcode/snapshots
+    - /api/v1/students/leetcode/sync
+    futureResourceBasePath: /api/v1
+    futureResourceStyle: noun-oriented resources with explicit authorization
+    legacyMigration: No silent path or response-shape changes.
+  plannedResourceAreas:
+  - student-profile
+  - companies
+  - resumes
+  - skill-gap
+  - learning
+  - interviews
+  - progress
+  - staff
+  - reports
+  - super-admin
+  standards:
+    openapi: 3.1.1
+    problemDetails: RFC 9457
+    bearerToken: RFC 6750
+    jwtBestPractices: RFC 8725

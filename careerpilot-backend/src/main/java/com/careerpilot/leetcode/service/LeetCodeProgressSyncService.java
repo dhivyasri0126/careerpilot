@@ -1,0 +1,26 @@
+package com.careerpilot.leetcode.service;
+
+import com.careerpilot.leetcode.dto.LeetCodeProgressSnapshotDto;
+import com.careerpilot.leetcode.repository.StudentLeetCodeProfileRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+@RequiredArgsConstructor
+public class LeetCodeProgressSyncService {
+
+    private final StudentLeetCodeProfileRepository profileRepository;
+    private final LeetCodePublicProfileClient publicProfileClient;
+    private final LeetCodeProgressSnapshotService snapshotService;
+
+    public LeetCodeProgressSnapshotDto syncStudentProgress(Long userId) {
+        String username = profileRepository.findLeetcodeUsernameByStudentUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Submit a LeetCode profile URL before syncing progress."));
+
+        return snapshotService.recordPublicProfileSync(userId, publicProfileClient.fetch(username));
+    }
+}
