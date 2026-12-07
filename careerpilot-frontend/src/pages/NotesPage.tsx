@@ -20,6 +20,7 @@ import {
   Video,
 } from 'lucide-react';
 import { apiClient } from '../api/client';
+import { StudentStudyMaterialsSection } from '../components/materials/StudentStudyMaterialsSection';
 import type { LearningCatalog, LearningResource } from '../types/learning';
 
 function getErrorMessage(error: unknown): string {
@@ -136,6 +137,7 @@ export const NotesPage: React.FC = () => {
 
   return (
     <div className="study-page">
+      <StudentStudyMaterialsSection />
       <section className="study-hero">
         <div className="study-hero-art" aria-hidden="true">
           <div className="study-stack">

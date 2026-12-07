@@ -3,6 +3,7 @@ import axios from 'axios';
 import { BookOpen, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react';
 import { apiClient } from '../api/client';
 import { StaffLayout } from '../components/StaffLayout';
+import { StaffStudyMaterialsSection } from '../components/materials/StaffStudyMaterialsSection';
 import { useAuth } from '../context/AuthContext';
 import type {
   LearningCatalog,
@@ -136,6 +137,7 @@ export const StaffNotes: React.FC = () => {
   return (
     <StaffLayout>
       <div style={{ maxWidth: '1120px', margin: '0 auto', color: 'var(--color-neutral-900, #18181B)' }}>
+        <StaffStudyMaterialsSection />
         <header style={{ marginBottom: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
             <div
