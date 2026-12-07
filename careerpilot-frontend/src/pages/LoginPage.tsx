@@ -6,10 +6,11 @@ import { useAuth } from '../context/AuthContext';
 import { apiClient } from '../api/client';
 import { loginSchema, type LoginFormValues } from '../validations';
 import { FormField, Input } from '../components/ui/FormField';
-import { GraduationCap, TrendingUp, ShieldCheck, Code2, Sparkles } from 'lucide-react';
+import { GraduationCap, TrendingUp, ShieldCheck, Code2, Sparkles, Eye, EyeOff } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
   const [serverError, setServerError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -54,7 +55,7 @@ export const LoginPage: React.FC = () => {
         alignItems: 'center',
         justifyContent: 'center',
         padding: 'clamp(1rem, 3vw, 2.5rem)',
-        background: 'linear-gradient(135deg, #EEF2FF 0%, #F4F5FB 50%, #EDE9FE 100%)',
+        background: 'linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 50%, #ECFEFF 100%)',
       }}
     >
       <div
@@ -67,14 +68,14 @@ export const LoginPage: React.FC = () => {
           backgroundColor: '#FFFFFF',
           borderRadius: '20px',
           overflow: 'hidden',
-          boxShadow: '0 20px 45px rgba(30, 27, 75, 0.12)',
-          border: '1px solid #E6E8F0',
+          boxShadow: '0 20px 45px rgba(2, 132, 199, 0.12)',
+          border: '1px solid #BAE6FD',
         }}
       >
         {/* Left Brand & Welcome Panel (Matches Reference Screen 1) */}
         <div
           style={{
-            background: 'linear-gradient(155deg, #EEF2FF 0%, #E0E7FF 45%, #DDD6FE 100%)',
+            background: 'linear-gradient(155deg, #E0F2FE 0%, #BAE6FD 45%, #CFFAFE 100%)',
             padding: 'clamp(2rem, 4vw, 3rem)',
             display: 'flex',
             flexDirection: 'column',
@@ -89,20 +90,20 @@ export const LoginPage: React.FC = () => {
                   width: '44px',
                   height: '44px',
                   borderRadius: '12px',
-                  background: 'linear-gradient(135deg, #5B4FE9 0%, #7C3AED 100%)',
+                  background: 'linear-gradient(135deg, #0284C7 0%, #06B6D4 100%)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 6px 16px rgba(91, 79, 233, 0.35)',
+                  boxShadow: '0 6px 16px rgba(2, 132, 199, 0.35)',
                 }}
               >
                 <GraduationCap size={24} color="#FFFFFF" />
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: '1.25rem', color: '#1E1B4B', letterSpacing: '-0.02em' }}>
-                  CareerPilot <span style={{ color: '#5B4FE9' }}>AI</span>
+                <div style={{ fontWeight: 800, fontSize: '1.25rem', color: '#0F172A', letterSpacing: '-0.02em' }}>
+                  CareerPilot <span style={{ color: '#0284C7' }}>AI</span>
                 </div>
-                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#4338CA' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#0369A1' }}>
                   Empower · Prepare · Achieve
                 </div>
               </div>
@@ -112,7 +113,7 @@ export const LoginPage: React.FC = () => {
               style={{
                 fontSize: 'clamp(1.625rem, 2.5vw, 2rem)',
                 fontWeight: 800,
-                color: '#1E1B4B',
+                color: '#0F172A',
                 margin: '0 0 0.75rem 0',
                 lineHeight: 1.2,
               }}
@@ -135,8 +136,8 @@ export const LoginPage: React.FC = () => {
                 border: '1px solid rgba(255, 255, 255, 0.9)',
               }}
             >
-              <Code2 size={18} color="#5B4FE9" style={{ marginBottom: '0.35rem' }} />
-              <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#1E1B4B' }}>LeetCode Tracker</div>
+              <Code2 size={18} color="#0284C7" style={{ marginBottom: '0.35rem' }} />
+              <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#0F172A' }}>LeetCode Tracker</div>
               <div style={{ fontSize: '0.72rem', color: '#64748B' }}>Live sync & snapshots</div>
             </div>
             <div
@@ -148,13 +149,13 @@ export const LoginPage: React.FC = () => {
                 border: '1px solid rgba(255, 255, 255, 0.9)',
               }}
             >
-              <TrendingUp size={18} color="#059669" style={{ marginBottom: '0.35rem' }} />
-              <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#1E1B4B' }}>Readiness Analytics</div>
+              <TrendingUp size={18} color="#0891B2" style={{ marginBottom: '0.35rem' }} />
+              <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#0F172A' }}>Readiness Analytics</div>
               <div style={{ fontSize: '0.72rem', color: '#64748B' }}>Role-based insights</div>
             </div>
           </div>
 
-          <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: '#4338CA', fontWeight: 600 }}>
+          <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: '#0369A1', fontWeight: 600 }}>
             <ShieldCheck size={15} />
             <span>Protected by Role-Based JWT Security</span>
           </div>
@@ -163,11 +164,11 @@ export const LoginPage: React.FC = () => {
         {/* Right Form Panel */}
         <div style={{ padding: 'clamp(2rem, 4vw, 3rem)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <div style={{ marginBottom: '1.75rem' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', padding: '0.25rem 0.625rem', borderRadius: '999px', backgroundColor: '#EEF2FF', color: '#4F46E5', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.75rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', padding: '0.25rem 0.625rem', borderRadius: '999px', backgroundColor: '#E0F2FE', color: '#0369A1', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.75rem' }}>
               <Sparkles size={13} />
               <span>Unified Portal Sign In</span>
             </div>
-            <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#1E1B4B', margin: '0 0 0.375rem 0' }}>
+            <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.375rem 0' }}>
               Sign In
             </h1>
             <p style={{ margin: 0, color: '#64748B', fontSize: '0.875rem' }}>
@@ -216,14 +217,38 @@ export const LoginPage: React.FC = () => {
               requiredIndicator
               error={errors.password?.message}
             >
-              <Input
-                id="login-password"
-                type="password"
-                placeholder="Enter your password"
-                autoComplete="current-password"
-                hasError={!!errors.password}
-                {...register('password')}
-              />
+              <div style={{ position: 'relative' }}>
+                <Input
+                  id="login-password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  hasError={!!errors.password}
+                  style={{ paddingRight: '2.75rem' }}
+                  {...register('password')}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  style={{
+                    position: 'absolute',
+                    right: '0.75rem',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'none',
+                    border: 'none',
+                    padding: '0.25rem',
+                    cursor: 'pointer',
+                    color: '#64748B',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </FormField>
 
             <button
@@ -237,13 +262,13 @@ export const LoginPage: React.FC = () => {
                 fontSize: '0.9375rem',
                 fontWeight: 600,
                 background: isSubmitting
-                  ? '#A5B4FC'
-                  : 'linear-gradient(135deg, #5B4FE9 0%, #7C3AED 100%)',
+                  ? '#7DD3FC'
+                  : 'linear-gradient(135deg, #0284C7 0%, #06B6D4 100%)',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: '10px',
                 cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                boxShadow: '0 6px 16px rgba(91, 79, 233, 0.28)',
+                boxShadow: '0 6px 16px rgba(2, 132, 199, 0.28)',
               }}
             >
               {isSubmitting ? 'Signing In...' : 'Sign In'}
@@ -252,7 +277,7 @@ export const LoginPage: React.FC = () => {
 
           <p style={{ marginTop: '1.5rem', textAlign: 'center', fontSize: '0.875rem', color: '#64748B' }}>
             New student to CareerPilot?{' '}
-            <Link to="/register" style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none' }}>
+            <Link to="/register" style={{ color: '#0284C7', fontWeight: 600, textDecoration: 'none' }}>
               Create an account
             </Link>
           </p>

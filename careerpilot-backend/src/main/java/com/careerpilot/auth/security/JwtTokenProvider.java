@@ -96,6 +96,16 @@ public class JwtTokenProvider {
         return claims.get("userId", Long.class);
     }
 
+    public boolean isRefreshToken(String token) {
+        Claims claims = Jwts.parser()
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+
+        return "refresh".equals(claims.get("type", String.class));
+    }
+
     public boolean validateToken(String token) {
         try {
             Jwts.parser()

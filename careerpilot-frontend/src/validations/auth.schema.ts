@@ -28,9 +28,6 @@ export const registerSchema = z.object({
     .min(1, 'Password is required')
     .min(6, 'Password must be at least 6 characters')
     .max(100, 'Password cannot exceed 100 characters'),
-  role: z.enum(['STUDENT', 'STAFF'], {
-    message: 'Please select a valid account role',
-  }),
 });
 
 export type RegisterFormValues = z.infer<typeof registerSchema>;

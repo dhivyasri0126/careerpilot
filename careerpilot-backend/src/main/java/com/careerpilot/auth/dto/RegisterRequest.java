@@ -1,3 +1,4 @@
+
 package com.careerpilot.auth.dto;
 
 import jakarta.validation.constraints.Email;
@@ -24,6 +25,4 @@ public class RegisterRequest {
     @NotBlank(message = "Password is required")
     @Size(min = 6, message = "Password must be at least 6 characters")
     private String password;
-
-    private String role; // STUDENT, STAFF, or SUPER_ADMIN (Defaults to STUDENT if empty)
 }
