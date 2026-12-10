@@ -8,5 +8,6 @@ public record LeetCodePublicProfileStats(
         int mediumSolved,
         int hardSolved,
         int totalSolved,
+        int totalSubmissions,
         BigDecimal contestRating) {
 }

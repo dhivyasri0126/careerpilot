@@ -20,6 +20,7 @@ public class LeetCodeProgressSnapshotDto {
     private Integer mediumSolved;
     private Integer hardSolved;
     private Integer totalSolved;
+    private Integer totalSubmissions;
     private BigDecimal contestRating;
     private Integer targetProblems;
     private String source; // MANUAL, AUTOMATED, STUDENT_SUBMITTED
