@@ -5,6 +5,7 @@ export interface StudyMaterial {
   title: string;
   description: string | null;
   category: string;
+  materialType: StudyMaterialType;
   tags: string[];
   fileName: string;
   fileType: string;
@@ -16,10 +17,13 @@ export interface StudyMaterial {
   updatedAt: string;
 }
 
+export type StudyMaterialType = 'NOTES' | 'TUTORIAL' | 'PRACTICE_SET' | 'REFERENCE';
+
 export interface UpdateStudyMaterialPayload {
   title: string;
   description?: string;
   category: string;
+  materialType?: StudyMaterialType;
   tags?: string;
   published?: boolean;
 }
@@ -62,14 +66,22 @@ export const deleteStaffMaterial = async (id: number): Promise<void> => {
 
 export const fetchStudentMaterials = async (
   q?: string,
-  category?: string
+  category?: string,
+  materialType?: StudyMaterialType
 ): Promise<StudyMaterial[]> => {
   const res = await apiClient.get<StudyMaterial[]>('/student/materials', {
     params: {
       q: q?.trim() || undefined,
       category: category?.trim() || undefined,
+      type: materialType || undefined,
     },
   });
+  return res.data;
+};
+
+export const fetchMaterialFile = async (id: number, isStaff = false): Promise<Blob> => {
+  const endpoint = isStaff ? `/staff/materials/${id}/download` : `/student/materials/${id}/download`;
+  const res = await apiClient.get<Blob>(endpoint, { responseType: 'blob' });
   return res.data;
 };
 
@@ -78,14 +90,13 @@ export const downloadMaterial = async (
   fileName: string,
   isStaff = false
 ): Promise<void> => {
-  const endpoint = isStaff ? `/staff/materials/${id}/download` : `/student/materials/${id}/download`;
-  const res = await apiClient.get(endpoint, { responseType: 'blob' });
-  const blobUrl = window.URL.createObjectURL(new Blob([res.data]));
+  const blob = await fetchMaterialFile(id, isStaff);
+  const blobUrl = window.URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = blobUrl;
   link.setAttribute('download', fileName);
   document.body.appendChild(link);
   link.click();
   link.remove();
-  window.URL.revokeObjectURL(blobUrl);
+  window.setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1000);
 };

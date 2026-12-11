@@ -10,6 +10,13 @@ We do not ask for a long text entry in the prompt. We use A/B only for decisions
 
 Recent implementation prompts:
 
+- `fe-auth-001-navy-auth-pages.md` — align login and registration colors with the dashboard navy palette.
+- `fix-001-resolve-workspace-error.md` — diagnose and resolve the reported workspace error.
+- `fe-student-006-study-materials-publish-flow.md` — complete the staff-to-student study materials workflow.
+- `fe-student-005-persistent-student-navigation.md` — keep student navigation visible while scrolling.
+- `leetcode-005-student-progress-contrast.md` — improve contrast for student LeetCode progress.
+- `leetcode-004-refresh-error-recovery.md` — actionable recovery feedback for LeetCode refresh errors.
+- `leetcode-003-staff-daily-activity-tracking.md` — staff LeetCode refresh and daily activity.
 - `fe-student-003-notes-resource-catalog.md` — student Notes and staff-published learning links.
 - `leetcode-002-sync-public-profile-progress.md` — sync public LeetCode progress.
 - `fe-staff-002-student-sidebar-and-student-discovery.md` — student sidebar and staff student discovery.

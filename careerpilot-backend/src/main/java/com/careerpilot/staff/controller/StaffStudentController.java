@@ -89,6 +89,28 @@ public class StaffStudentController {
         return ResponseEntity.ok(staffService.getProgressSnapshots(user.getId(), isSuperAdmin, studentId));
     }
 
+    @PostMapping("/{studentId}/leetcode/refresh")
+    public ResponseEntity<StaffLeetCodeRefreshResponse> refreshStudentLeetCode(
+            Authentication authentication,
+            @PathVariable Long studentId) {
+        User user = getUserFromAuth(authentication);
+        boolean isSuperAdmin = isSuperAdmin(user);
+
+        return ResponseEntity.ok(
+                staffService.refreshStudentLeetCodeProgress(user.getId(), isSuperAdmin, studentId));
+    }
+
+    @GetMapping("/{studentId}/leetcode/activity")
+    public ResponseEntity<List<LeetCodeSubmissionActivityDto>> getStudentLeetCodeActivity(
+            Authentication authentication,
+            @PathVariable Long studentId) {
+        User user = getUserFromAuth(authentication);
+        boolean isSuperAdmin = isSuperAdmin(user);
+
+        return ResponseEntity.ok(
+                staffService.getStudentLeetCodeActivity(user.getId(), isSuperAdmin, studentId));
+    }
+
     private User getUserFromAuth(Authentication authentication) {
         return userRepository.findByEmail(authentication.getName())
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));

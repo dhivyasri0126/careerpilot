@@ -16,6 +16,7 @@ public class StudyMaterialDto {
     private String title;
     private String description;
     private String category;
+    private String materialType;
     private List<String> tags;
     private String fileName;
     private String fileType;
@@ -39,6 +40,7 @@ public class StudyMaterialDto {
                 .title(m.getTitle())
                 .description(m.getDescription())
                 .category(m.getCategory())
+                .materialType(m.getMaterialType())
                 .tags(tagList)
                 .fileName(m.getFileName())
                 .fileType(m.getFileType())

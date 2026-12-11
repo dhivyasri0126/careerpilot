@@ -1,15 +1,34 @@
 import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { apiClient } from '../api/client';
-import type { StaffStudentSummary, LeetCodeProgressSnapshot } from '../types/staff';
+import type {
+  LeetCodeProgressSnapshot,
+  LeetCodeSubmissionActivity,
+  StaffLeetCodeRefreshResponse,
+  StaffStudentSummary,
+} from '../types/staff';
 import { StaffLayout } from '../components/StaffLayout';
-import { ExternalLink, Search, Code2, Target, TrendingUp, ArrowUpRight, AlertCircle } from 'lucide-react';
+import { LeetCodeDailyActivityChart } from '../components/LeetCodeDailyActivityChart';
+import { ExternalLink, Search, Code2, Target, TrendingUp, ArrowUpRight, AlertCircle, RefreshCw, Activity } from 'lucide-react';
 
 export const LeetCodeTracking: React.FC = () => {
   const [students, setStudents] = useState<StaffStudentSummary[]>([]);
   const [selectedStudentId, setSelectedStudentId] = useState<number | null>(null);
-  const [snapshots, setSnapshots] = useState<LeetCodeProgressSnapshot[]>([]);
-  const [loadingSnapshots, setLoadingSnapshots] = useState(false);
+  const [snapshotState, setSnapshotState] = useState<{
+    studentId: number;
+    snapshots: LeetCodeProgressSnapshot[];
+    loading: boolean;
+  } | null>(null);
+  const [activityState, setActivityState] = useState<{
+    studentId: number;
+    submissions: LeetCodeSubmissionActivity[];
+    loading: boolean;
+    error: string | null;
+  } | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const [refreshError, setRefreshError] = useState<string | null>(null);
+  const [refreshSuccess, setRefreshSuccess] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -47,32 +66,6 @@ export const LeetCodeTracking: React.FC = () => {
     };
   }, []);
 
-  useEffect(() => {
-    if (!selectedStudentId) return;
-    let ignore = false;
-    const loadSnapshots = async () => {
-      try {
-        setLoadingSnapshots(true);
-        const res = await apiClient.get<LeetCodeProgressSnapshot[]>(`/staff/students/${selectedStudentId}/snapshots`);
-        if (!ignore) {
-          setSnapshots(res.data);
-        }
-      } catch {
-        if (!ignore) {
-          setSnapshots([]);
-        }
-      } finally {
-        if (!ignore) {
-          setLoadingSnapshots(false);
-        }
-      }
-    };
-    loadSnapshots();
-    return () => {
-      ignore = true;
-    };
-  }, [selectedStudentId]);
-
   const filteredStudents = students.filter((s) => {
     if (targetFilter === 'met' && !s.meetingTarget) return false;
     if (targetFilter === 'unmet' && s.meetingTarget) return false;
@@ -89,6 +82,100 @@ export const LeetCodeTracking: React.FC = () => {
     students.find((s) => s.studentId === selectedStudentId) ||
     filteredStudents[0] ||
     null;
+  const activeStudentId = selectedStudent?.studentId ?? null;
+
+  useEffect(() => {
+    if (!activeStudentId) return;
+
+    let ignore = false;
+    const loadStudentProgress = async () => {
+      const [snapshotsResult, activityResult] = await Promise.allSettled([
+        apiClient.get<LeetCodeProgressSnapshot[]>(`/staff/students/${activeStudentId}/snapshots`),
+        apiClient.get<LeetCodeSubmissionActivity[]>(`/staff/students/${activeStudentId}/leetcode/activity`),
+      ]);
+
+      if (ignore) return;
+
+      setSnapshotState({
+        studentId: activeStudentId,
+        snapshots: snapshotsResult.status === 'fulfilled' ? snapshotsResult.value.data : [],
+        loading: false,
+      });
+      setActivityState({
+        studentId: activeStudentId,
+        submissions: activityResult.status === 'fulfilled' ? activityResult.value.data : [],
+        loading: false,
+        error: activityResult.status === 'rejected'
+          ? 'Recent activity could not be loaded. Use Refresh LeetCode Status to retry.'
+          : null,
+      });
+    };
+
+    loadStudentProgress();
+    return () => {
+      ignore = true;
+    };
+  }, [activeStudentId]);
+
+  const snapshots = snapshotState?.studentId === activeStudentId ? snapshotState.snapshots : [];
+  const loadingSnapshots = activeStudentId !== null
+    && (snapshotState?.studentId !== activeStudentId || snapshotState?.loading === true);
+  const activity = activityState?.studentId === activeStudentId ? activityState.submissions : [];
+  const loadingActivity = activeStudentId !== null
+    && (activityState?.studentId !== activeStudentId || activityState?.loading === true);
+  const activityError = activityState?.studentId === activeStudentId ? activityState.error : null;
+
+  const handleRefreshLeetCodeStatus = async () => {
+    if (!selectedStudent) return;
+
+    setRefreshing(true);
+    setRefreshError(null);
+    setRefreshSuccess(null);
+    try {
+      const response = await apiClient.post<StaffLeetCodeRefreshResponse>(
+        `/staff/students/${selectedStudent.studentId}/leetcode/refresh`,
+      );
+      const { snapshot, recentActivity } = response.data;
+
+      setStudents((current) => current.map((student) => (
+        student.studentId === selectedStudent.studentId
+          ? {
+              ...student,
+              easySolved: snapshot.easySolved,
+              mediumSolved: snapshot.mediumSolved,
+              hardSolved: snapshot.hardSolved,
+              totalSolved: snapshot.totalSolved,
+              totalSubmissions: snapshot.totalSubmissions,
+              contestRating: snapshot.contestRating,
+              lastSnapshotDate: snapshot.snapshotDate,
+              lastSnapshotSource: snapshot.source,
+              meetingTarget: Boolean(student.targetProblems && snapshot.totalSolved >= student.targetProblems),
+            }
+          : student
+      )));
+      setSnapshotState((current) => ({
+        studentId: selectedStudent.studentId,
+        snapshots: [
+          snapshot,
+          ...(current?.studentId === selectedStudent.studentId ? current.snapshots : [])
+            .filter((item) => item.id !== snapshot.id),
+        ],
+        loading: false,
+      }));
+      setActivityState({
+        studentId: selectedStudent.studentId,
+        submissions: recentActivity,
+        loading: false,
+        error: null,
+      });
+      setRefreshSuccess(`LeetCode status refreshed for ${selectedStudent.name}.`);
+    } catch (err: unknown) {
+      console.error('Failed to refresh student LeetCode status', err);
+      setRefreshError(getApiErrorMessage(err, 'Could not refresh this LeetCode profile. Please retry.'));
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   // Chronological snapshots for chart
   const chartSnapshots = [...snapshots].reverse().slice(-8);
@@ -268,7 +355,47 @@ export const LeetCodeTracking: React.FC = () => {
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <div style={{ width: '100%', color: 'var(--color-neutral-500, #71717A)', fontSize: '0.75rem', textAlign: 'right' }}>
+                      Last updated: {selectedStudent.lastSnapshotDate
+                        ? new Date(selectedStudent.lastSnapshotDate).toLocaleString()
+                        : 'Not refreshed yet'}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleRefreshLeetCodeStatus}
+                      disabled={refreshing || !selectedStudent.leetcodeUsername}
+                      aria-busy={refreshing}
+                      title={selectedStudent.leetcodeUsername
+                        ? 'Fetch the latest public LeetCode profile and recent submissions'
+                        : 'This student has not linked a LeetCode username'}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '0.375rem',
+                        minHeight: '44px',
+                        padding: '0.5rem 0.875rem',
+                        border: '1px solid var(--color-primary-600, #1D4ED8)',
+                        borderRadius: 'var(--radius-md, 6px)',
+                        backgroundColor: refreshing || !selectedStudent.leetcodeUsername
+                          ? 'var(--color-primary-100, #D9E6FF)'
+                          : 'var(--color-primary-600, #1D4ED8)',
+                        color: refreshing || !selectedStudent.leetcodeUsername
+                          ? 'var(--color-primary-700, #1E40AF)'
+                          : 'var(--surface-card, #FFFFFF)',
+                        fontSize: '0.8125rem',
+                        fontWeight: 600,
+                        cursor: refreshing || !selectedStudent.leetcodeUsername ? 'not-allowed' : 'pointer',
+                      }}
+                    >
+                      <RefreshCw
+                        size={15}
+                        aria-hidden="true"
+                        className={refreshing ? 'cp-refreshing-icon' : undefined}
+                      />
+                      {refreshing ? 'Refreshing…' : 'Refresh LeetCode Status'}
+                    </button>
                     {selectedStudent.leetcodeUrl && (
                       <a
                         href={selectedStudent.leetcodeUrl}
@@ -313,13 +440,39 @@ export const LeetCodeTracking: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 4 Difficulty Stat Cards (Matches Reference Screen 5) */}
+                {refreshError && (
+                  <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1rem', border: '1px solid var(--color-danger-100, #FEE2E2)', borderRadius: 'var(--radius-md, 6px)', backgroundColor: 'var(--color-danger-50, #FEF2F2)', color: 'var(--color-danger-700, #B91C1C)', fontSize: '0.8125rem' }}>
+                    <AlertCircle size={16} />
+                    <span>{refreshError}</span>
+                  </div>
+                )}
+                {refreshSuccess && (
+                  <div role="status" aria-live="polite" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1rem', border: '1px solid var(--color-success-100, #D1FAE5)', borderRadius: 'var(--radius-md, 6px)', backgroundColor: 'var(--color-success-50, #ECFDF5)', color: 'var(--color-success-700, #047857)', fontSize: '0.8125rem' }}>
+                    <Activity size={16} />
+                    <span>{refreshSuccess}</span>
+                  </div>
+                )}
+                {!selectedStudent.leetcodeUsername && (
+                  <div role="status" style={{ padding: '0.75rem 1rem', borderRadius: 'var(--radius-md, 6px)', backgroundColor: 'var(--surface-app-bg, #F8FAFC)', color: 'var(--color-neutral-600, #52525B)', fontSize: '0.8125rem' }}>
+                    This student has not linked a public LeetCode profile yet. Ask them to submit their username before refreshing.
+                  </div>
+                )}
+
+                {/* Current public LeetCode statistics */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1rem' }}>
                   <MetricBox label="Total Solved" value={selectedStudent.totalSolved || 0} color="#5B4FE9" bg="#EEF2FF" icon={<Code2 size={18} color="#5B4FE9" />} />
                   <MetricBox label="Easy" value={selectedStudent.easySolved || 0} color="#059669" bg="#ECFDF5" icon={<TrendingUp size={18} color="#059669" />} />
                   <MetricBox label="Medium" value={selectedStudent.mediumSolved || 0} color="#D97706" bg="#FFFBEB" icon={<Target size={18} color="#D97706" />} />
                   <MetricBox label="Hard" value={selectedStudent.hardSolved || 0} color="#DC2626" bg="#FEF2F2" icon={<Target size={18} color="#DC2626" />} />
+                  <MetricBox label="Total Submissions" value={selectedStudent.totalSubmissions ?? 'Unavailable'} color="var(--color-neutral-800, #27272A)" bg="var(--surface-app-bg, #F8FAFC)" icon={<Activity size={18} color="var(--color-neutral-700, #3F3F46)" />} />
+                  <MetricBox label="Contest Rating" value={selectedStudent.contestRating != null ? selectedStudent.contestRating.toFixed(1) : 'Unavailable'} color="var(--color-neutral-800, #27272A)" bg="var(--surface-app-bg, #F8FAFC)" icon={<Target size={18} color="var(--color-neutral-700, #3F3F46)" />} />
                 </div>
+
+                <LeetCodeDailyActivityChart
+                  submissions={activity}
+                  loading={loadingActivity}
+                  error={activityError}
+                />
 
                 {/* Progress Over Time Chart */}
                 <div
@@ -380,6 +533,17 @@ export const LeetCodeTracking: React.FC = () => {
       </div>
 
       <style>{`
+        @keyframes cp-refresh-spin {
+          to { transform: rotate(360deg); }
+        }
+        .cp-refreshing-icon {
+          animation: cp-refresh-spin 1s linear infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .cp-refreshing-icon {
+            animation: none;
+          }
+        }
         @media (max-width: 900px) {
           .cp-lc-split-grid {
             grid-template-columns: 1fr !important;
@@ -390,7 +554,7 @@ export const LeetCodeTracking: React.FC = () => {
   );
 };
 
-const MetricBox: React.FC<{ label: string; value: number; color: string; bg: string; icon: React.ReactNode }> = ({ label, value, color, bg, icon }) => (
+const MetricBox: React.FC<{ label: string; value: React.ReactNode; color: string; bg: string; icon: React.ReactNode }> = ({ label, value, color, bg, icon }) => (
   <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E6E8F0', borderRadius: '14px', padding: '1rem', boxShadow: '0 2px 8px rgba(30,27,75,0.03)' }}>
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
       <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B' }}>{label}</span>
@@ -410,3 +574,31 @@ const filterPill = (active: boolean): React.CSSProperties => ({
   fontWeight: 600,
   cursor: 'pointer',
 });
+
+function getApiErrorMessage(error: unknown, fallback: string): string {
+  if (axios.isAxiosError<{ message?: unknown; detail?: unknown; title?: unknown } | string>(error)) {
+    const response = error.response;
+    const payload = response?.data;
+    if (typeof payload === 'string' && payload.trim()) return payload;
+    if (payload && typeof payload === 'object') {
+      for (const value of [payload.message, payload.detail, payload.title]) {
+        if (typeof value === 'string' && value.trim()) return value;
+      }
+    }
+
+    if (!response) return 'Could not connect to CareerPilot. Check your connection and retry.';
+    if (response.status === 401) {
+      return 'Your staff session has expired. Sign in again, then retry the refresh.';
+    }
+    if (response.status === 403) {
+      return "You do not have permission to refresh this student's LeetCode profile.";
+    }
+    if (response.status === 404) {
+      return 'The refresh endpoint or linked LeetCode profile was not found. Check that the backend is up to date and the student has a linked profile.';
+    }
+    if (response.status === 502 || response.status === 503) {
+      return 'LeetCode is temporarily unavailable. Please retry in a moment.';
+    }
+  }
+  return fallback;
+}

@@ -28,6 +28,10 @@ public class StudyMaterial {
     @Column(nullable = false, length = 100)
     private String category;
 
+    @Column(name = "material_type", nullable = false, length = 30)
+    @Builder.Default
+    private String materialType = "NOTES";
+
     @Column(length = 500)
     private String tags;
 

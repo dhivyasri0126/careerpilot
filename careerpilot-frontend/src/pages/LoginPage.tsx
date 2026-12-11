@@ -55,7 +55,7 @@ export const LoginPage: React.FC = () => {
         alignItems: 'center',
         justifyContent: 'center',
         padding: 'clamp(1rem, 3vw, 2.5rem)',
-        background: 'linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 50%, #ECFEFF 100%)',
+        background: 'linear-gradient(135deg, #F4F5FB 0%, #EEF2FF 50%, #E0E7FF 100%)',
       }}
     >
       <div
@@ -68,14 +68,14 @@ export const LoginPage: React.FC = () => {
           backgroundColor: '#FFFFFF',
           borderRadius: '20px',
           overflow: 'hidden',
-          boxShadow: '0 20px 45px rgba(2, 132, 199, 0.12)',
-          border: '1px solid #BAE6FD',
+          boxShadow: '0 20px 45px rgba(30, 27, 75, 0.16)',
+          border: '1px solid #E0E7FF',
         }}
       >
         {/* Left Brand & Welcome Panel (Matches Reference Screen 1) */}
         <div
           style={{
-            background: 'linear-gradient(155deg, #E0F2FE 0%, #BAE6FD 45%, #CFFAFE 100%)',
+            background: 'linear-gradient(155deg, #1E1B4B 0%, #272262 55%, #312E81 100%)',
             padding: 'clamp(2rem, 4vw, 3rem)',
             display: 'flex',
             flexDirection: 'column',
@@ -90,7 +90,7 @@ export const LoginPage: React.FC = () => {
                   width: '44px',
                   height: '44px',
                   borderRadius: '12px',
-                  background: 'linear-gradient(135deg, #0284C7 0%, #06B6D4 100%)',
+                  background: 'linear-gradient(135deg, #5B4FE9 0%, #7C3AED 100%)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -100,10 +100,10 @@ export const LoginPage: React.FC = () => {
                 <GraduationCap size={24} color="#FFFFFF" />
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: '1.25rem', color: '#0F172A', letterSpacing: '-0.02em' }}>
-                  CareerPilot <span style={{ color: '#0284C7' }}>AI</span>
+                <div style={{ fontWeight: 800, fontSize: '1.25rem', color: '#FFFFFF', letterSpacing: '-0.02em' }}>
+                  CareerPilot <span style={{ color: '#C7D2FE' }}>AI</span>
                 </div>
-                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#0369A1' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#C7D2FE' }}>
                   Empower · Prepare · Achieve
                 </div>
               </div>
@@ -113,14 +113,14 @@ export const LoginPage: React.FC = () => {
               style={{
                 fontSize: 'clamp(1.625rem, 2.5vw, 2rem)',
                 fontWeight: 800,
-                color: '#0F172A',
+                color: '#FFFFFF',
                 margin: '0 0 0.75rem 0',
                 lineHeight: 1.2,
               }}
             >
               Welcome Back!
             </h2>
-            <p style={{ margin: '0 0 1.75rem 0', fontSize: '0.9375rem', color: '#475569', lineHeight: 1.6 }}>
+            <p style={{ margin: '0 0 1.75rem 0', fontSize: '0.9375rem', color: '#E0E7FF', lineHeight: 1.6 }}>
               Sign in to manage students, track LeetCode progress, analyze resumes, and guide placement success.
             </p>
           </div>
@@ -129,33 +129,33 @@ export const LoginPage: React.FC = () => {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
             <div
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.78)',
+                backgroundColor: 'rgba(255, 255, 255, 0.10)',
                 backdropFilter: 'blur(8px)',
                 borderRadius: '12px',
                 padding: '0.875rem',
-                border: '1px solid rgba(255, 255, 255, 0.9)',
+                border: '1px solid rgba(199, 210, 254, 0.24)',
               }}
             >
-              <Code2 size={18} color="#0284C7" style={{ marginBottom: '0.35rem' }} />
-              <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#0F172A' }}>LeetCode Tracker</div>
-              <div style={{ fontSize: '0.72rem', color: '#64748B' }}>Live sync & snapshots</div>
+              <Code2 size={18} color="#C4B5FD" style={{ marginBottom: '0.35rem' }} />
+              <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#FFFFFF' }}>LeetCode Tracker</div>
+              <div style={{ fontSize: '0.72rem', color: '#E0E7FF' }}>Live sync & snapshots</div>
             </div>
             <div
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.78)',
+                backgroundColor: 'rgba(255, 255, 255, 0.10)',
                 backdropFilter: 'blur(8px)',
                 borderRadius: '12px',
                 padding: '0.875rem',
-                border: '1px solid rgba(255, 255, 255, 0.9)',
+                border: '1px solid rgba(199, 210, 254, 0.24)',
               }}
             >
-              <TrendingUp size={18} color="#0891B2" style={{ marginBottom: '0.35rem' }} />
-              <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#0F172A' }}>Readiness Analytics</div>
-              <div style={{ fontSize: '0.72rem', color: '#64748B' }}>Role-based insights</div>
+              <TrendingUp size={18} color="#C4B5FD" style={{ marginBottom: '0.35rem' }} />
+              <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#FFFFFF' }}>Readiness Analytics</div>
+              <div style={{ fontSize: '0.72rem', color: '#E0E7FF' }}>Role-based insights</div>
             </div>
           </div>
 
-          <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: '#0369A1', fontWeight: 600 }}>
+          <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', color: '#C7D2FE', fontWeight: 600 }}>
             <ShieldCheck size={15} />
             <span>Protected by Role-Based JWT Security</span>
           </div>
@@ -164,7 +164,7 @@ export const LoginPage: React.FC = () => {
         {/* Right Form Panel */}
         <div style={{ padding: 'clamp(2rem, 4vw, 3rem)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <div style={{ marginBottom: '1.75rem' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', padding: '0.25rem 0.625rem', borderRadius: '999px', backgroundColor: '#E0F2FE', color: '#0369A1', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.75rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', padding: '0.25rem 0.625rem', borderRadius: '999px', backgroundColor: '#EEF2FF', color: '#4338CA', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.75rem' }}>
               <Sparkles size={13} />
               <span>Unified Portal Sign In</span>
             </div>
@@ -262,13 +262,13 @@ export const LoginPage: React.FC = () => {
                 fontSize: '0.9375rem',
                 fontWeight: 600,
                 background: isSubmitting
-                  ? '#7DD3FC'
-                  : 'linear-gradient(135deg, #0284C7 0%, #06B6D4 100%)',
+                  ? '#A5B4FC'
+                  : 'linear-gradient(135deg, #1E1B4B 0%, #312E81 100%)',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: '10px',
                 cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                boxShadow: '0 6px 16px rgba(2, 132, 199, 0.28)',
+                boxShadow: '0 6px 16px rgba(30, 27, 75, 0.28)',
               }}
             >
               {isSubmitting ? 'Signing In...' : 'Sign In'}
@@ -277,7 +277,7 @@ export const LoginPage: React.FC = () => {
 
           <p style={{ marginTop: '1.5rem', textAlign: 'center', fontSize: '0.875rem', color: '#64748B' }}>
             New student to CareerPilot?{' '}
-            <Link to="/register" style={{ color: '#0284C7', fontWeight: 600, textDecoration: 'none' }}>
+            <Link to="/register" style={{ color: '#4338CA', fontWeight: 600, textDecoration: 'none' }}>
               Create an account
             </Link>
           </p>

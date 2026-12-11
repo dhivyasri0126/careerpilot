@@ -5,6 +5,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.Instant;
+import java.util.Map;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -26,6 +29,9 @@ class LeetCodePublicProfileClientTest {
                           {"difficulty": "Easy", "count": 12},
                           {"difficulty": "Medium", "count": 8},
                           {"difficulty": "Hard", "count": 3}
+                        ],
+                        "totalSubmissionNum": [
+                          {"difficulty": "All", "submissions": 100}
                         ]
                       }
                     },
@@ -41,7 +47,54 @@ class LeetCodePublicProfileClientTest {
         assertEquals(8, stats.mediumSolved());
         assertEquals(3, stats.hardSolved());
         assertEquals(23, stats.totalSolved());
+        assertEquals(100, stats.totalSubmissions());
         assertEquals("1542.75", stats.contestRating().toPlainString());
+    }
+
+    @Test
+    void parseRecentSubmissions_deduplicatesIdsAndMapsDifficulty() throws Exception {
+        var response = objectMapper.readTree("""
+                {
+                  "data": {
+                    "recentSubmissionList": [
+                      {
+                        "id": "9001",
+                        "title": "Two Sum",
+                        "titleSlug": "two-sum",
+                        "timestamp": "1735689600",
+                        "statusDisplay": "Accepted",
+                        "lang": "java"
+                      },
+                      {
+                        "id": "9001",
+                        "title": "Two Sum",
+                        "titleSlug": "two-sum",
+                        "timestamp": "1735689600",
+                        "statusDisplay": "Accepted",
+                        "lang": "java"
+                      },
+                      {
+                        "id": "9002",
+                        "title": "Add Two Numbers",
+                        "titleSlug": "add-two-numbers",
+                        "timestamp": "1735689700",
+                        "statusDisplay": "Wrong Answer",
+                        "lang": "java"
+                      }
+                    ]
+                  }
+                }
+                """);
+
+        var submissions = client.parseRecentSubmissions(
+                response,
+                Map.of("two-sum", "EASY", "add-two-numbers", "MEDIUM"));
+
+        assertEquals(2, submissions.size());
+        assertEquals("9001", submissions.get(0).submissionId());
+        assertEquals("EASY", submissions.get(0).difficulty());
+        assertEquals("Wrong Answer", submissions.get(1).status());
+        assertEquals(Instant.ofEpochSecond(1735689700), submissions.get(1).submittedAt());
     }
 
     @Test

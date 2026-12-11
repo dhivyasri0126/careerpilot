@@ -103,7 +103,12 @@ export const NotesPage: React.FC = () => {
   const recentResources = [...visibleResources].sort((a, b) =>
     (b.createdAt || '').localeCompare(a.createdAt || '') || b.id - a.id
   ).slice(0, 3);
-  const trendingResource = allResources[0];
+  const trendingResource = useMemo(
+    () => [...allResources].sort((a, b) =>
+      (b.createdAt || '').localeCompare(a.createdAt || '') || b.id - a.id
+    )[0],
+    [allResources]
+  );
 
   const subjectCards = [
     { id: 'all' as const, name: 'All Resources', icon: Grid2X2, tone: 'purple' },
@@ -137,7 +142,13 @@ export const NotesPage: React.FC = () => {
 
   return (
     <div className="study-page">
-      <StudentStudyMaterialsSection />
+      <header className="study-page-heading">
+        <BookOpen size={30} aria-hidden="true" />
+        <div>
+          <h1>Study Materials</h1>
+          <p>Access structured learning resources, notes, and practice material for your preparation.</p>
+        </div>
+      </header>
       <section className="study-hero">
         <div className="study-hero-art" aria-hidden="true">
           <div className="study-stack">
@@ -147,14 +158,40 @@ export const NotesPage: React.FC = () => {
           </div>
         </div>
         <div className="study-hero-copy">
-          <h1>Study Materials</h1>
-          <p>Access curated notes, tutorials and resources to boost your preparation! <span aria-hidden="true">💜</span></p>
+          <h2>Learn · Revise · Practice · Get Placed</h2>
+          <p>Curated study materials for DSA, Aptitude, Core Subjects and more.</p>
+          <a className="study-hero-browse" href="#published-study-materials">Browse Resources <span aria-hidden="true">→</span></a>
         </div>
         <div className="study-hero-quote" aria-label="Motivational quote">
           <span>Learn Today.</span>
           <strong>Lead Tomorrow</strong>
         </div>
         <Rocket className="study-hero-rocket" size={42} aria-hidden="true" />
+      </section>
+
+      <section className="subject-grid" aria-label="Explore subjects">
+        {subjectCards.map(({ id, name, icon: Icon, tone }) => (
+          <button
+            key={name}
+            type="button"
+            className={`subject-card subject-card-${tone}`}
+            onClick={() => selectCategoryByCard(id)}
+          >
+            <span className="subject-card-icon"><Icon size={23} aria-hidden="true" /></span>
+            <span className="subject-card-copy">
+              <strong>{name}</strong>
+              <small>
+                {id === 'dsa' ? 'Data Structures & Algorithms'
+                  : id === 'aptitude' ? 'Quantitative & Logical Reasoning'
+                  : id === 'verbal' ? 'Grammar & Communication'
+                  : id === 'core' ? 'DBMS, OS, CN, etc.'
+                  : id === 'others' ? 'General Resources'
+                  : 'Browse every resource'}
+              </small>
+            </span>
+            <span className="subject-card-action">Explore <span aria-hidden="true">→</span></span>
+          </button>
+        ))}
       </section>
 
       <nav className="study-tabs" aria-label="Study material categories">
@@ -233,30 +270,9 @@ export const NotesPage: React.FC = () => {
         </button>
       </section>
 
-      <section className="subject-grid" aria-label="Explore subjects">
-        {subjectCards.map(({ id, name, icon: Icon, tone }) => (
-          <button
-            key={name}
-            type="button"
-            className={`subject-card subject-card-${tone}`}
-            onClick={() => selectCategoryByCard(id)}
-          >
-            <span className="subject-card-icon"><Icon size={23} aria-hidden="true" /></span>
-            <span className="subject-card-copy">
-              <strong>{name}</strong>
-              <small>
-                {id === 'dsa' ? 'Data Structures & Algorithms'
-                  : id === 'aptitude' ? 'Quantitative & Logical Reasoning'
-                  : id === 'verbal' ? 'Grammar & Communication'
-                  : id === 'core' ? 'DBMS, OS, CN, etc.'
-                  : id === 'others' ? 'General Resources'
-                  : 'Browse every resource'}
-              </small>
-            </span>
-            <span className="subject-card-action">Explore <span aria-hidden="true">→</span></span>
-          </button>
-        ))}
-      </section>
+      <div id="published-study-materials">
+        <StudentStudyMaterialsSection />
+      </div>
 
       {loading ? (
         <section className="study-status" role="status">Loading your learning resources…</section>
@@ -290,21 +306,23 @@ export const NotesPage: React.FC = () => {
 
               <section className="study-panel study-trending">
                 <div className="study-panel-heading">
-                  <h2><Flame size={18} aria-hidden="true" /> Trending Resources</h2>
+                  <h2><Flame size={18} aria-hidden="true" /> Recently Added</h2>
                   <button type="button" onClick={() => setSort('title')}>View All <span aria-hidden="true">→</span></button>
                 </div>
                 {trendingResource && (
                   <article className="trending-card">
                     <div className="trending-art" aria-hidden="true">
                       <div className="trending-laptop"><Code2 size={40} /></div>
-                      <span className="trending-badge"><Star size={12} fill="currentColor" /> Most Viewed</span>
+                      <span className="trending-badge"><Star size={12} fill="currentColor" /> Recently Added</span>
                     </div>
                     <div className="trending-copy">
                       <h3>{trendingResource.title}</h3>
                       <p>{trendingResource.description || 'A focused step-by-step guide for placement preparation.'}</p>
                       <div className="trending-meta">
-                        <span><GraduationCap size={14} /> 12.5K views</span>
-                        <span>15 min read</span>
+                        <span><GraduationCap size={14} /> {trendingResource.categoryName}</span>
+                        {trendingResource.createdAt && (
+                          <span>{new Date(trendingResource.createdAt).toLocaleDateString()}</span>
+                        )}
                       </div>
                       <a href={trendingResource.url} target="_blank" rel="noopener noreferrer">
                         Read Now <ExternalLink size={15} />
@@ -345,7 +363,10 @@ export const NotesPage: React.FC = () => {
 
       <style>{`
         .study-page { max-width: 1120px; margin: 0 auto; color: #20233f; }
-        .study-hero { position: relative; min-height: 116px; overflow: hidden; display: flex; align-items: center; gap: 1rem; padding: 1rem 11rem 1rem 1.25rem; border: 1px solid #edeafa; border-radius: 18px; background: linear-gradient(100deg, #e6e3ff 0%, #edeaff 58%, #ebeaf9 100%); box-shadow: 0 5px 18px rgba(76, 67, 155, .05); }
+        .study-page-heading { display:flex; align-items:center; gap:.75rem; margin-bottom:.8rem; color:var(--color-primary-700,#4338CA); }
+        .study-page-heading h1 { margin:0; color:#18181B; font-size:clamp(1.5rem,3vw,2rem); line-height:1.2; }
+        .study-page-heading p { margin:.2rem 0 0; color:var(--color-neutral-600,#52525B); font-size:.875rem; }
+        .study-hero { position: relative; min-height: 164px; overflow: hidden; display: flex; align-items: center; gap: 1rem; padding: 1rem 11rem 1rem 1.25rem; border: 1px solid #5b21b6; border-radius: 18px; background: var(--cp-brand-gradient, linear-gradient(108deg, #342074 0%, #5B21B6 58%, #7C3AED 100%)); box-shadow: 0 8px 20px rgba(76, 67, 155, .16); }
         .study-hero-art { width: 150px; height: 98px; display: grid; place-items: center; flex-shrink: 0; }
         .study-stack { position: relative; width: 120px; height: 88px; }
         .study-book { position: absolute; left: 18px; width: 86px; height: 16px; border-radius: 4px 4px 8px 8px; transform: skewX(-8deg); }
@@ -354,11 +375,13 @@ export const NotesPage: React.FC = () => {
         .study-cap { position: absolute; left: 24px; top: 4px; width: 82px; height: 38px; background: #34308f; clip-path: polygon(50% 0,100% 25%,50% 55%,0 25%); }
         .study-cap:after { content: ''; position: absolute; width: 58px; height: 32px; left: 12px; top: 18px; background: #5047bb; clip-path: polygon(0 0,100% 0,85% 100%,15% 100%); }
         .study-cap span { position:absolute; width: 2px; height: 46px; right: -4px; top: 15px; background:#ef8b62; transform: rotate(-8deg); }
-        .study-hero-copy h1 { margin: 0 0 .2rem; font-size: clamp(1.45rem, 3vw, 2rem); color: #292180; letter-spacing: -.03em; }
-        .study-hero-copy p { margin: 0; color: #5149aa; font-weight: 600; font-size: .9rem; }
-        .study-hero-quote { position: absolute; right: 5.3rem; top: 24px; width: 135px; color: #3c358d; font-family: Georgia, serif; font-style: italic; font-size: 1.05rem; line-height: 1.05; transform: rotate(-4deg); }
+        .study-hero-copy h2 { margin: 0 0 .25rem; font-size: clamp(1.15rem, 2.5vw, 1.8rem); color: #fff; letter-spacing: -.03em; }
+        .study-hero-copy p { margin: 0 0 .75rem; color: rgba(255,255,255,.88); font-weight: 500; font-size: .9rem; }
+        .study-hero-browse { min-height:42px; display:inline-flex; align-items:center; gap:.45rem; padding:.55rem .9rem; border-radius:999px; background:#fff; color:#4c1d95; text-decoration:none; font-size:.82rem; font-weight:800; }
+        .study-hero-browse:focus-visible { outline:3px solid #f0abfc; outline-offset:3px; }
+        .study-hero-quote { position: absolute; right: 5.3rem; top: 24px; width: 135px; color: #fff; font-family: Georgia, serif; font-style: italic; font-size: 1.05rem; line-height: 1.05; transform: rotate(-4deg); }
         .study-hero-quote span, .study-hero-quote strong { display: block; }
-        .study-hero-rocket { position: absolute; right: 1.25rem; bottom: 12px; color: #8a82d8; transform: rotate(-35deg); opacity: .8; }
+        .study-hero-rocket { position: absolute; right: 1.25rem; bottom: 12px; color: #ddd6fe; transform: rotate(-35deg); opacity: .9; }
         .study-tabs { display: flex; gap: .55rem; align-items: center; margin: 1rem 0 .75rem; overflow-x: auto; scrollbar-width: none; }
         .study-tab { min-height: 42px; flex: 0 0 auto; display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .85rem; border: 1px solid #ececf3; border-radius: 11px; background: #fff; color: #373a78; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(31,35,64,.03); }
         .study-tab[aria-pressed="true"] { border-color: transparent; color: #fff; background: #4c45d8; box-shadow: 0 7px 16px rgba(76,69,216,.24); }
@@ -441,10 +464,14 @@ export const NotesPage: React.FC = () => {
           .quick-links-grid { grid-template-columns:repeat(3,1fr); }
         }
         @media (max-width: 640px) {
-          .study-hero { min-height:118px; padding:.75rem 3.5rem .75rem .5rem; }
+          .study-page-heading { align-items:flex-start; }
+          .study-page-heading svg { flex-shrink:0; }
+          .study-hero { min-height:150px; padding:.75rem 3.5rem .75rem .5rem; }
           .study-hero-art { width:82px; }
           .study-stack { transform:scale(.68); transform-origin:left center; }
-          .study-hero-copy p { max-width:190px; font-size:.75rem; }
+          .study-hero-copy h2 { font-size:1.1rem; }
+          .study-hero-copy p { max-width:220px; font-size:.75rem; }
+          .study-hero-browse { min-height:40px; }
           .study-hero-quote { display:none; }
           .study-hero-rocket { right:.5rem; bottom:.7rem; width:32px; }
           .study-toolbar { grid-template-columns:1fr 1fr; }

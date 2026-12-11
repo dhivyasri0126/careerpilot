@@ -2,6 +2,8 @@ package com.careerpilot.leetcode.service;
 
 import com.careerpilot.leetcode.dto.LeetCodeProgressSnapshotDto;
 import com.careerpilot.leetcode.dto.LeetCodePublicProfileStats;
+import com.careerpilot.leetcode.dto.LeetCodeSubmissionActivityDto;
+import com.careerpilot.leetcode.dto.StaffLeetCodeRefreshResponse;
 import com.careerpilot.leetcode.repository.StudentLeetCodeProfileRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -10,6 +12,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -30,12 +34,15 @@ class LeetCodeProgressSyncServiceTest {
     @Mock
     private LeetCodeProgressSnapshotService snapshotService;
 
+    @Mock
+    private LeetCodeActivityService activityService;
+
     @InjectMocks
     private LeetCodeProgressSyncService syncService;
 
     @Test
     void syncStudentProgress_fetchesOnlyTheAuthenticatedStudentsSubmittedUsername() {
-        LeetCodePublicProfileStats stats = new LeetCodePublicProfileStats("janedoe", 12, 8, 3, 23, null);
+        LeetCodePublicProfileStats stats = new LeetCodePublicProfileStats("janedoe", 12, 8, 3, 23, 100, null);
         LeetCodeProgressSnapshotDto snapshot = LeetCodeProgressSnapshotDto.builder()
                 .studentId(2L)
                 .totalSolved(23)
@@ -51,6 +58,30 @@ class LeetCodeProgressSyncServiceTest {
         assertEquals(23, result.getTotalSolved());
         verify(publicProfileClient).fetch("janedoe");
         verify(snapshotService).recordPublicProfileSync(10L, stats);
+    }
+
+    @Test
+    void syncStudentProgressForStaff_persistsRealSubmissionsAndReturnsRecentActivity() {
+        LeetCodePublicProfileStats stats = new LeetCodePublicProfileStats("janedoe", 12, 8, 3, 23, 100, null);
+        LeetCodeProgressSnapshotDto snapshot = LeetCodeProgressSnapshotDto.builder()
+                .studentId(2L)
+                .totalSolved(23)
+                .totalSubmissions(100)
+                .source("AUTOMATED")
+                .build();
+        LeetCodeSubmissionActivityDto submission = new LeetCodeSubmissionActivityDto(
+                "9001", "Two Sum", "two-sum", "EASY", "Accepted", "java", Instant.EPOCH);
+        when(profileRepository.findLeetcodeUsernameByStudentUserId(10L)).thenReturn(Optional.of("janedoe"));
+        when(publicProfileClient.fetch("janedoe")).thenReturn(stats);
+        when(publicProfileClient.fetchRecentSubmissions("janedoe")).thenReturn(List.of(submission));
+        when(snapshotService.recordPublicProfileSync(10L, stats)).thenReturn(snapshot);
+        when(activityService.getRecentActivity(2L)).thenReturn(List.of(submission));
+
+        StaffLeetCodeRefreshResponse response = syncService.syncStudentProgressForStaff(10L, 2L);
+
+        assertEquals(100, response.snapshot().getTotalSubmissions());
+        assertEquals(List.of(submission), response.recentActivity());
+        verify(activityService).recordRecentSubmissions(2L, List.of(submission));
     }
 
     @Test

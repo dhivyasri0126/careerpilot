@@ -29,6 +29,7 @@ export interface StaffStudentSummary {
   mediumSolved?: number;
   hardSolved?: number;
   totalSolved?: number;
+  totalSubmissions?: number | null;
   contestRating?: number;
   targetProblems?: number;
   lastSnapshotDate?: string;
@@ -83,6 +84,7 @@ export interface LeetCodeProgressSnapshot {
   mediumSolved: number;
   hardSolved: number;
   totalSolved: number;
+  totalSubmissions?: number | null;
   contestRating?: number;
   targetProblems: number;
   source: string;
@@ -94,6 +96,21 @@ export interface LeetCodeProgressSnapshot {
   diffMedium?: number;
   diffHard?: number;
   diffTotal?: number;
+}
+
+export interface LeetCodeSubmissionActivity {
+  submissionId: string;
+  title: string;
+  titleSlug: string;
+  difficulty: 'EASY' | 'MEDIUM' | 'HARD' | 'UNKNOWN';
+  status: string;
+  language?: string;
+  submittedAt: string;
+}
+
+export interface StaffLeetCodeRefreshResponse {
+  snapshot: LeetCodeProgressSnapshot;
+  recentActivity: LeetCodeSubmissionActivity[];
 }
 
 export interface CodingAssignment {

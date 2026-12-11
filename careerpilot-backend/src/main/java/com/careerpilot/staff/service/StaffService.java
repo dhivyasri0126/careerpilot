@@ -7,6 +7,8 @@ import com.careerpilot.leetcode.entity.LeetCodeProgressSnapshot;
 import com.careerpilot.leetcode.entity.StudentAssignment;
 import com.careerpilot.leetcode.entity.StudentLeetCodeProfile;
 import com.careerpilot.leetcode.repository.*;
+import com.careerpilot.leetcode.service.LeetCodeActivityService;
+import com.careerpilot.leetcode.service.LeetCodeProgressSyncService;
 import com.careerpilot.staff.dto.AssignStudentRequest;
 import com.careerpilot.staff.dto.StaffDashboardSummaryDto;
 import com.careerpilot.staff.dto.StaffProgressReportDto;
@@ -46,6 +48,8 @@ public class StaffService {
     private final LeetCodeProgressSnapshotRepository snapshotRepository;
     private final StudentAssignmentRepository studentAssignmentRepository;
     private final AssignmentSubmissionRepository submissionRepository;
+    private final LeetCodeProgressSyncService leetCodeProgressSyncService;
+    private final LeetCodeActivityService leetCodeActivityService;
 
     private static final Pattern USERNAME_PATTERN = Pattern.compile("leetcode\\.com/(?:u/)?([A-Za-z0-9_\\-\\.]+)/?");
 
@@ -180,6 +184,26 @@ public class StaffService {
         return buildStudentSummary(student);
     }
 
+    public StaffLeetCodeRefreshResponse refreshStudentLeetCodeProgress(
+            Long staffUserId,
+            boolean isSuperAdmin,
+            Long studentId) {
+        validateStaffAccessToStudent(staffUserId, isSuperAdmin, studentId);
+        Student student = studentRepository.findById(studentId)
+                .orElseThrow(() -> new IllegalArgumentException("Student not found with ID: " + studentId));
+
+        return leetCodeProgressSyncService.syncStudentProgressForStaff(student.getUser().getId(), studentId);
+    }
+
+    @Transactional(readOnly = true)
+    public List<LeetCodeSubmissionActivityDto> getStudentLeetCodeActivity(
+            Long staffUserId,
+            boolean isSuperAdmin,
+            Long studentId) {
+        validateStaffAccessToStudent(staffUserId, isSuperAdmin, studentId);
+        return leetCodeActivityService.getRecentActivity(studentId);
+    }
+
     @Transactional
     public StudentLeetCodeProfileDto verifyStudentLeetCodeProfile(
             Long staffUserId,
@@ -235,6 +259,7 @@ public class StaffService {
                 .mediumSolved(request.getMediumSolved())
                 .hardSolved(request.getHardSolved())
                 .totalSolved(total)
+                .totalSubmissions(previousOpt.map(LeetCodeProgressSnapshot::getTotalSubmissions).orElse(null))
                 .contestRating(request.getContestRating())
                 .targetProblems(request.getTargetProblems() != null ? request.getTargetProblems() : 0)
                 .source("MANUAL")
@@ -476,6 +501,7 @@ public class StaffService {
                 .mediumSolved(snapshotOpt.map(LeetCodeProgressSnapshot::getMediumSolved).orElse(0))
                 .hardSolved(snapshotOpt.map(LeetCodeProgressSnapshot::getHardSolved).orElse(0))
                 .totalSolved(totalSolved)
+                .totalSubmissions(snapshotOpt.map(LeetCodeProgressSnapshot::getTotalSubmissions).orElse(null))
                 .contestRating(snapshotOpt.map(LeetCodeProgressSnapshot::getContestRating).orElse(null))
                 .targetProblems(target)
                 .lastSnapshotDate(snapshotOpt.map(LeetCodeProgressSnapshot::getSnapshotDate).orElse(null))
@@ -521,6 +547,7 @@ public class StaffService {
                 .mediumSolved(current.getMediumSolved())
                 .hardSolved(current.getHardSolved())
                 .totalSolved(current.getTotalSolved())
+                .totalSubmissions(current.getTotalSubmissions())
                 .contestRating(current.getContestRating())
                 .targetProblems(current.getTargetProblems())
                 .source(current.getSource())

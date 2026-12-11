@@ -20,6 +20,8 @@ tags:
   description: Temporary development verification endpoint.
 - name: Learning Resources
   description: Shared learning links for students and staff-managed resource catalog.
+- name: Study Materials
+  description: Staff-uploaded files published for student study.
 paths:
   /api/auth/register:
     post:
@@ -209,6 +211,70 @@ paths:
           description: LeetCode returned an invalid or inconsistent response.
         '503':
           description: LeetCode could not be reached or did not return profile data.
+  /api/v1/staff/students/{studentId}/leetcode/refresh:
+    post:
+      tags:
+      - LeetCode Progress
+      summary: Refresh a student's public LeetCode status
+      description: >
+        Staff-only refresh for an assigned student. Fetches the student's registered
+        public username, records an automated statistics snapshot, and stores the
+        bounded recent-submission list with deduplication by LeetCode submission ID.
+        No LeetCode credentials are collected or stored.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: studentId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: The latest profile snapshot and tracked recent activity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffLeetCodeRefreshResponse'
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The caller is not staff or the student is not assigned to them.
+        '404':
+          description: The student has no registered LeetCode username or the profile is unavailable.
+        '502':
+          description: LeetCode returned incomplete or invalid public profile data.
+        '503':
+          description: LeetCode could not be reached or did not return public activity.
+  /api/v1/staff/students/{studentId}/leetcode/activity:
+    get:
+      tags:
+      - LeetCode Progress
+      summary: List a student's tracked recent LeetCode activity
+      description: Returns real recent submissions collected during profile refreshes. The upstream list is bounded, so this is not a complete historical export.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: studentId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Tracked submissions ordered newest first.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LeetCodeSubmissionActivity'
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The caller is not staff or the student is not assigned to them.
   /api/v1/learning/catalog:
     get:
       tags:
@@ -305,6 +371,266 @@ paths:
           description: The user cannot manage this link.
         '404':
           description: The resource was not found.
+  /api/v1/staff/materials:
+    get:
+      tags:
+      - Study Materials
+      summary: List published materials and the caller's own drafts
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Materials the authenticated Staff member may view.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StudyMaterial'
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The caller is not Staff or Super Admin.
+    post:
+      tags:
+      - Study Materials
+      summary: Upload and optionally publish a study material
+      description: >
+        Stores the document using a generated server-side filename. Staff identity
+        is taken from authentication, not the request. Supported extensions are
+        PDF, PPT, PPTX, DOC, and DOCX; maximum size is 25 MB.
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+              - file
+              - title
+              - category
+              properties:
+                file:
+                  type: string
+                  format: binary
+                title:
+                  type: string
+                  maxLength: 255
+                description:
+                  type: string
+                  maxLength: 5000
+                category:
+                  type: string
+                  maxLength: 100
+                materialType:
+                  type: string
+                  enum:
+                  - NOTES
+                  - TUTORIAL
+                  - PRACTICE_SET
+                  - REFERENCE
+                  default: NOTES
+                tags:
+                  type: string
+                  maxLength: 500
+                published:
+                  type: boolean
+                  default: false
+      responses:
+        '201':
+          description: Material metadata was saved and the file stored.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudyMaterial'
+        '400':
+          description: File type, content signature, size, or metadata is invalid.
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The caller is not Staff or Super Admin.
+  /api/v1/staff/materials/{materialId}:
+    parameters:
+    - name: materialId
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+    put:
+      tags:
+      - Study Materials
+      summary: Update a material owned by the caller
+      description: Staff may update their own materials; Super Admin may update any.
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateStudyMaterial'
+      responses:
+        '200':
+          description: Material updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudyMaterial'
+        '400':
+          description: Request validation failed.
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The caller does not own this material.
+        '404':
+          description: Material not found.
+    delete:
+      tags:
+      - Study Materials
+      summary: Delete a material owned by the caller
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Material metadata and stored file removed.
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The caller does not own this material.
+        '404':
+          description: Material not found.
+  /api/v1/staff/materials/{materialId}/publish:
+    patch:
+      tags:
+      - Study Materials
+      summary: Publish or unpublish a material
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: materialId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: published
+        in: query
+        required: true
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Material publication status updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudyMaterial'
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The caller does not own this material.
+        '404':
+          description: Material not found.
+  /api/v1/staff/materials/{materialId}/download:
+    get:
+      tags:
+      - Study Materials
+      summary: Download a published material or a draft owned by the caller
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: materialId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Material file.
+          headers:
+            X-Content-Type-Options:
+              schema:
+                type: string
+              example: nosniff
+          content:
+            application/*:
+              schema:
+                type: string
+                format: binary
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The caller cannot access this draft.
+        '404':
+          description: Material or stored file not found.
+  /api/v1/student/materials:
+    get:
+      tags:
+      - Study Materials
+      summary: List published study materials
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: q
+        in: query
+        schema:
+          type: string
+      - name: category
+        in: query
+        schema:
+          type: string
+      - name: type
+        in: query
+        schema:
+          type: string
+          enum:
+          - NOTES
+          - TUTORIAL
+          - PRACTICE_SET
+          - REFERENCE
+      responses:
+        '200':
+          description: Published materials matching the filters.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StudyMaterial'
+        '401':
+          description: Authentication is missing or invalid.
+  /api/v1/student/materials/{materialId}/download:
+    get:
+      tags:
+      - Study Materials
+      summary: Download a published study material
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: materialId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Published material file.
+          content:
+            application/*:
+              schema:
+                type: string
+                format: binary
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: Unpublished materials are not available to students.
+        '404':
+          description: Material or stored file not found.
 components:
   securitySchemes:
     bearerAuth:
@@ -451,6 +777,11 @@ components:
         totalSolved:
           type: integer
           minimum: 0
+        totalSubmissions:
+          type: integer
+          nullable: true
+          minimum: 0
+          description: Total LeetCode submissions reported in the latest automated snapshot; null if no automated count is available.
         contestRating:
           type: number
           nullable: true
@@ -488,6 +819,51 @@ components:
         diffTotal:
           type: integer
           nullable: true
+    LeetCodeSubmissionActivity:
+      type: object
+      required:
+      - submissionId
+      - title
+      - titleSlug
+      - difficulty
+      - status
+      - submittedAt
+      properties:
+        submissionId:
+          type: string
+          description: LeetCode submission ID, unique within a student's activity history.
+        title:
+          type: string
+        titleSlug:
+          type: string
+        difficulty:
+          type: string
+          enum:
+          - EASY
+          - MEDIUM
+          - HARD
+          - UNKNOWN
+        status:
+          type: string
+          description: LeetCode's public submission status, such as Accepted or Wrong Answer.
+        language:
+          type: string
+          nullable: true
+        submittedAt:
+          type: string
+          format: date-time
+    StaffLeetCodeRefreshResponse:
+      type: object
+      required:
+      - snapshot
+      - recentActivity
+      properties:
+        snapshot:
+          $ref: '#/components/schemas/LeetCodeProgressSnapshot'
+        recentActivity:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeetCodeSubmissionActivity'
     LearningCatalog:
       type: object
       required:
@@ -607,6 +983,102 @@ components:
             type: string
             format: date-time
             nullable: true
+    StudyMaterial:
+      type: object
+      required:
+      - id
+      - title
+      - category
+      - materialType
+      - tags
+      - fileName
+      - fileType
+      - fileSize
+      - published
+      - uploadedById
+      - uploadedByName
+      - createdAt
+      - updatedAt
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        category:
+          type: string
+        materialType:
+          type: string
+          enum:
+          - NOTES
+          - TUTORIAL
+          - PRACTICE_SET
+          - REFERENCE
+        tags:
+          type: array
+          items:
+            type: string
+        fileName:
+          type: string
+          description: Sanitized display filename; storage filenames are never exposed.
+        fileType:
+          type: string
+          enum:
+          - PDF
+          - PPT
+          - PPTX
+          - DOC
+          - DOCX
+        fileSize:
+          type: integer
+          format: int64
+        published:
+          type: boolean
+        uploadedById:
+          type: integer
+          format: int64
+        uploadedByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    UpdateStudyMaterial:
+      type: object
+      required:
+      - title
+      - category
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 255
+        description:
+          type: string
+          maxLength: 5000
+          nullable: true
+        category:
+          type: string
+          minLength: 1
+          maxLength: 100
+        materialType:
+          type: string
+          enum:
+          - NOTES
+          - TUTORIAL
+          - PRACTICE_SET
+          - REFERENCE
+        tags:
+          type: string
+          maxLength: 500
+          nullable: true
+        published:
+          type: boolean
     ProblemDetails:
       type: object
       description: Target standard error representation for new/modernized APIs, based

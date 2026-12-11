@@ -773,6 +773,19 @@ from the staff sidebar to publish and maintain their own external links;
 Super Admin can manage all links. The resource form must identify the
 provider and require an HTTPS URL.
 
+## 20.1 Staff-uploaded study materials
+
+The file-material catalog is distinct from the shared external learning-link catalog.
+Students can filter published files by subject and material type, see the real
+uploader and upload timestamp, preview PDFs in an authenticated in-app dialog,
+download the original file, and bookmark materials locally. Empty results, loading,
+and retryable request errors must remain distinct states.
+
+The Staff Portal provides the upload, metadata, PDF preview, publish/draft, and
+ownership-aware management controls. Make the publication result explicit; draft
+materials must not appear in the student catalog. At small widths, filters and
+material actions reflow without relying on hover.
+
 ---
 
 # 21. Mock Interview UX

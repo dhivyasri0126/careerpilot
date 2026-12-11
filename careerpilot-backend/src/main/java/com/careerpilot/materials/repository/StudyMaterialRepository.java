@@ -13,17 +13,23 @@ public interface StudyMaterialRepository extends JpaRepository<StudyMaterial, Lo
 
     List<StudyMaterial> findAllByOrderByCreatedAtDesc();
 
+    List<StudyMaterial> findByPublishedTrueOrUploadedBy_IdOrderByCreatedAtDesc(Long uploadedById);
+
     List<StudyMaterial> findByPublishedTrueOrderByCreatedAtDesc();
 
     @Query("""
             SELECT m FROM StudyMaterial m
             WHERE m.published = true
               AND (:category IS NULL OR :category = '' OR LOWER(m.category) = LOWER(:category))
+              AND (:materialType IS NULL OR :materialType = '' OR LOWER(m.materialType) = LOWER(:materialType))
               AND (:q IS NULL OR :q = ''
                    OR LOWER(m.title) LIKE LOWER(CONCAT('%', :q, '%'))
                    OR LOWER(COALESCE(m.description, '')) LIKE LOWER(CONCAT('%', :q, '%'))
                    OR LOWER(COALESCE(m.tags, '')) LIKE LOWER(CONCAT('%', :q, '%')))
             ORDER BY m.createdAt DESC
             """)
-    List<StudyMaterial> searchPublished(@Param("q") String q, @Param("category") String category);
+    List<StudyMaterial> searchPublished(
+            @Param("q") String q,
+            @Param("category") String category,
+            @Param("materialType") String materialType);
 }

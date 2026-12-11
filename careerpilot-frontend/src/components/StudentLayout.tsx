@@ -75,8 +75,9 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({ children }) => {
           flexShrink: 0,
           transition: 'width 0.2s ease',
           overflow: 'hidden',
-          position: 'sticky',
+          position: 'fixed',
           top: 0,
+          left: 0,
           height: '100vh',
           zIndex: 20,
           boxShadow: '4px 0 24px rgba(30, 27, 75, 0.12)',
@@ -233,7 +234,17 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({ children }) => {
       </aside>
 
       {/* Main Content */}
-      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+      <div
+        className="cp-student-main-content"
+        style={{
+          flex: 1,
+          minWidth: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          marginLeft: sidebarWidth,
+          transition: 'margin-left 0.2s ease',
+        }}
+      >
         <header
           style={{
             height: '64px',
@@ -343,6 +354,9 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({ children }) => {
 
       <style>{`
         @media (max-width: 768px) {
+          .cp-student-main-content {
+            margin-left: 0 !important;
+          }
           .cp-student-sidebar {
             display: none !important;
           }

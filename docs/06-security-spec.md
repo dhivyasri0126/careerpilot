@@ -1191,6 +1191,20 @@ Security testing is part of Definition of Done.
 - invalid pagination
 - unexpected fields where rejected
 
+## Study material file controls
+
+The study-material upload endpoint accepts PDF, PPT, PPTX, DOC, and DOCX files up to
+25 MB. The backend validates the extension and file signature, derives response
+content type from the accepted extension, sanitizes the display filename, and stores
+the content using a generated UUID filename. Client-supplied MIME types and filenames
+are not trusted as storage or authorization inputs.
+
+Only the uploader or Super Admin may manage a draft. Student listing and download
+must remain published-only and be enforced on the server. Files are stored outside
+public static assets; the authenticated PDF preview uses a same-origin blob request,
+not an external document viewer. Download responses set
+`X-Content-Type-Options: nosniff`.
+
 ## AI security tests
 
 - prompt injection in resume

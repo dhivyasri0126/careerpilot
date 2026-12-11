@@ -35,6 +35,7 @@ public class StaffStudentSummaryDto {
     private Integer mediumSolved;
     private Integer hardSolved;
     private Integer totalSolved;
+    private Integer totalSubmissions;
     private BigDecimal contestRating;
     private Integer targetProblems;
     private Instant lastSnapshotDate;

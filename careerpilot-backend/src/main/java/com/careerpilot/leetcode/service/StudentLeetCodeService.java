@@ -200,6 +200,7 @@ public class StudentLeetCodeService {
                 .mediumSolved(current.getMediumSolved())
                 .hardSolved(current.getHardSolved())
                 .totalSolved(current.getTotalSolved())
+                .totalSubmissions(current.getTotalSubmissions())
                 .contestRating(current.getContestRating())
                 .targetProblems(current.getTargetProblems())
                 .source(current.getSource())

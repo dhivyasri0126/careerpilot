@@ -587,6 +587,38 @@ completed_at
 
 Completion must represent an explicit application event or verified action, not an AI inference.
 
+### 8.5 `study_materials`
+
+Staff-uploaded documents published for student use. The existing PostgreSQL table
+stores metadata and a reference to a file in the configured private upload directory;
+file bytes are not served from the frontend's public static assets.
+
+Implemented fields:
+
+```text
+id
+title
+description
+category
+material_type
+tags
+file_name
+stored_file_name
+file_type
+content_type
+file_size
+published
+uploaded_by → users.id
+created_at
+updated_at
+```
+
+`material_type` is constrained by application validation to `NOTES`, `TUTORIAL`,
+`PRACTICE_SET`, or `REFERENCE`, with `NOTES` as the additive migration default.
+`stored_file_name` is a generated UUID-based name; the original sanitized filename
+is presentation metadata only. Students see published rows only. Staff may manage
+their own rows, and Super Admin may manage all rows.
+
 ---
 
 ## 9. Mock Interview Domain
@@ -697,11 +729,19 @@ public profile statistics; CareerPilot does not collect LeetCode passwords, sess
 cookies, or other account credentials.
 
 Each successful refresh appends a row to `leetcode_progress_snapshots` with the
-accepted problem counts by difficulty, total solved count, optional contest rating,
-snapshot timestamp, and `source = AUTOMATED`. Failed or incomplete upstream responses
+accepted problem counts by difficulty, total solved count, optional total submission
+count and contest rating, snapshot timestamp, and `source = AUTOMATED`. Failed or incomplete upstream responses
 must not create a snapshot. Manual staff snapshots remain supported and retain their
 existing provenance. Staff views read the same latest snapshot used by the student
 view, and staff access continues to follow staff-to-student assignment rules.
+
+Staff refreshes also store the real recent public submissions in
+`leetcode_activity_submissions`. Rows are unique by `(student_id,
+external_submission_id)` so repeated refreshes do not inflate activity counts. The
+activity rows retain the title, slug, difficulty when available, outcome, language,
+and submission timestamp; records older than 30 days are pruned on refresh. LeetCode
+returns a bounded recent-submission list, so this activity is accumulated only from
+refreshes and must not be presented as a complete historical export.
 
 ---
 

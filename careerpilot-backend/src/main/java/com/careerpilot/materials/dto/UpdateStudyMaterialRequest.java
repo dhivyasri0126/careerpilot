@@ -1,6 +1,7 @@
 package com.careerpilot.materials.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
@@ -17,6 +18,12 @@ public class UpdateStudyMaterialRequest {
     @NotBlank(message = "Category is required")
     @Size(max = 100, message = "Category cannot exceed 100 characters")
     private String category;
+
+    @Pattern(
+            regexp = "(?i)NOTES|TUTORIAL|PRACTICE_SET|REFERENCE",
+            message = "Choose a supported material type"
+    )
+    private String materialType;
 
     @Size(max = 500, message = "Tags cannot exceed 500 characters")
     private String tags;
