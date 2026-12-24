@@ -1,0 +1,39 @@
+package com.careerpilot.codingprofile.dto;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+
+public record CodingProfileDto(
+        Long id,
+        Long studentId,
+        String studentName,
+        String studentEmail,
+        String platform,
+        String profileUrl,
+        String username,
+        String status,
+        String staffFeedback,
+        String verifiedByName,
+        Instant verifiedAt,
+        Instant lastSyncedAt,
+        Instant lastSyncAttemptAt,
+        String lastSyncStatus,
+        String lastSyncError,
+        Integer easySolved,
+        Integer mediumSolved,
+        Integer hardSolved,
+        Integer totalSolved,
+        BigDecimal contestRating,
+        Integer globalRank,
+        Integer score,
+        Integer badgesCount,
+        Integer activeDays,
+        String activitySummary,
+        Integer reposCount,
+        Integer followersCount,
+        Integer totalStars,
+        String topLanguages,
+        String latestSource,
+        Instant latestSnapshotDate,
+        boolean authorizedSyncSupported
+) {}

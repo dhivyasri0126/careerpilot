@@ -1,0 +1,166 @@
+@import './tokens.css';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  /* Reserves scrollbar gutter space to prevent horizontal UI shift on route navigation */
+  scrollbar-gutter: stable;
+}
+
+/* ==========================================================================
+   Custom Scrollbar & Layout Shift Elimination (WCAG & Modern Standards)
+   ========================================================================== */
+
+/* Modern W3C standard (Firefox, Chrome 121+, modern Safari) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb-bg, #D4D4D8) var(--scrollbar-track-bg, transparent);
+}
+
+/* WebKit / Chromium browsers (Chrome, Edge, Safari, Brave, Electron) */
+::-webkit-scrollbar {
+  width: var(--scrollbar-width, 8px);
+  height: var(--scrollbar-width, 8px);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track-bg, transparent);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb-bg, #D4D4D8);
+  border-radius: var(--scrollbar-radius, 999px);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background-color 0.15s ease-in-out;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover-bg, #A1A1AA);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active-bg, #71717A);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-sans, Inter, system-ui, sans-serif);
+  background-color: var(--surface-app-bg, #F8FAFC);
+  color: var(--color-neutral-900, #18181B);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Fixed-viewport portal shell: locks sidebar + header, scrolls only main pane */
+.cp-portal-shell {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--surface-app-bg, #F4F5FB);
+}
+
+.cp-portal-main-column {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cp-portal-header {
+  flex-shrink: 0;
+  height: 64px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--surface-divider, #E6E8F0);
+  padding: 0 clamp(1rem, 2vw, 1.75rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 15;
+}
+
+.cp-portal-scroll {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: clamp(1rem, 2vw, 1.75rem);
+}
+
+.cp-portal-sidebar {
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.cp-portal-sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible focus ring for keyboard navigation */
+:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, #2563EB);
+  outline-offset: var(--focus-ring-offset, 2px);
+}
+
+/* Touch targets: interactive buttons, links, controls */
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Prevent iOS Safari 16px input zoom while keeping desktop typography */
+@media screen and (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 1rem !important; /* 16px minimum prevents iOS zoom */
+  }
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
