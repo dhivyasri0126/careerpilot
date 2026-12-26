@@ -1,7 +1,11 @@
 # CareerPilot Data Model Specification
 
 **Document ID:** CP-DOC-05  
+<<<<<<< HEAD
 **Status:** Baseline  
+=======
+**Status:** Baseline with Skill Gap v1 additions  
+>>>>>>> divya/main
 **Version:** 1.0  
 **Scope:** PostgreSQL logical and physical data model for CareerPilot  
 **Depends on:** `01-product-spec.md`, `02-requirements.md`, `03-architecture.md`, `04-api-spec.yaml`, existing backend/database behavior
@@ -405,6 +409,30 @@ source_observed_at
 
 Do not fabricate requirements. AI may interpret supplied evidence, but the stored requirement must have a source or explicit provenance.
 
+<<<<<<< HEAD
+=======
+#### Implemented provenance lifecycle (V8)
+
+The existing `company_role_skill_requirements` table now stores:
+
+```text
+source_type            OFFICIAL | ADMIN_MAINTAINED | EXTERNAL | AI_INFERRED | UNSPECIFIED
+source_reference       text reference/citation
+review_status          PENDING | APPROVED | REJECTED
+reviewed_by_user_id    nullable FK to users
+reviewed_by_name       reviewer display-name snapshot
+reviewed_at            nullable timestamptz
+```
+
+Existing rows default to `UNSPECIFIED`/`PENDING`. New requirements require a
+specified source category and reference. Only approved requirements with
+complete source details and reviewer audit metadata enter a Skill Gap v1
+snapshot. The reviewer name is retained if the user account is later removed.
+Editing a requirement clears review attribution and returns it to `PENDING`.
+V1 does not store a source-observed timestamp or enforce an expiry/freshness
+policy; an approval timestamp is not evidence that the source remains current.
+
+>>>>>>> divya/main
 ### 6.7 `student_targets`
 
 Stores the student's selected target company/role.
@@ -423,6 +451,14 @@ updated_at
 
 Business rules prevent invalid company/role combinations.
 
+<<<<<<< HEAD
+=======
+The current schema stores the single selected context on `students` using
+`target_company_id` and `target_company_role_id`. Updates preserve omitted
+fields; explicit null clears the selection. The selected role must be active
+and belong to the selected company.
+
+>>>>>>> divya/main
 ---
 
 ## 7. Resume and AI Analysis Domain
@@ -491,6 +527,20 @@ created_at
 completed_at
 ```
 
+<<<<<<< HEAD
+=======
+#### Implemented V8 snapshot table
+
+The additive `skill_gap_analyses` table records the owning `student_id`,
+referenced resume and role (nullable on later deletion), copied company and
+role names, resume filename, `RULE_BASED` method, and creation timestamp.
+Snapshots contain no copied resume text and no score. The service derives
+student identity from authentication and uses the student's selected active
+role and latest successfully extracted resume.
+The target-model `overall_score` field remains deferred until a separate,
+reviewed scoring formula is approved.
+
+>>>>>>> divya/main
 ### 7.4 `skill_gap_items`
 
 Individual gaps or matches.
@@ -510,6 +560,19 @@ created_at
 
 Do not store a single opaque AI paragraph as the only representation of a skill gap.
 
+<<<<<<< HEAD
+=======
+#### Implemented V8 item snapshot
+
+Each persisted item keeps the skill name, requirement type and importance,
+source category/name/reference, approved review state, reviewer name and
+timestamp, classification, and explanation. The only v1 classifications are `INFERRED` (a normalized
+whole-skill mention appears in the resume) and `REQUIRES_VERIFICATION` (no
+mention was found). A missing mention is not evidence that the student lacks
+the skill. Item rows retain their source snapshot even if the original
+requirement is later removed.
+
+>>>>>>> divya/main
 ---
 
 ## 8. Learning Domain
@@ -587,6 +650,7 @@ completed_at
 
 Completion must represent an explicit application event or verified action, not an AI inference.
 
+<<<<<<< HEAD
 ### 8.5 `study_materials`
 
 Staff-uploaded documents published for student use. The existing PostgreSQL table
@@ -619,6 +683,8 @@ updated_at
 is presentation metadata only. Students see published rows only. Staff may manage
 their own rows, and Super Admin may manage all rows.
 
+=======
+>>>>>>> divya/main
 ---
 
 ## 9. Mock Interview Domain
@@ -729,12 +795,18 @@ public profile statistics; CareerPilot does not collect LeetCode passwords, sess
 cookies, or other account credentials.
 
 Each successful refresh appends a row to `leetcode_progress_snapshots` with the
+<<<<<<< HEAD
 accepted problem counts by difficulty, total solved count, optional total submission
 count and contest rating, snapshot timestamp, and `source = AUTOMATED`. Failed or incomplete upstream responses
+=======
+accepted problem counts by difficulty, total solved count, optional contest rating,
+snapshot timestamp, and `source = AUTOMATED`. Failed or incomplete upstream responses
+>>>>>>> divya/main
 must not create a snapshot. Manual staff snapshots remain supported and retain their
 existing provenance. Staff views read the same latest snapshot used by the student
 view, and staff access continues to follow staff-to-student assignment rules.
 
+<<<<<<< HEAD
 Staff refreshes also store the real recent public submissions in
 `leetcode_activity_submissions`. Rows are unique by `(student_id,
 external_submission_id)` so repeated refreshes do not inflate activity counts. The
@@ -743,6 +815,8 @@ and submission timestamp; records older than 30 days are pruned on refresh. Leet
 returns a bounded recent-submission list, so this activity is accumulated only from
 refreshes and must not be presented as a complete historical export.
 
+=======
+>>>>>>> divya/main
 ---
 
 ## 11. Authentication and Security Data

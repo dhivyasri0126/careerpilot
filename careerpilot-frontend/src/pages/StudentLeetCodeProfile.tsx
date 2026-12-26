@@ -430,7 +430,11 @@ export const StudentLeetCodeProfile: React.FC = () => {
               </div>
 
               {latestSnapshot.notes && (
+<<<<<<< HEAD
                 <div style={{ fontSize: '0.8125rem', color: 'var(--color-neutral-600, #52525B)', backgroundColor: 'var(--color-neutral-50, #FAFAFA)', padding: '0.75rem', borderRadius: '6px' }}>
+=======
+                <div style={{ fontSize: '0.8125rem', color: 'var(--color-neutral-600, #52525B)', backgroundColor: 'var(--surface-sidebar, #F8FAFC)', padding: '0.75rem', borderRadius: '6px' }}>
+>>>>>>> divya/main
                   <strong>Mentor Evaluation Note:</strong> {latestSnapshot.notes}
                 </div>
               )}
@@ -525,7 +529,11 @@ const statusBanner = (bg: string, color: string, border: string): React.CSSPrope
 });
 
 const metricBox: React.CSSProperties = {
+<<<<<<< HEAD
   backgroundColor: 'var(--color-neutral-50, #FAFAFA)',
+=======
+  backgroundColor: 'var(--surface-sidebar, #F8FAFC)',
+>>>>>>> divya/main
   border: '1px solid var(--surface-divider, #E5E7EB)',
   borderRadius: '6px',
   padding: '0.875rem',

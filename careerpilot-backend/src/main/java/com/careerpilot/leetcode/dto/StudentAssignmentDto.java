@@ -17,6 +17,12 @@ public class StudentAssignmentDto {
     private String title;
     private String description;
     private String problemUrl;
+<<<<<<< HEAD
+=======
+    private String platform;
+    private String assignmentType;
+    private String expectedOutcomes;
+>>>>>>> divya/main
     private String difficulty;
     private String topic;
     private Instant dueDate;
@@ -32,6 +38,10 @@ public class StudentAssignmentDto {
     // Latest Submission Info if available
     private Long latestSubmissionId;
     private String latestSubmissionUrl;
+<<<<<<< HEAD
+=======
+    private String latestSolutionText;
+>>>>>>> divya/main
     private String latestNotesOrEvidence;
     private String latestReviewStatus;
     private String latestReviewFeedback;

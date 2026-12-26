@@ -438,6 +438,28 @@ authoritative hiring decision.
 
 ------------------------------------------------------------------------
 
+<<<<<<< HEAD
+=======
+### Skill Gap v1 implementation contract
+
+The first implemented version compares the student's latest successfully
+extracted resume with requirements for the selected active company role.
+Only approved requirements with a specified source category and reference
+participate. The source categories are `OFFICIAL`, `ADMIN_MAINTAINED`,
+`EXTERNAL`, and `AI_INFERRED`; legacy requirements remain
+`UNSPECIFIED`/`PENDING` until reviewed.
+
+The v1 comparison is deterministic and uses normalized whole-skill mention
+matching. It returns only `INFERRED` (a resume mention) or
+`REQUIRES_VERIFICATION` (no matching mention). A missing mention is not
+proof that a student lacks a skill. It does not claim `DEMONSTRATED` or
+`MISSING`, calculate a score, make a readiness/hiring judgment, or call an
+AI provider. Every saved item retains the requirement source and review
+provenance. Admin approval records a curation decision, not a guarantee of
+source freshness; the v1 result displays the review timestamp and makes no
+claim that a requirement is current.
+
+>>>>>>> divya/main
 ## 4.6 Learning Roadmap
 
 ### FR-LEARNING-001 --- Generate Learning Recommendations

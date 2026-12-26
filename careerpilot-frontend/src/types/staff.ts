@@ -29,7 +29,10 @@ export interface StaffStudentSummary {
   mediumSolved?: number;
   hardSolved?: number;
   totalSolved?: number;
+<<<<<<< HEAD
   totalSubmissions?: number | null;
+=======
+>>>>>>> divya/main
   contestRating?: number;
   targetProblems?: number;
   lastSnapshotDate?: string;
@@ -84,7 +87,10 @@ export interface LeetCodeProgressSnapshot {
   mediumSolved: number;
   hardSolved: number;
   totalSolved: number;
+<<<<<<< HEAD
   totalSubmissions?: number | null;
+=======
+>>>>>>> divya/main
   contestRating?: number;
   targetProblems: number;
   source: string;
@@ -98,6 +104,7 @@ export interface LeetCodeProgressSnapshot {
   diffTotal?: number;
 }
 
+<<<<<<< HEAD
 export interface LeetCodeSubmissionActivity {
   submissionId: string;
   title: string;
@@ -113,11 +120,20 @@ export interface StaffLeetCodeRefreshResponse {
   recentActivity: LeetCodeSubmissionActivity[];
 }
 
+=======
+>>>>>>> divya/main
 export interface CodingAssignment {
   id: number;
   title: string;
   description?: string;
+<<<<<<< HEAD
   problemUrl: string;
+=======
+  problemUrl?: string;
+  platform: 'LEETCODE' | 'GEEKSFORGEEKS' | 'HACKERRANK' | 'CUSTOM';
+  assignmentType: 'CODING_PROBLEM' | 'CUSTOM';
+  expectedOutcomes?: string;
+>>>>>>> divya/main
   difficulty: 'EASY' | 'MEDIUM' | 'HARD';
   topic: string;
   targetBatch?: string;
@@ -131,6 +147,10 @@ export interface CodingAssignment {
   assignedCount: number;
   completedCount: number;
   pendingReviewCount: number;
+<<<<<<< HEAD
+=======
+  overdueCount: number;
+>>>>>>> divya/main
 }
 
 export interface StudentAssignment {
@@ -138,7 +158,14 @@ export interface StudentAssignment {
   assignmentId: number;
   title: string;
   description?: string;
+<<<<<<< HEAD
   problemUrl: string;
+=======
+  problemUrl?: string;
+  platform: 'LEETCODE' | 'GEEKSFORGEEKS' | 'HACKERRANK' | 'CUSTOM';
+  assignmentType: 'CODING_PROBLEM' | 'CUSTOM';
+  expectedOutcomes?: string;
+>>>>>>> divya/main
   difficulty: 'EASY' | 'MEDIUM' | 'HARD';
   topic: string;
   dueDate?: string;
@@ -152,6 +179,10 @@ export interface StudentAssignment {
   updatedAt: string;
   latestSubmissionId?: number;
   latestSubmissionUrl?: string;
+<<<<<<< HEAD
+=======
+  latestSolutionText?: string;
+>>>>>>> divya/main
   latestNotesOrEvidence?: string;
   latestReviewStatus?: 'PENDING' | 'APPROVED' | 'NEEDS_CORRECTION';
   latestReviewFeedback?: string;
@@ -163,12 +194,21 @@ export interface AssignmentSubmission {
   studentAssignmentId: number;
   assignmentId: number;
   assignmentTitle: string;
+<<<<<<< HEAD
+=======
+  platform?: 'LEETCODE' | 'GEEKSFORGEEKS' | 'HACKERRANK' | 'CUSTOM';
+>>>>>>> divya/main
   difficulty: 'EASY' | 'MEDIUM' | 'HARD';
   topic: string;
   studentId: number;
   studentName: string;
   studentEmail: string;
+<<<<<<< HEAD
   submissionUrl: string;
+=======
+  submissionUrl?: string;
+  solutionText?: string;
+>>>>>>> divya/main
   notesOrEvidence?: string;
   completedAt: string;
   reviewStatus: 'PENDING' | 'APPROVED' | 'NEEDS_CORRECTION';

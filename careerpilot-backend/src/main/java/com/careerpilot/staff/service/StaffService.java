@@ -7,8 +7,11 @@ import com.careerpilot.leetcode.entity.LeetCodeProgressSnapshot;
 import com.careerpilot.leetcode.entity.StudentAssignment;
 import com.careerpilot.leetcode.entity.StudentLeetCodeProfile;
 import com.careerpilot.leetcode.repository.*;
+<<<<<<< HEAD
 import com.careerpilot.leetcode.service.LeetCodeActivityService;
 import com.careerpilot.leetcode.service.LeetCodeProgressSyncService;
+=======
+>>>>>>> divya/main
 import com.careerpilot.staff.dto.AssignStudentRequest;
 import com.careerpilot.staff.dto.StaffDashboardSummaryDto;
 import com.careerpilot.staff.dto.StaffProgressReportDto;
@@ -48,8 +51,11 @@ public class StaffService {
     private final LeetCodeProgressSnapshotRepository snapshotRepository;
     private final StudentAssignmentRepository studentAssignmentRepository;
     private final AssignmentSubmissionRepository submissionRepository;
+<<<<<<< HEAD
     private final LeetCodeProgressSyncService leetCodeProgressSyncService;
     private final LeetCodeActivityService leetCodeActivityService;
+=======
+>>>>>>> divya/main
 
     private static final Pattern USERNAME_PATTERN = Pattern.compile("leetcode\\.com/(?:u/)?([A-Za-z0-9_\\-\\.]+)/?");
 
@@ -184,6 +190,7 @@ public class StaffService {
         return buildStudentSummary(student);
     }
 
+<<<<<<< HEAD
     public StaffLeetCodeRefreshResponse refreshStudentLeetCodeProgress(
             Long staffUserId,
             boolean isSuperAdmin,
@@ -204,6 +211,8 @@ public class StaffService {
         return leetCodeActivityService.getRecentActivity(studentId);
     }
 
+=======
+>>>>>>> divya/main
     @Transactional
     public StudentLeetCodeProfileDto verifyStudentLeetCodeProfile(
             Long staffUserId,
@@ -259,7 +268,10 @@ public class StaffService {
                 .mediumSolved(request.getMediumSolved())
                 .hardSolved(request.getHardSolved())
                 .totalSolved(total)
+<<<<<<< HEAD
                 .totalSubmissions(previousOpt.map(LeetCodeProgressSnapshot::getTotalSubmissions).orElse(null))
+=======
+>>>>>>> divya/main
                 .contestRating(request.getContestRating())
                 .targetProblems(request.getTargetProblems() != null ? request.getTargetProblems() : 0)
                 .source("MANUAL")
@@ -501,7 +513,10 @@ public class StaffService {
                 .mediumSolved(snapshotOpt.map(LeetCodeProgressSnapshot::getMediumSolved).orElse(0))
                 .hardSolved(snapshotOpt.map(LeetCodeProgressSnapshot::getHardSolved).orElse(0))
                 .totalSolved(totalSolved)
+<<<<<<< HEAD
                 .totalSubmissions(snapshotOpt.map(LeetCodeProgressSnapshot::getTotalSubmissions).orElse(null))
+=======
+>>>>>>> divya/main
                 .contestRating(snapshotOpt.map(LeetCodeProgressSnapshot::getContestRating).orElse(null))
                 .targetProblems(target)
                 .lastSnapshotDate(snapshotOpt.map(LeetCodeProgressSnapshot::getSnapshotDate).orElse(null))
@@ -547,7 +562,10 @@ public class StaffService {
                 .mediumSolved(current.getMediumSolved())
                 .hardSolved(current.getHardSolved())
                 .totalSolved(current.getTotalSolved())
+<<<<<<< HEAD
                 .totalSubmissions(current.getTotalSubmissions())
+=======
+>>>>>>> divya/main
                 .contestRating(current.getContestRating())
                 .targetProblems(current.getTargetProblems())
                 .source(current.getSource())

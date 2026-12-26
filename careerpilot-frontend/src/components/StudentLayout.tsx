@@ -6,6 +6,10 @@ import {
   Code2,
   Terminal,
   FileSearch,
+<<<<<<< HEAD
+=======
+  ListChecks,
+>>>>>>> divya/main
   BookOpen,
   User,
   LogOut,
@@ -16,6 +20,11 @@ import {
   ChevronRight,
   Search,
   Sparkles,
+<<<<<<< HEAD
+=======
+  ShieldCheck,
+  Bell,
+>>>>>>> divya/main
 } from 'lucide-react';
 
 interface StudentLayoutProps {
@@ -24,10 +33,20 @@ interface StudentLayoutProps {
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+<<<<<<< HEAD
   { to: '/leetcode-profile', label: 'My LeetCode', icon: Code2 },
   { to: '/coding-assignments', label: 'Coding Tasks', icon: Terminal },
   { to: '/notes', label: 'Study Materials', icon: BookOpen },
   { to: '/resume-analysis', label: 'Resume Analysis', icon: FileSearch },
+=======
+  { to: '/coding-profiles', label: 'Coding Profiles', icon: Code2 },
+  { to: '/coding-assignments', label: 'Coding Tasks', icon: Terminal },
+  { to: '/assessments', label: 'Assessments', icon: ShieldCheck },
+  { to: '/notes', label: 'Study Materials', icon: BookOpen },
+  { to: '/resume-analysis', label: 'Resume Analysis', icon: FileSearch },
+  { to: '/skill-gap', label: 'Skill Gap', icon: ListChecks },
+  { to: '/notifications', label: 'Notifications', icon: Bell },
+>>>>>>> divya/main
   { to: '/profile', label: 'Profile', icon: User },
 ];
 
@@ -47,7 +66,11 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({ children }) => {
   const sidebarWidth = collapsed ? '72px' : '248px';
 
   return (
+<<<<<<< HEAD
     <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--surface-app-bg, #F4F5FB)' }}>
+=======
+    <div className="cp-portal-shell">
+>>>>>>> divya/main
       {/* Mobile Backdrop */}
       {mobileOpen && (
         <div
@@ -62,14 +85,21 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({ children }) => {
         />
       )}
 
+<<<<<<< HEAD
       {/* Deep Indigo Sidebar */}
       <aside
         className={mobileOpen ? 'cp-student-sidebar-mobile-open' : 'cp-student-sidebar'}
+=======
+      {/* Deep Indigo Fixed Sidebar */}
+      <aside
+        className={`cp-portal-sidebar ${mobileOpen ? 'cp-student-sidebar-mobile-open' : 'cp-student-sidebar'}`}
+>>>>>>> divya/main
         style={{
           width: sidebarWidth,
           minWidth: sidebarWidth,
           background: 'linear-gradient(180deg, #1E1B4B 0%, #272262 55%, #312E81 100%)',
           color: '#FFFFFF',
+<<<<<<< HEAD
           display: 'flex',
           flexDirection: 'column',
           flexShrink: 0,
@@ -80,6 +110,9 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({ children }) => {
           left: 0,
           height: '100vh',
           zIndex: 20,
+=======
+          transition: 'width 0.2s ease',
+>>>>>>> divya/main
           boxShadow: '4px 0 24px rgba(30, 27, 75, 0.12)',
         }}
       >
@@ -155,7 +188,11 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({ children }) => {
         </div>
 
         {/* Nav Items */}
+<<<<<<< HEAD
         <nav style={{ flex: 1, padding: '1rem 0.625rem', display: 'flex', flexDirection: 'column', gap: '4px', overflowY: 'auto' }}>
+=======
+        <nav className="cp-portal-sidebar-nav" style={{ padding: '1rem 0.625rem', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+>>>>>>> divya/main
           {navItems.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
@@ -234,6 +271,7 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({ children }) => {
       </aside>
 
       {/* Main Content */}
+<<<<<<< HEAD
       <div
         className="cp-student-main-content"
         style={{
@@ -260,6 +298,10 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({ children }) => {
             zIndex: 15,
           }}
         >
+=======
+      <div className="cp-portal-main-column">
+        <header className="cp-portal-header">
+>>>>>>> divya/main
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: 1, maxWidth: '420px' }}>
             <button
               onClick={() => setMobileOpen(true)}
@@ -309,6 +351,7 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({ children }) => {
             </div>
           </div>
 
+<<<<<<< HEAD
           <div
             style={{
               display: 'flex',
@@ -342,21 +385,86 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({ children }) => {
               </div>
               <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#5B4FE9' }}>
                 Student
+=======
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <button
+              type="button"
+              onClick={() => navigate('/notifications')}
+              aria-label="View notifications"
+              title="Notifications"
+              style={{
+                width: '38px',
+                height: '38px',
+                borderRadius: '10px',
+                border: '1px solid #E6E8F0',
+                backgroundColor: '#FFFFFF',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                color: '#475569',
+              }}
+            >
+              <Bell size={18} />
+            </button>
+
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.625rem',
+                padding: '0.3rem 0.625rem 0.3rem 0.35rem',
+                borderRadius: '999px',
+                backgroundColor: '#F4F5FB',
+                border: '1px solid #E6E8F0',
+              }}
+            >
+              <div
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  background: 'linear-gradient(135deg, #5B4FE9 0%, #7C3AED 100%)',
+                  color: '#FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 700,
+                  fontSize: '0.8125rem',
+                }}
+              >
+                {(user?.name || 'S').charAt(0).toUpperCase()}
+              </div>
+              <div className="cp-student-header-meta" style={{ lineHeight: 1.2 }}>
+                <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#1E293B' }}>
+                  {user?.name}
+                </div>
+                <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#5B4FE9' }}>
+                  Student
+                </div>
+>>>>>>> divya/main
               </div>
             </div>
           </div>
         </header>
 
+<<<<<<< HEAD
         <main style={{ flex: 1, padding: 'clamp(1rem, 2vw, 1.75rem)', overflowX: 'hidden' }}>
+=======
+        <main className="cp-portal-scroll">
+>>>>>>> divya/main
           {children}
         </main>
       </div>
 
       <style>{`
         @media (max-width: 768px) {
+<<<<<<< HEAD
           .cp-student-main-content {
             margin-left: 0 !important;
           }
+=======
+>>>>>>> divya/main
           .cp-student-sidebar {
             display: none !important;
           }
@@ -379,7 +487,11 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({ children }) => {
             width: 248px !important;
             min-width: 248px !important;
             z-index: 50;
+<<<<<<< HEAD
             height: 100vh;
+=======
+            height: 100dvh !important;
+>>>>>>> divya/main
           }
         }
         @media (min-width: 769px) {

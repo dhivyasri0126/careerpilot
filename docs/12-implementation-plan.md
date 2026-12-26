@@ -112,6 +112,7 @@ Any breaking dependency, API, schema, authentication, role, or frontend contract
 
 # 3. Current Baseline
 
+<<<<<<< HEAD
 The current backend is an established Spring Boot application with:
 
 - authentication controller/service
@@ -147,6 +148,34 @@ Known baseline gaps that must be handled deliberately include:
 - production database migration strategy
 
 These are implementation gaps, not reasons to discard the current foundation.
+=======
+The repository already contains a working Spring Boot and React foundation. This inventory is based on the source tree, Flyway migrations, controllers, frontend routes, and focused authentication tests; it does not imply that every feature is complete or production-ready.
+
+### Implemented foundations and vertical slices
+
+- **Authentication and access control:** registration, login, refresh, and logout endpoints under `/api/v1/auth`; JWT access tokens; refresh-token cookie handling; three role names; Spring Security and method-level role checks.
+- **Student and company data:** student profile read/update endpoints; company and company-role catalog; student target company/role fields.
+- **Skill Gap v1:** Super Admin role/requirement management with typed source provenance and review lifecycle; student-owned deterministic snapshots using the latest successfully extracted resume and approved requirements. Results distinguish resume mentions from items requiring verification and provide no score or readiness judgment.
+- **Resume handling:** PDF upload, local file storage, text extraction, latest-resume retrieval, and student-owned download. Upload and extraction are present; AI resume analysis is not established by this inventory.
+- **Staff and administration:** staff/student assignment, staff dashboard and progress reports, CSV export, student tracking/detail endpoints, and admin staff/student management.
+- **Practice and learning:** LeetCode profile submission and public progress sync, progress snapshots, coding assignments/submissions/reviews, learning catalog, and staff-managed learning resources.
+- **Frontend:** public landing, login, and registration pages; protected student, staff, and admin route groups; corresponding profile, resume, skill-gap, tracking, assignments, learning, reports, and admin pages.
+- **Persistence:** PostgreSQL/JPA with eight Flyway migrations covering roles/users/students, companies, resumes, staff and LeetCode tracking, learning resources, student profile backfill, staff-resource links, and Skill Gap provenance/snapshots.
+
+### Still not established as implemented
+
+The source does not establish AI-generated resume analysis, GitHub integration, mock interviews, aptitude/technical test delivery, proctored assessments, or email/in-app notification delivery. LeetCode tracking is implemented; equivalent integrations for other coding platforms are not established. Reports include CSV export; PDF and Excel exports are not established. These remain planned work unless verified in a later inventory.
+
+### Baseline work still required
+
+- Reconcile remaining planned API contracts with actual controller paths, DTOs, responses, and authorization behavior before extending them.
+- Verify staff-to-student scope enforcement and student ownership across every relevant service/API, with focused allow/deny tests.
+- Extend the deterministic Skill Gap v1 only through separately documented, evidence-backed decisions; do not infer missing skills, readiness, or hiring outcomes from resume mentions.
+- Complete production configuration, file-storage, error-contract, observability, and security hardening.
+- Add relevant automated API, authorization, database, and end-to-end coverage as each slice is implemented.
+
+This inventory does not authorize replacing existing authentication, APIs, roles, data, or migrations. Existing behavior remains the compatibility baseline unless a deliberate, documented migration is approved.
+>>>>>>> divya/main
 
 ---
 
@@ -257,8 +286,15 @@ Stabilize the existing authentication foundation before adding protected modules
 ## Preserve
 
 ```text
+<<<<<<< HEAD
 POST /api/auth/register
 POST /api/auth/login
+=======
+POST /api/v1/auth/register
+POST /api/v1/auth/login
+POST /api/v1/auth/refresh
+POST /api/v1/auth/logout
+>>>>>>> divya/main
 ```
 
 Existing role names remain:
@@ -1105,8 +1141,15 @@ The API should grow in dependency order.
 ## Phase A: Existing compatibility
 
 ```text
+<<<<<<< HEAD
 POST /api/auth/register
 POST /api/auth/login
+=======
+POST /api/v1/auth/register
+POST /api/v1/auth/login
+POST /api/v1/auth/refresh
+POST /api/v1/auth/logout
+>>>>>>> divya/main
 GET  /api/test/protected
 ```
 

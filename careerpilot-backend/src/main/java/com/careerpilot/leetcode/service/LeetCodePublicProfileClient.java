@@ -1,7 +1,10 @@
 package com.careerpilot.leetcode.service;
 
 import com.careerpilot.leetcode.dto.LeetCodePublicProfileStats;
+<<<<<<< HEAD
 import com.careerpilot.leetcode.dto.LeetCodeSubmissionActivityDto;
+=======
+>>>>>>> divya/main
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -16,6 +19,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+<<<<<<< HEAD
 import java.time.DateTimeException;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -24,12 +28,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+=======
+import java.util.Map;
+>>>>>>> divya/main
 
 @Component
 public class LeetCodePublicProfileClient {
 
     private static final URI GRAPHQL_URI = URI.create("https://leetcode.com/graphql");
+<<<<<<< HEAD
     private static final int RECENT_SUBMISSION_LIMIT = 20;
+=======
+>>>>>>> divya/main
     private static final String PROFILE_QUERY = """
             query publicProfileStats($username: String!) {
               matchedUser(username: $username) {
@@ -39,10 +49,13 @@ public class LeetCodePublicProfileClient {
                     difficulty
                     count
                   }
+<<<<<<< HEAD
                   totalSubmissionNum {
                     difficulty
                     submissions
                   }
+=======
+>>>>>>> divya/main
                 }
               }
               userContestRanking(username: $username) {
@@ -50,6 +63,7 @@ public class LeetCodePublicProfileClient {
               }
             }
             """;
+<<<<<<< HEAD
     private static final String RECENT_SUBMISSIONS_QUERY = """
             query publicRecentSubmissions($username: String!, $limit: Int!) {
               recentSubmissionList(username: $username, limit: $limit) {
@@ -63,6 +77,8 @@ public class LeetCodePublicProfileClient {
             }
             """;
     private static final Pattern SAFE_TITLE_SLUG = Pattern.compile("[a-z0-9-]+");
+=======
+>>>>>>> divya/main
 
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final HttpClient httpClient = HttpClient.newBuilder()
@@ -70,6 +86,7 @@ public class LeetCodePublicProfileClient {
             .build();
 
     public LeetCodePublicProfileStats fetch(String username) {
+<<<<<<< HEAD
         JsonNode response = executeQuery(PROFILE_QUERY, Map.of("username", username));
         return parseResponse(response, username);
     }
@@ -99,6 +116,13 @@ public class LeetCodePublicProfileClient {
             requestBody = objectMapper.writeValueAsString(Map.of(
                     "query", query,
                     "variables", variables));
+=======
+        String requestBody;
+        try {
+            requestBody = objectMapper.writeValueAsString(Map.of(
+                    "query", PROFILE_QUERY,
+                    "variables", Map.of("username", username)));
+>>>>>>> divya/main
         } catch (JsonProcessingException exception) {
             throw new IllegalStateException("Could not prepare the LeetCode profile request", exception);
         }
@@ -135,14 +159,25 @@ public class LeetCodePublicProfileClient {
                     "LeetCode is temporarily unavailable. Please try again later.");
         }
 
+<<<<<<< HEAD
         try {
             return objectMapper.readTree(response.body());
+=======
+        JsonNode responseJson;
+        try {
+            responseJson = objectMapper.readTree(response.body());
+>>>>>>> divya/main
         } catch (JsonProcessingException exception) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_GATEWAY,
                     "LeetCode returned an unreadable profile response.",
                     exception);
         }
+<<<<<<< HEAD
+=======
+
+        return parseResponse(responseJson, username);
+>>>>>>> divya/main
     }
 
     LeetCodePublicProfileStats parseResponse(JsonNode response, String requestedUsername) {
@@ -178,9 +213,12 @@ public class LeetCodePublicProfileClient {
                     "LeetCode returned inconsistent solved-problem counts.");
         }
 
+<<<<<<< HEAD
         int totalSubmissions = findSubmissionCount(
                 user.path("submitStats").path("totalSubmissionNum"),
                 "All");
+=======
+>>>>>>> divya/main
         JsonNode ranking = response.path("data").path("userContestRanking");
         BigDecimal contestRating = ranking.path("rating").isNumber()
                 ? ranking.path("rating").decimalValue()
@@ -192,6 +230,7 @@ public class LeetCodePublicProfileClient {
                 medium,
                 hard,
                 total,
+<<<<<<< HEAD
                 totalSubmissions,
                 contestRating);
     }
@@ -296,6 +335,112 @@ public class LeetCodePublicProfileClient {
             }
         }
         return difficultyBySlug;
+=======
+                contestRating);
+    }
+
+    public record LeetCodeExtendedStats(
+            String username,
+            int easySolved,
+            int mediumSolved,
+            int hardSolved,
+            int totalSolved,
+            BigDecimal contestRating,
+            Integer globalRank,
+            Integer badgesCount,
+            Integer activeDays,
+            String activitySummary
+    ) {}
+
+    public LeetCodeExtendedStats fetchExtended(String username) {
+        String extendedQuery = """
+                query publicProfileExtended($username: String!) {
+                  matchedUser(username: $username) {
+                    username
+                    submitStats {
+                      acSubmissionNum {
+                        difficulty
+                        count
+                      }
+                    }
+                    badges {
+                      id
+                    }
+                    userCalendar {
+                      totalActiveDays
+                      streak
+                    }
+                  }
+                  userContestRanking(username: $username) {
+                    rating
+                    globalRanking
+                    attendedContestsCount
+                  }
+                }
+                """;
+        String requestBody;
+        try {
+            requestBody = objectMapper.writeValueAsString(Map.of(
+                    "query", extendedQuery,
+                    "variables", Map.of("username", username)));
+        } catch (JsonProcessingException ex) {
+            throw new IllegalStateException("Could not prepare LeetCode extended request", ex);
+        }
+
+        HttpRequest request = HttpRequest.newBuilder(GRAPHQL_URI)
+                .timeout(Duration.ofSeconds(12))
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .header("Origin", "https://leetcode.com")
+                .header("Referer", "https://leetcode.com/")
+                .header("User-Agent", "CareerPilot public profile statistics")
+                .POST(HttpRequest.BodyPublishers.ofString(requestBody))
+                .build();
+
+        try {
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() >= 200 && response.statusCode() < 300) {
+                JsonNode root = objectMapper.readTree(response.body());
+                if (!root.path("errors").isArray() || root.path("errors").isEmpty()) {
+                    JsonNode user = root.path("data").path("matchedUser");
+                    if (user.isObject()) {
+                        LeetCodePublicProfileStats base = parseResponse(root, username);
+                        JsonNode ranking = root.path("data").path("userContestRanking");
+                        Integer globalRank = ranking.path("globalRanking").canConvertToInt()
+                                ? ranking.path("globalRanking").asInt()
+                                : null;
+                        int attended = ranking.path("attendedContestsCount").asInt(0);
+                        JsonNode badges = user.path("badges");
+                        Integer badgesCount = badges.isArray() ? badges.size() : null;
+                        JsonNode calendar = user.path("userCalendar");
+                        Integer activeDays = calendar.path("totalActiveDays").canConvertToInt()
+                                ? calendar.path("totalActiveDays").asInt()
+                                : null;
+                        int streak = calendar.path("streak").asInt(0);
+
+                        String summary = base.totalSolved() + " solved"
+                                + (attended > 0 ? " · " + attended + " contests" : "")
+                                + (activeDays != null ? " · " + activeDays + " active days" : "")
+                                + (streak > 0 ? " · " + streak + "-day streak" : "");
+                        return new LeetCodeExtendedStats(
+                                base.username(), base.easySolved(), base.mediumSolved(), base.hardSolved(),
+                                base.totalSolved(), base.contestRating(), globalRank, badgesCount, activeDays, summary);
+                    }
+                }
+            }
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "The LeetCode profile request was interrupted. Please try again.", ex);
+        } catch (Exception ignored) {
+            // Fall back cleanly to base public query below
+        }
+
+        LeetCodePublicProfileStats base = fetch(username);
+        return new LeetCodeExtendedStats(
+                base.username(), base.easySolved(), base.mediumSolved(), base.hardSolved(),
+                base.totalSolved(), base.contestRating(), null, null, null, base.totalSolved() + " solved");
+>>>>>>> divya/main
     }
 
     private int findCount(JsonNode submissions, String difficulty) {
@@ -319,6 +464,7 @@ public class LeetCodePublicProfileClient {
                 HttpStatus.BAD_GATEWAY,
                 "LeetCode returned incomplete solved-problem statistics.");
     }
+<<<<<<< HEAD
 
     private int findSubmissionCount(JsonNode submissions, String difficulty) {
         if (!submissions.isArray()) {
@@ -350,4 +496,6 @@ public class LeetCodePublicProfileClient {
             String language,
             Instant submittedAt) {
     }
+=======
+>>>>>>> divya/main
 }

@@ -30,6 +30,10 @@
 		<java.version>21</java.version>
 		<jjwt.version>0.12.6</jjwt.version>
 		<pdfbox.version>3.0.3</pdfbox.version>
+<<<<<<< HEAD
+=======
+		<poi.version>5.4.0</poi.version>
+>>>>>>> divya/main
 	</properties>
 	<dependencies>
 		<dependency>
@@ -90,13 +94,33 @@
 			<scope>runtime</scope>
 		</dependency>
 
+<<<<<<< HEAD
 		<!-- PDF Text Extraction -->
+=======
+		<!-- PDF Text Extraction & PDF Report Generation -->
+>>>>>>> divya/main
 		<dependency>
 			<groupId>org.apache.pdfbox</groupId>
 			<artifactId>pdfbox</artifactId>
 			<version>${pdfbox.version}</version>
 		</dependency>
 
+<<<<<<< HEAD
+=======
+		<!-- Email Notifications -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
+
+		<!-- Excel (.xlsx) Report Generation -->
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>${poi.version}</version>
+		</dependency>
+
+>>>>>>> divya/main
 		<dependency>
 			<groupId>com.h2database</groupId>
 			<artifactId>h2</artifactId>

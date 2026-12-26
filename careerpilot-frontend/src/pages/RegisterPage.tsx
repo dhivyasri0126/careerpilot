@@ -5,12 +5,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useAuth } from '../context/AuthContext';
 import { apiClient } from '../api/client';
 import { registerSchema, type RegisterFormValues } from '../validations';
-import { FormField, Input } from '../components/ui/FormField';
-import { GraduationCap, Sparkles, CheckCircle2, Eye, EyeOff } from 'lucide-react';
+import { FormField, Input, Select } from '../components/ui/FormField';
+import { GraduationCap, Sparkles, CheckCircle2 } from 'lucide-react';
 
 export const RegisterPage: React.FC = () => {
   const [serverError, setServerError] = useState<string | null>(null);
-  const [showPassword, setShowPassword] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -25,6 +24,7 @@ export const RegisterPage: React.FC = () => {
       name: '',
       email: '',
       password: '',
+      role: 'STUDENT',
     },
   });
 
@@ -54,7 +54,7 @@ export const RegisterPage: React.FC = () => {
         alignItems: 'center',
         justifyContent: 'center',
         padding: 'clamp(1rem, 3vw, 2.5rem)',
-        background: 'linear-gradient(135deg, #F4F5FB 0%, #EEF2FF 50%, #E0E7FF 100%)',
+        background: 'linear-gradient(135deg, #EEF2FF 0%, #F4F5FB 50%, #EDE9FE 100%)',
       }}
     >
       <div
@@ -66,14 +66,14 @@ export const RegisterPage: React.FC = () => {
           backgroundColor: '#FFFFFF',
           borderRadius: '20px',
           overflow: 'hidden',
-          boxShadow: '0 20px 45px rgba(30, 27, 75, 0.16)',
-          border: '1px solid #E0E7FF',
+          boxShadow: '0 20px 45px rgba(30, 27, 75, 0.12)',
+          border: '1px solid #E6E8F0',
         }}
       >
         {/* Left Gradient Panel */}
         <div
           style={{
-            background: 'linear-gradient(155deg, #1E1B4B 0%, #272262 55%, #312E81 100%)',
+            background: 'linear-gradient(155deg, #EEF2FF 0%, #E0E7FF 45%, #DDD6FE 100%)',
             padding: 'clamp(2rem, 4vw, 3rem)',
             display: 'flex',
             flexDirection: 'column',
@@ -91,25 +91,25 @@ export const RegisterPage: React.FC = () => {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 6px 16px rgba(2, 132, 199, 0.35)',
+                  boxShadow: '0 6px 16px rgba(91, 79, 233, 0.35)',
                 }}
               >
                 <GraduationCap size={24} color="#FFFFFF" />
               </div>
               <div>
-                <div style={{ fontWeight: 800, fontSize: '1.25rem', color: '#FFFFFF' }}>
-                  CareerPilot <span style={{ color: '#C7D2FE' }}>AI</span>
+                <div style={{ fontWeight: 800, fontSize: '1.25rem', color: '#1E1B4B' }}>
+                  CareerPilot <span style={{ color: '#5B4FE9' }}>AI</span>
                 </div>
-                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#C7D2FE' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#4338CA' }}>
                   Empower · Prepare · Achieve
                 </div>
               </div>
             </div>
 
-            <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#FFFFFF', margin: '0 0 0.75rem 0' }}>
+            <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#1E1B4B', margin: '0 0 0.75rem 0' }}>
               Start Your Placement Journey
             </h2>
-            <p style={{ margin: '0 0 1.5rem 0', fontSize: '0.9375rem', color: '#E0E7FF', lineHeight: 1.6 }}>
+            <p style={{ margin: '0 0 1.5rem 0', fontSize: '0.9375rem', color: '#475569', lineHeight: 1.6 }}>
               Join your cohort on CareerPilot AI to track coding progress, access curated study notes, and prepare for top recruiters.
             </p>
           </div>
@@ -120,8 +120,8 @@ export const RegisterPage: React.FC = () => {
               'Curated DSA & Aptitude study materials',
               'Resume analysis aligned to target roles',
             ].map((item) => (
-              <div key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8125rem', color: '#FFFFFF', fontWeight: 600 }}>
-                <CheckCircle2 size={16} color="#C4B5FD" />
+              <div key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8125rem', color: '#312E81', fontWeight: 600 }}>
+                <CheckCircle2 size={16} color="#5B4FE9" />
                 <span>{item}</span>
               </div>
             ))}
@@ -131,11 +131,11 @@ export const RegisterPage: React.FC = () => {
         {/* Right Form Panel */}
         <div style={{ padding: 'clamp(2rem, 4vw, 3rem)' }}>
           <div style={{ marginBottom: '1.5rem' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', padding: '0.25rem 0.625rem', borderRadius: '999px', backgroundColor: '#EEF2FF', color: '#4338CA', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.625rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', padding: '0.25rem 0.625rem', borderRadius: '999px', backgroundColor: '#EEF2FF', color: '#4F46E5', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.625rem' }}>
               <Sparkles size={13} />
-              <span>Student Registration</span>
+              <span>Create Account</span>
             </div>
-            <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.25rem 0' }}>
+            <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#1E1B4B', margin: '0 0 0.25rem 0' }}>
               Register
             </h1>
             <p style={{ margin: 0, color: '#64748B', fontSize: '0.875rem' }}>
@@ -184,38 +184,21 @@ export const RegisterPage: React.FC = () => {
             </FormField>
 
             <FormField label="Password" htmlFor="reg-password" requiredIndicator error={errors.password?.message}>
-              <div style={{ position: 'relative' }}>
-                <Input
-                  id="reg-password"
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="Minimum 6 characters"
-                  autoComplete="new-password"
-                  hasError={!!errors.password}
-                  style={{ paddingRight: '2.75rem' }}
-                  {...register('password')}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  style={{
-                    position: 'absolute',
-                    right: '0.75rem',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'none',
-                    border: 'none',
-                    padding: '0.25rem',
-                    cursor: 'pointer',
-                    color: '#64748B',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
+              <Input
+                id="reg-password"
+                type="password"
+                placeholder="Minimum 6 characters"
+                autoComplete="new-password"
+                hasError={!!errors.password}
+                {...register('password')}
+              />
+            </FormField>
+
+            <FormField label="Account Role" htmlFor="reg-role" error={errors.role?.message}>
+              <Select id="reg-role" hasError={!!errors.role} {...register('role')}>
+                <option value="STUDENT">Student</option>
+                <option value="STAFF">Staff / Placement Coordinator</option>
+              </Select>
             </FormField>
 
             <button
@@ -230,26 +213,23 @@ export const RegisterPage: React.FC = () => {
                 fontWeight: 600,
                 background: isSubmitting
                   ? '#A5B4FC'
-                  : 'linear-gradient(135deg, #1E1B4B 0%, #312E81 100%)',
+                  : 'linear-gradient(135deg, #5B4FE9 0%, #7C3AED 100%)',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: '10px',
                 cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                boxShadow: '0 6px 16px rgba(30, 27, 75, 0.28)',
+                boxShadow: '0 6px 16px rgba(91, 79, 233, 0.28)',
               }}
             >
-              {isSubmitting ? 'Creating Account...' : 'Create Student Account'}
+              {isSubmitting ? 'Creating Account...' : 'Create Account'}
             </button>
           </form>
 
           <p style={{ marginTop: '1.25rem', textAlign: 'center', fontSize: '0.875rem', color: '#64748B' }}>
             Already have an account?{' '}
-            <Link to="/login" style={{ color: '#4338CA', fontWeight: 600, textDecoration: 'none' }}>
+            <Link to="/login" style={{ color: '#4F46E5', fontWeight: 600, textDecoration: 'none' }}>
               Sign In
             </Link>
-          </p>
-          <p style={{ marginTop: '0.5rem', textAlign: 'center', fontSize: '0.75rem', color: '#94A3B8' }}>
-            Staff accounts are provisioned by your platform administrator.
           </p>
         </div>
       </div>

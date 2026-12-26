@@ -5,9 +5,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.web.server.ResponseStatusException;
 
+<<<<<<< HEAD
 import java.time.Instant;
 import java.util.Map;
 
+=======
+>>>>>>> divya/main
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -29,9 +32,12 @@ class LeetCodePublicProfileClientTest {
                           {"difficulty": "Easy", "count": 12},
                           {"difficulty": "Medium", "count": 8},
                           {"difficulty": "Hard", "count": 3}
+<<<<<<< HEAD
                         ],
                         "totalSubmissionNum": [
                           {"difficulty": "All", "submissions": 100}
+=======
+>>>>>>> divya/main
                         ]
                       }
                     },
@@ -47,11 +53,15 @@ class LeetCodePublicProfileClientTest {
         assertEquals(8, stats.mediumSolved());
         assertEquals(3, stats.hardSolved());
         assertEquals(23, stats.totalSolved());
+<<<<<<< HEAD
         assertEquals(100, stats.totalSubmissions());
+=======
+>>>>>>> divya/main
         assertEquals("1542.75", stats.contestRating().toPlainString());
     }
 
     @Test
+<<<<<<< HEAD
     void parseRecentSubmissions_deduplicatesIdsAndMapsDifficulty() throws Exception {
         var response = objectMapper.readTree("""
                 {
@@ -98,6 +108,8 @@ class LeetCodePublicProfileClientTest {
     }
 
     @Test
+=======
+>>>>>>> divya/main
     void parseResponse_rejectsUnavailableProfile() throws Exception {
         var response = objectMapper.readTree("""
                 {"data": {"matchedUser": null, "userContestRanking": null}}

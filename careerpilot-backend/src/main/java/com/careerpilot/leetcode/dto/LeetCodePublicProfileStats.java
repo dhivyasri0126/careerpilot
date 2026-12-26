@@ -8,6 +8,9 @@ public record LeetCodePublicProfileStats(
         int mediumSolved,
         int hardSolved,
         int totalSolved,
+<<<<<<< HEAD
         int totalSubmissions,
+=======
+>>>>>>> divya/main
         BigDecimal contestRating) {
 }

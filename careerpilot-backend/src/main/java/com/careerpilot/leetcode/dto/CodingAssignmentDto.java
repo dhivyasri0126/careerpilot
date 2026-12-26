@@ -16,6 +16,12 @@ public class CodingAssignmentDto {
     private String title;
     private String description;
     private String problemUrl;
+<<<<<<< HEAD
+=======
+    private String platform;
+    private String assignmentType;
+    private String expectedOutcomes;
+>>>>>>> divya/main
     private String difficulty;
     private String topic;
     private String targetBatch;
@@ -30,4 +36,8 @@ public class CodingAssignmentDto {
     private long assignedCount;
     private long completedCount;
     private long pendingReviewCount;
+<<<<<<< HEAD
+=======
+    private long overdueCount;
+>>>>>>> divya/main
 }

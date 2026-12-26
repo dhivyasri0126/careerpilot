@@ -46,6 +46,30 @@ public class LearningResource {
     @Column(name = "display_order", nullable = false)
     private Integer displayOrder;
 
+<<<<<<< HEAD
+=======
+    @Column(length = 120)
+    private String subject;
+
+    @Column(nullable = false, length = 30)
+    private String difficulty = "BEGINNER";
+
+    @Column(name = "skill_tag", length = 120)
+    private String skillTag;
+
+    @Column(name = "stored_file_key", length = 500)
+    private String storedFileKey;
+
+    @Column(name = "original_filename", length = 255)
+    private String originalFilename;
+
+    @Column(name = "content_type", length = 120)
+    private String contentType;
+
+    @Column(name = "file_size_bytes")
+    private Long fileSizeBytes;
+
+>>>>>>> divya/main
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by_user_id")
     private User createdBy;

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+<<<<<<< HEAD
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { apiClient } from '../api/client';
@@ -11,10 +12,18 @@ import type {
 import { StaffLayout } from '../components/StaffLayout';
 import { LeetCodeDailyActivityChart } from '../components/LeetCodeDailyActivityChart';
 import { ExternalLink, Search, Code2, Target, TrendingUp, ArrowUpRight, AlertCircle, RefreshCw, Activity } from 'lucide-react';
+=======
+import { Link } from 'react-router-dom';
+import { apiClient } from '../api/client';
+import type { StaffStudentSummary, LeetCodeProgressSnapshot } from '../types/staff';
+import { StaffLayout } from '../components/StaffLayout';
+import { ExternalLink, Search, Code2, Target, TrendingUp, ArrowUpRight, AlertCircle } from 'lucide-react';
+>>>>>>> divya/main
 
 export const LeetCodeTracking: React.FC = () => {
   const [students, setStudents] = useState<StaffStudentSummary[]>([]);
   const [selectedStudentId, setSelectedStudentId] = useState<number | null>(null);
+<<<<<<< HEAD
   const [snapshotState, setSnapshotState] = useState<{
     studentId: number;
     snapshots: LeetCodeProgressSnapshot[];
@@ -29,6 +38,10 @@ export const LeetCodeTracking: React.FC = () => {
   const [refreshing, setRefreshing] = useState(false);
   const [refreshError, setRefreshError] = useState<string | null>(null);
   const [refreshSuccess, setRefreshSuccess] = useState<string | null>(null);
+=======
+  const [snapshots, setSnapshots] = useState<LeetCodeProgressSnapshot[]>([]);
+  const [loadingSnapshots, setLoadingSnapshots] = useState(false);
+>>>>>>> divya/main
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -66,6 +79,35 @@ export const LeetCodeTracking: React.FC = () => {
     };
   }, []);
 
+<<<<<<< HEAD
+=======
+  useEffect(() => {
+    if (!selectedStudentId) return;
+    let ignore = false;
+    const loadSnapshots = async () => {
+      try {
+        setLoadingSnapshots(true);
+        const res = await apiClient.get<LeetCodeProgressSnapshot[]>(`/staff/students/${selectedStudentId}/snapshots`);
+        if (!ignore) {
+          setSnapshots(res.data);
+        }
+      } catch {
+        if (!ignore) {
+          setSnapshots([]);
+        }
+      } finally {
+        if (!ignore) {
+          setLoadingSnapshots(false);
+        }
+      }
+    };
+    loadSnapshots();
+    return () => {
+      ignore = true;
+    };
+  }, [selectedStudentId]);
+
+>>>>>>> divya/main
   const filteredStudents = students.filter((s) => {
     if (targetFilter === 'met' && !s.meetingTarget) return false;
     if (targetFilter === 'unmet' && s.meetingTarget) return false;
@@ -82,6 +124,7 @@ export const LeetCodeTracking: React.FC = () => {
     students.find((s) => s.studentId === selectedStudentId) ||
     filteredStudents[0] ||
     null;
+<<<<<<< HEAD
   const activeStudentId = selectedStudent?.studentId ?? null;
 
   useEffect(() => {
@@ -176,6 +219,8 @@ export const LeetCodeTracking: React.FC = () => {
       setRefreshing(false);
     }
   };
+=======
+>>>>>>> divya/main
 
   // Chronological snapshots for chart
   const chartSnapshots = [...snapshots].reverse().slice(-8);
@@ -355,6 +400,7 @@ export const LeetCodeTracking: React.FC = () => {
                     </div>
                   </div>
 
+<<<<<<< HEAD
                   <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap', alignItems: 'center' }}>
                     <div style={{ width: '100%', color: 'var(--color-neutral-500, #71717A)', fontSize: '0.75rem', textAlign: 'right' }}>
                       Last updated: {selectedStudent.lastSnapshotDate
@@ -396,6 +442,9 @@ export const LeetCodeTracking: React.FC = () => {
                       />
                       {refreshing ? 'Refreshing…' : 'Refresh LeetCode Status'}
                     </button>
+=======
+                  <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap' }}>
+>>>>>>> divya/main
                     {selectedStudent.leetcodeUrl && (
                       <a
                         href={selectedStudent.leetcodeUrl}
@@ -440,6 +489,7 @@ export const LeetCodeTracking: React.FC = () => {
                   </div>
                 </div>
 
+<<<<<<< HEAD
                 {refreshError && (
                   <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1rem', border: '1px solid var(--color-danger-100, #FEE2E2)', borderRadius: 'var(--radius-md, 6px)', backgroundColor: 'var(--color-danger-50, #FEF2F2)', color: 'var(--color-danger-700, #B91C1C)', fontSize: '0.8125rem' }}>
                     <AlertCircle size={16} />
@@ -459,11 +509,15 @@ export const LeetCodeTracking: React.FC = () => {
                 )}
 
                 {/* Current public LeetCode statistics */}
+=======
+                {/* 4 Difficulty Stat Cards (Matches Reference Screen 5) */}
+>>>>>>> divya/main
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1rem' }}>
                   <MetricBox label="Total Solved" value={selectedStudent.totalSolved || 0} color="#5B4FE9" bg="#EEF2FF" icon={<Code2 size={18} color="#5B4FE9" />} />
                   <MetricBox label="Easy" value={selectedStudent.easySolved || 0} color="#059669" bg="#ECFDF5" icon={<TrendingUp size={18} color="#059669" />} />
                   <MetricBox label="Medium" value={selectedStudent.mediumSolved || 0} color="#D97706" bg="#FFFBEB" icon={<Target size={18} color="#D97706" />} />
                   <MetricBox label="Hard" value={selectedStudent.hardSolved || 0} color="#DC2626" bg="#FEF2F2" icon={<Target size={18} color="#DC2626" />} />
+<<<<<<< HEAD
                   <MetricBox label="Total Submissions" value={selectedStudent.totalSubmissions ?? 'Unavailable'} color="var(--color-neutral-800, #27272A)" bg="var(--surface-app-bg, #F8FAFC)" icon={<Activity size={18} color="var(--color-neutral-700, #3F3F46)" />} />
                   <MetricBox label="Contest Rating" value={selectedStudent.contestRating != null ? selectedStudent.contestRating.toFixed(1) : 'Unavailable'} color="var(--color-neutral-800, #27272A)" bg="var(--surface-app-bg, #F8FAFC)" icon={<Target size={18} color="var(--color-neutral-700, #3F3F46)" />} />
                 </div>
@@ -474,6 +528,10 @@ export const LeetCodeTracking: React.FC = () => {
                   error={activityError}
                 />
 
+=======
+                </div>
+
+>>>>>>> divya/main
                 {/* Progress Over Time Chart */}
                 <div
                   style={{
@@ -533,6 +591,7 @@ export const LeetCodeTracking: React.FC = () => {
       </div>
 
       <style>{`
+<<<<<<< HEAD
         @keyframes cp-refresh-spin {
           to { transform: rotate(360deg); }
         }
@@ -544,6 +603,8 @@ export const LeetCodeTracking: React.FC = () => {
             animation: none;
           }
         }
+=======
+>>>>>>> divya/main
         @media (max-width: 900px) {
           .cp-lc-split-grid {
             grid-template-columns: 1fr !important;
@@ -554,7 +615,11 @@ export const LeetCodeTracking: React.FC = () => {
   );
 };
 
+<<<<<<< HEAD
 const MetricBox: React.FC<{ label: string; value: React.ReactNode; color: string; bg: string; icon: React.ReactNode }> = ({ label, value, color, bg, icon }) => (
+=======
+const MetricBox: React.FC<{ label: string; value: number; color: string; bg: string; icon: React.ReactNode }> = ({ label, value, color, bg, icon }) => (
+>>>>>>> divya/main
   <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E6E8F0', borderRadius: '14px', padding: '1rem', boxShadow: '0 2px 8px rgba(30,27,75,0.03)' }}>
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
       <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#64748B' }}>{label}</span>
@@ -574,6 +639,7 @@ const filterPill = (active: boolean): React.CSSProperties => ({
   fontWeight: 600,
   cursor: 'pointer',
 });
+<<<<<<< HEAD
 
 function getApiErrorMessage(error: unknown, fallback: string): string {
   if (axios.isAxiosError<{ message?: unknown; detail?: unknown; title?: unknown } | string>(error)) {
@@ -602,3 +668,5 @@ function getApiErrorMessage(error: unknown, fallback: string): string {
   }
   return fallback;
 }
+=======
+>>>>>>> divya/main

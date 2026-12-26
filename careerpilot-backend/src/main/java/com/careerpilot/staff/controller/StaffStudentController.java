@@ -89,6 +89,7 @@ public class StaffStudentController {
         return ResponseEntity.ok(staffService.getProgressSnapshots(user.getId(), isSuperAdmin, studentId));
     }
 
+<<<<<<< HEAD
     @PostMapping("/{studentId}/leetcode/refresh")
     public ResponseEntity<StaffLeetCodeRefreshResponse> refreshStudentLeetCode(
             Authentication authentication,
@@ -111,6 +112,8 @@ public class StaffStudentController {
                 staffService.getStudentLeetCodeActivity(user.getId(), isSuperAdmin, studentId));
     }
 
+=======
+>>>>>>> divya/main
     private User getUserFromAuth(Authentication authentication) {
         return userRepository.findByEmail(authentication.getName())
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));

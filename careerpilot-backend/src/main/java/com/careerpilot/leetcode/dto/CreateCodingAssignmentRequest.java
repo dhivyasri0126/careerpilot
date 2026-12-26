@@ -22,6 +22,7 @@ public class CreateCodingAssignmentRequest {
 
     private String description;
 
+<<<<<<< HEAD
     @NotBlank(message = "Problem URL is required")
     @Pattern(
             regexp = "^https://(www\\.)?leetcode\\.com/problems/[A-Za-z0-9_\\-\\.]+/?.*$",
@@ -29,6 +30,18 @@ public class CreateCodingAssignmentRequest {
     )
     private String problemUrl;
 
+=======
+    private String problemUrl;
+
+    @Builder.Default
+    private String platform = "LEETCODE"; // LEETCODE, GEEKSFORGEEKS, HACKERRANK, CUSTOM
+
+    @Builder.Default
+    private String assignmentType = "CODING_PROBLEM"; // CODING_PROBLEM, CUSTOM
+
+    private String expectedOutcomes;
+
+>>>>>>> divya/main
     @NotBlank(message = "Difficulty is required (EASY, MEDIUM, HARD)")
     private String difficulty;
 

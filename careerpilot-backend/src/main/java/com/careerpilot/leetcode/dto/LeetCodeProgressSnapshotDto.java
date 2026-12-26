@@ -20,7 +20,10 @@ public class LeetCodeProgressSnapshotDto {
     private Integer mediumSolved;
     private Integer hardSolved;
     private Integer totalSolved;
+<<<<<<< HEAD
     private Integer totalSubmissions;
+=======
+>>>>>>> divya/main
     private BigDecimal contestRating;
     private Integer targetProblems;
     private String source; // MANUAL, AUTOMATED, STUDENT_SUBMITTED

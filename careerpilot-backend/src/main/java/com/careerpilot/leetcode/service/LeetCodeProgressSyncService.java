@@ -1,7 +1,10 @@
 package com.careerpilot.leetcode.service;
 
 import com.careerpilot.leetcode.dto.LeetCodeProgressSnapshotDto;
+<<<<<<< HEAD
 import com.careerpilot.leetcode.dto.StaffLeetCodeRefreshResponse;
+=======
+>>>>>>> divya/main
 import com.careerpilot.leetcode.repository.StudentLeetCodeProfileRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -15,7 +18,10 @@ public class LeetCodeProgressSyncService {
     private final StudentLeetCodeProfileRepository profileRepository;
     private final LeetCodePublicProfileClient publicProfileClient;
     private final LeetCodeProgressSnapshotService snapshotService;
+<<<<<<< HEAD
     private final LeetCodeActivityService activityService;
+=======
+>>>>>>> divya/main
 
     public LeetCodeProgressSnapshotDto syncStudentProgress(Long userId) {
         String username = profileRepository.findLeetcodeUsernameByStudentUserId(userId)
@@ -25,6 +31,7 @@ public class LeetCodeProgressSyncService {
 
         return snapshotService.recordPublicProfileSync(userId, publicProfileClient.fetch(username));
     }
+<<<<<<< HEAD
 
     public StaffLeetCodeRefreshResponse syncStudentProgressForStaff(Long userId, Long studentId) {
         String username = profileRepository.findLeetcodeUsernameByStudentUserId(userId)
@@ -41,4 +48,6 @@ public class LeetCodeProgressSyncService {
                 snapshot,
                 activityService.getRecentActivity(studentId));
     }
+=======
+>>>>>>> divya/main
 }

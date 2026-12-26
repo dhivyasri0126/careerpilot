@@ -63,6 +63,11 @@ public class ResumeService {
             extractedStatus = "FAILED";
         }
 
+<<<<<<< HEAD
+=======
+        int nextVersion = resumeRepository.findByStudentIdOrderByCreatedAtDesc(student.getId()).size() + 1;
+
+>>>>>>> divya/main
         // 3. Save Resume Entity
         Resume resume = Resume.builder()
                 .student(student)
@@ -73,6 +78,10 @@ public class ResumeService {
                 .extractedText(extractedText)
                 .extractedTextStatus(extractedStatus)
                 .analysisStatus("NOT_ANALYZED")
+<<<<<<< HEAD
+=======
+                .versionNumber(nextVersion)
+>>>>>>> divya/main
                 .build();
 
         Resume saved = resumeRepository.save(resume);

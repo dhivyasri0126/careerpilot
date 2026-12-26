@@ -67,6 +67,71 @@ html, body, #root {
   overflow-x: hidden;
 }
 
+<<<<<<< HEAD
+=======
+/* Fixed-viewport portal shell: locks sidebar + header, scrolls only main pane */
+.cp-portal-shell {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--surface-app-bg, #F4F5FB);
+}
+
+.cp-portal-main-column {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cp-portal-header {
+  flex-shrink: 0;
+  height: 64px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--surface-divider, #E6E8F0);
+  padding: 0 clamp(1rem, 2vw, 1.75rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 15;
+}
+
+.cp-portal-scroll {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: clamp(1rem, 2vw, 1.75rem);
+}
+
+.cp-portal-sidebar {
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.cp-portal-sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+>>>>>>> divya/main
 /* Accessible focus ring for keyboard navigation */
 :focus-visible {
   outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, #2563EB);

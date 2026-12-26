@@ -96,6 +96,7 @@ public class JwtTokenProvider {
         return claims.get("userId", Long.class);
     }
 
+<<<<<<< HEAD
     public boolean isRefreshToken(String token) {
         Claims claims = Jwts.parser()
                 .verifyWith(key)
@@ -106,6 +107,8 @@ public class JwtTokenProvider {
         return "refresh".equals(claims.get("type", String.class));
     }
 
+=======
+>>>>>>> divya/main
     public boolean validateToken(String token) {
         try {
             Jwts.parser()

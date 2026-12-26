@@ -3,7 +3,11 @@ import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { apiClient } from '../api/client';
 import { ResumeUpload } from '../components/ResumeUpload';
+<<<<<<< HEAD
 import { Target, FileText, CheckCircle2, ArrowRight, BookOpen, Sparkles, Code2, ListTodo } from 'lucide-react';
+=======
+import { Target, FileText, CheckCircle2, ArrowRight, BookOpen, Sparkles, Code2, ListTodo, ShieldCheck, Bell } from 'lucide-react';
+>>>>>>> divya/main
 
 interface StudentProfile {
   id: number;
@@ -448,15 +452,26 @@ export const DashboardPage: React.FC = () => {
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--color-neutral-900, #18181B)' }}>
+<<<<<<< HEAD
                 My LeetCode Profile
               </h3>
               <p style={{ margin: '0.2rem 0 0 0', color: 'var(--color-neutral-500, #71717A)', fontSize: '0.8125rem' }}>
                 Submit profile URL, track verification, and view verified solve counts.
+=======
+                My Coding Profiles
+              </h3>
+              <p style={{ margin: '0.2rem 0 0 0', color: 'var(--color-neutral-500, #71717A)', fontSize: '0.8125rem' }}>
+                Link LeetCode, GeeksforGeeks & HackerRank profiles and track history.
+>>>>>>> divya/main
               </p>
             </div>
           </div>
           <Link
+<<<<<<< HEAD
             to="/leetcode-profile"
+=======
+            to="/coding-profiles"
+>>>>>>> divya/main
             style={{
               padding: '0.5rem 0.875rem',
               borderRadius: 'var(--radius-md, 6px)',
@@ -468,7 +483,11 @@ export const DashboardPage: React.FC = () => {
               whiteSpace: 'nowrap',
             }}
           >
+<<<<<<< HEAD
             Manage Profile →
+=======
+            Manage Profiles →
+>>>>>>> divya/main
           </Link>
         </div>
 
@@ -526,6 +545,119 @@ export const DashboardPage: React.FC = () => {
             View Tasks →
           </Link>
         </div>
+<<<<<<< HEAD
+=======
+
+        <div
+          style={{
+            backgroundColor: 'var(--surface-card, #FFFFFF)',
+            borderRadius: 'var(--radius-lg, 8px)',
+            border: '1px solid var(--surface-divider, #E5E7EB)',
+            padding: '1.25rem',
+            boxShadow: 'var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.05))',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1rem',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem' }}>
+            <div
+              style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: 'var(--radius-md, 6px)',
+                backgroundColor: 'rgba(124, 58, 237, 0.12)',
+                color: '#7C3AED',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <ShieldCheck size={24} />
+            </div>
+            <div>
+              <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--color-neutral-900, #18181B)' }}>
+                Mock Interviews & Assessments
+              </h3>
+              <p style={{ margin: '0.2rem 0 0 0', color: 'var(--color-neutral-500, #71717A)', fontSize: '0.8125rem' }}>
+                Take timed Technical, Aptitude, Coding, and HR rounds with consent-based proctoring.
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/assessments"
+            style={{
+              padding: '0.5rem 0.875rem',
+              borderRadius: 'var(--radius-md, 6px)',
+              backgroundColor: '#5B4FE9',
+              color: '#FFFFFF',
+              textDecoration: 'none',
+              fontSize: '0.8125rem',
+              fontWeight: 500,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Open Rounds →
+          </Link>
+        </div>
+
+        <div
+          style={{
+            backgroundColor: 'var(--surface-card, #FFFFFF)',
+            borderRadius: 'var(--radius-lg, 8px)',
+            border: '1px solid var(--surface-divider, #E5E7EB)',
+            padding: '1.25rem',
+            boxShadow: 'var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.05))',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1rem',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem' }}>
+            <div
+              style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: 'var(--radius-md, 6px)',
+                backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                color: '#059669',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <Bell size={24} />
+            </div>
+            <div>
+              <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--color-neutral-900, #18181B)' }}>
+                Notification History
+              </h3>
+              <p style={{ margin: '0.2rem 0 0 0', color: 'var(--color-neutral-500, #71717A)', fontSize: '0.8125rem' }}>
+                Review task alerts, approaching deadlines, feedback, and study material assignments.
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/notifications"
+            style={{
+              padding: '0.5rem 0.875rem',
+              borderRadius: 'var(--radius-md, 6px)',
+              backgroundColor: '#059669',
+              color: '#FFFFFF',
+              textDecoration: 'none',
+              fontSize: '0.8125rem',
+              fontWeight: 500,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            View Alerts →
+          </Link>
+        </div>
+>>>>>>> divya/main
       </div>
 
       {/* Design System Banner */}

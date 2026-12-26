@@ -132,9 +132,30 @@ public class StudentLeetCodeService {
             throw new AccessDeniedException("You are not authorized to submit for this assignment");
         }
 
+<<<<<<< HEAD
         AssignmentSubmission submission = AssignmentSubmission.builder()
                 .studentAssignment(sa)
                 .submissionUrl(request.getSubmissionUrl().trim())
+=======
+        String submissionUrl = request.getSubmissionUrl() != null && !request.getSubmissionUrl().isBlank()
+                ? request.getSubmissionUrl().trim()
+                : null;
+        String solutionText = request.getSolutionText() != null && !request.getSolutionText().isBlank()
+                ? request.getSolutionText().trim()
+                : null;
+
+        if (submissionUrl == null && solutionText == null) {
+            throw new IllegalArgumentException("Provide either a submission HTTPS link or your solution text/code.");
+        }
+        if (submissionUrl != null && !submissionUrl.startsWith("https://")) {
+            throw new IllegalArgumentException("Submission URL must be a valid HTTPS URL.");
+        }
+
+        AssignmentSubmission submission = AssignmentSubmission.builder()
+                .studentAssignment(sa)
+                .submissionUrl(submissionUrl)
+                .solutionText(solutionText)
+>>>>>>> divya/main
                 .notesOrEvidence(request.getNotesOrEvidence())
                 .completedAt(Instant.now())
                 .reviewStatus("PENDING")
@@ -200,7 +221,10 @@ public class StudentLeetCodeService {
                 .mediumSolved(current.getMediumSolved())
                 .hardSolved(current.getHardSolved())
                 .totalSolved(current.getTotalSolved())
+<<<<<<< HEAD
                 .totalSubmissions(current.getTotalSubmissions())
+=======
+>>>>>>> divya/main
                 .contestRating(current.getContestRating())
                 .targetProblems(current.getTargetProblems())
                 .source(current.getSource())
@@ -231,6 +255,12 @@ public class StudentLeetCodeService {
                 .title(sa.getAssignment().getTitle())
                 .description(sa.getAssignment().getDescription())
                 .problemUrl(sa.getAssignment().getProblemUrl())
+<<<<<<< HEAD
+=======
+                .platform(sa.getAssignment().getPlatform())
+                .assignmentType(sa.getAssignment().getAssignmentType())
+                .expectedOutcomes(sa.getAssignment().getExpectedOutcomes())
+>>>>>>> divya/main
                 .difficulty(sa.getAssignment().getDifficulty())
                 .topic(sa.getAssignment().getTopic())
                 .dueDate(sa.getAssignment().getDueDate())
@@ -244,6 +274,10 @@ public class StudentLeetCodeService {
                 .updatedAt(sa.getUpdatedAt())
                 .latestSubmissionId(latest != null ? latest.getId() : null)
                 .latestSubmissionUrl(latest != null ? latest.getSubmissionUrl() : null)
+<<<<<<< HEAD
+=======
+                .latestSolutionText(latest != null ? latest.getSolutionText() : null)
+>>>>>>> divya/main
                 .latestNotesOrEvidence(latest != null ? latest.getNotesOrEvidence() : null)
                 .latestReviewStatus(latest != null ? latest.getReviewStatus() : null)
                 .latestReviewFeedback(latest != null ? latest.getReviewFeedback() : null)
@@ -257,12 +291,20 @@ public class StudentLeetCodeService {
                 .studentAssignmentId(sub.getStudentAssignment().getId())
                 .assignmentId(sub.getStudentAssignment().getAssignment().getId())
                 .assignmentTitle(sub.getStudentAssignment().getAssignment().getTitle())
+<<<<<<< HEAD
+=======
+                .platform(sub.getStudentAssignment().getAssignment().getPlatform())
+>>>>>>> divya/main
                 .difficulty(sub.getStudentAssignment().getAssignment().getDifficulty())
                 .topic(sub.getStudentAssignment().getAssignment().getTopic())
                 .studentId(sub.getStudentAssignment().getStudent().getId())
                 .studentName(sub.getStudentAssignment().getStudent().getUser().getName())
                 .studentEmail(sub.getStudentAssignment().getStudent().getUser().getEmail())
                 .submissionUrl(sub.getSubmissionUrl())
+<<<<<<< HEAD
+=======
+                .solutionText(sub.getSolutionText())
+>>>>>>> divya/main
                 .notesOrEvidence(sub.getNotesOrEvidence())
                 .completedAt(sub.getCompletedAt())
                 .reviewStatus(sub.getReviewStatus())

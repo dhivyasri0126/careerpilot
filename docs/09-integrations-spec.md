@@ -87,6 +87,17 @@ External SDKs and libraries follow the repository dependency policy: LTS where a
 | Email/notification service | Account and platform notifications where required | Planned |
 | PostgreSQL | Primary application data store | Existing/core infrastructure |
 
+<<<<<<< HEAD
+=======
+## 3.1 Coding Profile Synchronization
+
+CareerPilot also stores student coding-platform profiles and periodic statistics snapshots. LeetCode and GitHub use their existing adapters. GeeksforGeeks and HackerRank remain manual/self-reported by default: no supported public profile-statistics API was identified for GeeksforGeeks, and HackerRank's documented API covers HackerRank for Work workflows rather than an individual's public practice profile.
+
+Do not scrape profile pages, call undocumented endpoints, or use third-party scraping services. The existing GFG/HackerRank adapter may only be enabled with a provider-approved endpoint configured server-side. Missing fields remain unknown rather than being stored or rendered as zero. A failed sync records its attempt/status while preserving the previous successful snapshot.
+
+HackerRank API overview: https://support.hackerrank.com/articles/2067417637-api-overview
+
+>>>>>>> divya/main
 The source project explicitly names the AI and learning-resource providers. The exact API mechanism for each remains an implementation decision.
 
 ---

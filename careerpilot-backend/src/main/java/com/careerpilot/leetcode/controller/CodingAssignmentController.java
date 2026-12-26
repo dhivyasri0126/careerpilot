@@ -47,6 +47,21 @@ public class CodingAssignmentController {
         return ResponseEntity.ok(assignmentService.getAssignments(user.getId(), isSuperAdmin));
     }
 
+<<<<<<< HEAD
+=======
+    @PutMapping("/{id}")
+    public ResponseEntity<CodingAssignmentDto> updateAssignment(
+            Authentication authentication,
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateCodingAssignmentRequest request) {
+
+        User user = getUserFromAuth(authentication);
+        boolean isSuperAdmin = isSuperAdmin(user);
+
+        return ResponseEntity.ok(assignmentService.updateAssignment(user.getId(), isSuperAdmin, id, request));
+    }
+
+>>>>>>> divya/main
     @GetMapping("/{id}")
     public ResponseEntity<CodingAssignmentDto> getAssignmentById(
             Authentication authentication,

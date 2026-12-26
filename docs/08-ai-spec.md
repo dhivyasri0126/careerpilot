@@ -442,11 +442,16 @@ The exact scoring formula is unresolved and must not be invented here.
 
 ### Purpose
 
+<<<<<<< HEAD
 Compare a student's demonstrated resume/profile skills against the requirements associated with a selected target company or role.
+=======
+Compare a student's available resume evidence against reviewed requirements associated with the selected active company role.
+>>>>>>> divya/main
 
 ### Source flow
 
 ```text
+<<<<<<< HEAD
 Target Company
       +
 Student Resume / Skills
@@ -459,6 +464,18 @@ Suggestions
 ```
 
 This follows the original project description.
+=======
+Selected active company role
+      +
+Latest successfully extracted resume
+      ↓
+Reviewed requirement comparison
+      ↓
+Evidence-aware classifications
+```
+
+Skill Gap v1 is deliberately deterministic; it does not call an AI provider.
+>>>>>>> divya/main
 
 ### Critical rule
 
@@ -466,6 +483,7 @@ The comparison is only as reliable as the requirement source.
 
 The system must distinguish:
 
+<<<<<<< HEAD
 - official/verified requirement
 - administrator-maintained requirement
 - externally sourced requirement
@@ -482,12 +500,35 @@ AI may:
 - explain apparent gaps
 - group related skills
 - suggest learning actions
+=======
+- `OFFICIAL`
+- `ADMIN_MAINTAINED`
+- `EXTERNAL`
+- `AI_INFERRED`
+- `UNSPECIFIED` for legacy rows pending review
+
+Each requirement also has a `PENDING`, `APPROVED`, or `REJECTED` review
+state. Only approved requirements with a specified source category and
+non-empty source reference are used. Editing a requirement clears its
+reviewer/timestamp and returns it to pending. AI-inferred requirements
+must not silently become official company requirements. Approval is an
+administrator curation state, not an independent freshness check. V1 exposes
+the review timestamp but does not define an expiry or claim requirements are
+current.
+
+### AI responsibilities
+
+The current implementation does not use AI to normalize terminology,
+identify matches, explain results, or suggest learning actions. These remain
+future capabilities and require separate evidence and provenance decisions.
+>>>>>>> divya/main
 
 ### Deterministic responsibilities
 
 The application remains responsible for:
 
 - selecting the target company record
+<<<<<<< HEAD
 - retrieving requirement records
 - checking ownership/access
 - storing the result
@@ -507,6 +548,29 @@ A skill-gap result should support:
 - provenance
 
 Exact similarity thresholds and readiness formulas remain unresolved.
+=======
+- validating the student's selected active company role belongs to that company
+- retrieving requirement records
+- checking ownership/access
+- selecting the latest successfully extracted resume
+- storing a persisted comparison snapshot
+- maintaining requirement source and review metadata
+
+### Output
+
+Each v1 comparison item returns:
+
+- skill
+- requirement source
+- source category and review status
+- classification: `INFERRED` or `REQUIRES_VERIFICATION`
+- explanation that a resume mention is not independent verification and an absent mention is not proof of absence
+
+The implementation uses normalized whole-skill mention matching. It does not
+store extracted resume text again, calculate a score, claim skill absence, or
+make a hiring/readiness decision. Scoring and broader AI-assisted matching
+remain out of scope.
+>>>>>>> divya/main
 
 ---
 
@@ -1190,7 +1254,11 @@ The following intentionally remain unresolved:
 4. Prompt/instruction storage and versioning mechanism.
 5. Structured output schema implementation.
 6. Exact resume scoring formula.
+<<<<<<< HEAD
 7. Exact skill-gap matching/scoring formula.
+=======
+7. Future fuzzy-match thresholds, scoring formula, and source-freshness policy beyond deterministic v1.
+>>>>>>> divya/main
 8. Exact interview evaluation rubric.
 9. Exact readiness calculation.
 10. Maximum resume/input size.

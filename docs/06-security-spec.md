@@ -1191,6 +1191,7 @@ Security testing is part of Definition of Done.
 - invalid pagination
 - unexpected fields where rejected
 
+<<<<<<< HEAD
 ## Study material file controls
 
 The study-material upload endpoint accepts PDF, PPT, PPTX, DOC, and DOCX files up to
@@ -1205,6 +1206,8 @@ public static assets; the authenticated PDF preview uses a same-origin blob requ
 not an external document viewer. Download responses set
 `X-Content-Type-Options: nosniff`.
 
+=======
+>>>>>>> divya/main
 ## AI security tests
 
 - prompt injection in resume

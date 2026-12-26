@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class CreateSubmissionRequest {
 
+<<<<<<< HEAD
     @NotBlank(message = "Submission URL is required")
     @Pattern(
             regexp = "^https://.*$",
@@ -20,5 +21,11 @@ public class CreateSubmissionRequest {
     )
     private String submissionUrl;
 
+=======
+    private String submissionUrl;
+
+    private String solutionText;
+
+>>>>>>> divya/main
     private String notesOrEvidence;
 }

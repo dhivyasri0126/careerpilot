@@ -8,6 +8,15 @@ import { FormField, Input, Select, Textarea } from '../components/ui/FormField';
 interface Company {
   id: number;
   name: string;
+<<<<<<< HEAD
+=======
+  status?: string;
+  roles?: Array<{
+    id: number;
+    name: string;
+    status?: string;
+  }>;
+>>>>>>> divya/main
 }
 
 interface StudentProfileResponse {
@@ -22,11 +31,20 @@ interface StudentProfileResponse {
   bio?: string;
   targetCompanyId?: number | null;
   targetCompanyName?: string | null;
+<<<<<<< HEAD
+=======
+  targetCompanyRoleId?: number | null;
+  targetCompanyRoleName?: string | null;
+>>>>>>> divya/main
 }
 
 export const ProfilePage: React.FC = () => {
   const [profile, setProfile] = useState<StudentProfileResponse | null>(null);
   const [companies, setCompanies] = useState<Company[]>([]);
+<<<<<<< HEAD
+=======
+  const [selectedCompanyId, setSelectedCompanyId] = useState('');
+>>>>>>> divya/main
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState<{ text: string; isError?: boolean } | null>(null);
 
@@ -34,12 +52,20 @@ export const ProfilePage: React.FC = () => {
     register,
     handleSubmit,
     reset,
+<<<<<<< HEAD
+=======
+    setValue,
+>>>>>>> divya/main
     formState: { errors, isSubmitting, isDirty },
   } = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
     mode: 'onTouched',
     defaultValues: {
       targetCompanyId: '',
+<<<<<<< HEAD
+=======
+      targetCompanyRoleId: '',
+>>>>>>> divya/main
       college: '',
       department: '',
       cgpa: '',
@@ -48,6 +74,11 @@ export const ProfilePage: React.FC = () => {
       bio: '',
     },
   });
+<<<<<<< HEAD
+=======
+  const selectedCompany = companies.find((company) => String(company.id) === selectedCompanyId);
+  const availableRoles = selectedCompany?.roles?.filter((role) => role.status === 'ACTIVE') ?? [];
+>>>>>>> divya/main
 
   useEffect(() => {
     let ignore = false;
@@ -63,9 +94,17 @@ export const ProfilePage: React.FC = () => {
           const p = profileRes.data;
           setProfile(p);
           setCompanies(companiesRes.data || []);
+<<<<<<< HEAD
 
           reset({
             targetCompanyId: p.targetCompanyId ? String(p.targetCompanyId) : '',
+=======
+          setSelectedCompanyId(p.targetCompanyId ? String(p.targetCompanyId) : '');
+
+          reset({
+            targetCompanyId: p.targetCompanyId ? String(p.targetCompanyId) : '',
+            targetCompanyRoleId: p.targetCompanyRoleId ? String(p.targetCompanyRoleId) : '',
+>>>>>>> divya/main
             college: p.college ?? '',
             department: p.department ?? '',
             cgpa: p.cgpa !== null && p.cgpa !== undefined ? String(p.cgpa) : '',
@@ -104,12 +143,23 @@ export const ProfilePage: React.FC = () => {
         phone: data.phone?.trim() || null,
         bio: data.bio?.trim() || null,
         targetCompanyId: data.targetCompanyId ? Number(data.targetCompanyId) : null,
+<<<<<<< HEAD
+=======
+        targetCompanyRoleId: data.targetCompanyRoleId ? Number(data.targetCompanyRoleId) : null,
+>>>>>>> divya/main
       };
 
       const res = await apiClient.put('/students/me', payload);
       setProfile(res.data);
+<<<<<<< HEAD
       reset({
         targetCompanyId: res.data.targetCompanyId ? String(res.data.targetCompanyId) : '',
+=======
+      setSelectedCompanyId(res.data.targetCompanyId ? String(res.data.targetCompanyId) : '');
+      reset({
+        targetCompanyId: res.data.targetCompanyId ? String(res.data.targetCompanyId) : '',
+        targetCompanyRoleId: res.data.targetCompanyRoleId ? String(res.data.targetCompanyRoleId) : '',
+>>>>>>> divya/main
         college: res.data.college ?? '',
         department: res.data.department ?? '',
         cgpa: res.data.cgpa !== null && res.data.cgpa !== undefined ? String(res.data.cgpa) : '',
@@ -222,10 +272,22 @@ export const ProfilePage: React.FC = () => {
           <Select
             id="profile-target-company"
             hasError={!!errors.targetCompanyId}
+<<<<<<< HEAD
             {...register('targetCompanyId')}
           >
             <option value="">-- No target selected --</option>
             {companies.map((c) => (
+=======
+            {...register('targetCompanyId', {
+              onChange: (event) => {
+                setSelectedCompanyId(event.target.value);
+                setValue('targetCompanyRoleId', '', { shouldDirty: true });
+              },
+            })}
+          >
+            <option value="">No target selected</option>
+            {companies.filter((company) => company.status === 'ACTIVE').map((c) => (
+>>>>>>> divya/main
               <option key={c.id} value={c.id}>
                 {c.name}
               </option>
@@ -233,6 +295,34 @@ export const ProfilePage: React.FC = () => {
           </Select>
         </FormField>
 
+<<<<<<< HEAD
+=======
+        <FormField
+          label="Target role"
+          htmlFor="profile-target-role"
+          error={errors.targetCompanyRoleId?.message}
+          helperText={selectedCompany
+            ? availableRoles.length
+              ? 'Choose the role you are preparing for at this company.'
+              : 'No active roles are available yet. Ask a Super Admin to add one.'
+            : 'Choose a target company first.'}
+        >
+          <Select
+            id="profile-target-role"
+            hasError={!!errors.targetCompanyRoleId}
+            disabled={!selectedCompany || availableRoles.length === 0}
+            {...register('targetCompanyRoleId')}
+          >
+            <option value="">No target role selected</option>
+            {availableRoles.map((role) => (
+              <option key={role.id} value={role.id}>
+                {role.name}
+              </option>
+            ))}
+          </Select>
+        </FormField>
+
+>>>>>>> divya/main
         <div className="cp-grid-2col">
           <FormField
             label="College / Institution"
@@ -352,4 +442,7 @@ export const ProfilePage: React.FC = () => {
     </div>
   );
 };
+<<<<<<< HEAD
 
+=======
+>>>>>>> divya/main

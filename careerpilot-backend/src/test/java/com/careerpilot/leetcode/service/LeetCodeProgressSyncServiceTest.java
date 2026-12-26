@@ -2,8 +2,11 @@ package com.careerpilot.leetcode.service;
 
 import com.careerpilot.leetcode.dto.LeetCodeProgressSnapshotDto;
 import com.careerpilot.leetcode.dto.LeetCodePublicProfileStats;
+<<<<<<< HEAD
 import com.careerpilot.leetcode.dto.LeetCodeSubmissionActivityDto;
 import com.careerpilot.leetcode.dto.StaffLeetCodeRefreshResponse;
+=======
+>>>>>>> divya/main
 import com.careerpilot.leetcode.repository.StudentLeetCodeProfileRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -12,8 +15,11 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.web.server.ResponseStatusException;
 
+<<<<<<< HEAD
 import java.time.Instant;
 import java.util.List;
+=======
+>>>>>>> divya/main
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -34,15 +40,22 @@ class LeetCodeProgressSyncServiceTest {
     @Mock
     private LeetCodeProgressSnapshotService snapshotService;
 
+<<<<<<< HEAD
     @Mock
     private LeetCodeActivityService activityService;
 
+=======
+>>>>>>> divya/main
     @InjectMocks
     private LeetCodeProgressSyncService syncService;
 
     @Test
     void syncStudentProgress_fetchesOnlyTheAuthenticatedStudentsSubmittedUsername() {
+<<<<<<< HEAD
         LeetCodePublicProfileStats stats = new LeetCodePublicProfileStats("janedoe", 12, 8, 3, 23, 100, null);
+=======
+        LeetCodePublicProfileStats stats = new LeetCodePublicProfileStats("janedoe", 12, 8, 3, 23, null);
+>>>>>>> divya/main
         LeetCodeProgressSnapshotDto snapshot = LeetCodeProgressSnapshotDto.builder()
                 .studentId(2L)
                 .totalSolved(23)
@@ -61,6 +74,7 @@ class LeetCodeProgressSyncServiceTest {
     }
 
     @Test
+<<<<<<< HEAD
     void syncStudentProgressForStaff_persistsRealSubmissionsAndReturnsRecentActivity() {
         LeetCodePublicProfileStats stats = new LeetCodePublicProfileStats("janedoe", 12, 8, 3, 23, 100, null);
         LeetCodeProgressSnapshotDto snapshot = LeetCodeProgressSnapshotDto.builder()
@@ -85,6 +99,8 @@ class LeetCodeProgressSyncServiceTest {
     }
 
     @Test
+=======
+>>>>>>> divya/main
     void syncStudentProgress_doesNotCallLeetCodeWithoutSubmittedProfile() {
         when(profileRepository.findLeetcodeUsernameByStudentUserId(10L)).thenReturn(Optional.empty());
 

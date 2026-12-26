@@ -42,9 +42,12 @@ public class LeetCodeProgressSnapshot {
     @Column(name = "total_solved", nullable = false)
     private Integer totalSolved = 0;
 
+<<<<<<< HEAD
     @Column(name = "total_submissions")
     private Integer totalSubmissions;
 
+=======
+>>>>>>> divya/main
     @Column(name = "contest_rating", precision = 7, scale = 2)
     private BigDecimal contestRating;
 

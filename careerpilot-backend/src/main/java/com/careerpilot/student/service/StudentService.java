@@ -43,6 +43,7 @@ public class StudentService {
         if (request.getPhone() != null) student.setPhone(request.getPhone());
         if (request.getBio() != null) student.setBio(request.getBio());
 
+<<<<<<< HEAD
         if (request.getTargetCompanyId() != null) {
             Company company = companyRepository.findById(request.getTargetCompanyId())
                     .orElseThrow(() -> new IllegalArgumentException("Company not found: " + request.getTargetCompanyId()));
@@ -53,6 +54,41 @@ public class StudentService {
             CompanyRole role = companyRoleRepository.findById(request.getTargetCompanyRoleId())
                     .orElseThrow(() -> new IllegalArgumentException("Company role not found: " + request.getTargetCompanyRoleId()));
             student.setTargetCompanyRole(role);
+=======
+        if (request.isTargetCompanyIdProvided()) {
+            if (request.getTargetCompanyId() == null) {
+                student.setTargetCompany(null);
+                student.setTargetCompanyRole(null);
+            } else {
+                Company company = companyRepository.findById(request.getTargetCompanyId())
+                        .orElseThrow(() -> new IllegalArgumentException("Company not found: " + request.getTargetCompanyId()));
+                if (!"ACTIVE".equalsIgnoreCase(company.getStatus())) {
+                    throw new IllegalArgumentException("Selected target company is not active");
+                }
+                student.setTargetCompany(company);
+            }
+        }
+
+        if (request.isTargetCompanyRoleIdProvided()) {
+            if (request.getTargetCompanyRoleId() == null) {
+                student.setTargetCompanyRole(null);
+            } else {
+                CompanyRole role = companyRoleRepository.findById(request.getTargetCompanyRoleId())
+                        .orElseThrow(() -> new IllegalArgumentException("Company role not found: " + request.getTargetCompanyRoleId()));
+                if (!"ACTIVE".equalsIgnoreCase(role.getStatus())) {
+                    throw new IllegalArgumentException("Selected target role is not active");
+                }
+                if (student.getTargetCompany() == null
+                        || !role.getCompany().getId().equals(student.getTargetCompany().getId())) {
+                    throw new IllegalArgumentException("Selected role must belong to the selected target company");
+                }
+                student.setTargetCompanyRole(role);
+            }
+        } else if (student.getTargetCompanyRole() != null
+                && (student.getTargetCompany() == null
+                || !student.getTargetCompanyRole().getCompany().getId().equals(student.getTargetCompany().getId()))) {
+            student.setTargetCompanyRole(null);
+>>>>>>> divya/main
         }
 
         Student updated = studentRepository.save(student);

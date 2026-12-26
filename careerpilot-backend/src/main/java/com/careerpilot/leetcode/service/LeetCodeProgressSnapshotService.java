@@ -36,7 +36,10 @@ public class LeetCodeProgressSnapshotService {
                 .mediumSolved(stats.mediumSolved())
                 .hardSolved(stats.hardSolved())
                 .totalSolved(stats.totalSolved())
+<<<<<<< HEAD
                 .totalSubmissions(stats.totalSubmissions())
+=======
+>>>>>>> divya/main
                 .contestRating(stats.contestRating())
                 .targetProblems(targetProblems)
                 .source("AUTOMATED")
@@ -55,7 +58,10 @@ public class LeetCodeProgressSnapshotService {
                 .mediumSolved(saved.getMediumSolved())
                 .hardSolved(saved.getHardSolved())
                 .totalSolved(saved.getTotalSolved())
+<<<<<<< HEAD
                 .totalSubmissions(saved.getTotalSubmissions())
+=======
+>>>>>>> divya/main
                 .contestRating(saved.getContestRating())
                 .targetProblems(saved.getTargetProblems())
                 .source(saved.getSource())

@@ -53,11 +53,18 @@ class LeetCodeProgressSnapshotServiceTest {
 
         LeetCodeProgressSnapshotDto result = snapshotService.recordPublicProfileSync(
                 10L,
+<<<<<<< HEAD
                 new LeetCodePublicProfileStats("janedoe", 13, 9, 3, 25, 117, null));
 
         assertEquals("AUTOMATED", result.getSource());
         assertEquals(25, result.getTotalSolved());
         assertEquals(117, result.getTotalSubmissions());
+=======
+                new LeetCodePublicProfileStats("janedoe", 13, 9, 3, 25, null));
+
+        assertEquals("AUTOMATED", result.getSource());
+        assertEquals(25, result.getTotalSolved());
+>>>>>>> divya/main
         assertEquals(100, result.getTargetProblems());
         assertEquals(2, result.getDiffTotal());
         verify(snapshotRepository).save(any(LeetCodeProgressSnapshot.class));

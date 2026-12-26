@@ -16,6 +16,12 @@ import {
   FileText,
   BarChart2,
   Calendar,
+<<<<<<< HEAD
+=======
+  Video,
+  Mail,
+  ClipboardList,
+>>>>>>> divya/main
 } from 'lucide-react';
 
 export const StaffDashboard: React.FC = () => {
@@ -287,9 +293,17 @@ export const StaffDashboard: React.FC = () => {
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   <ActionLink to="/staff/submissions" icon={<FileText size={16} color="#5B4FE9" />} label="Review Pending Submissions" />
+<<<<<<< HEAD
                   <ActionLink to="/staff/students" icon={<Users size={16} color="#059669" />} label="Manage Assigned Students" />
                   <ActionLink to="/staff/tracking" icon={<Code2 size={16} color="#7C3AED" />} label="LeetCode Progress Monitor" />
                   <ActionLink to="/staff/reports" icon={<BarChart2 size={16} color="#0284C7" />} label="Export Placement Reports" />
+=======
+                  <ActionLink to="/staff/coding-profiles" icon={<Code2 size={16} color="#7C3AED" />} label="Multi-Platform Coding Profiles" />
+                  <ActionLink to="/staff/assessments" icon={<Video size={16} color="#059669" />} label="Mock Interviews & Assessments" />
+                  <ActionLink to="/staff/skill-gap" icon={<ClipboardList size={16} color="#D97706" />} label="Skill Gap Comparison" />
+                  <ActionLink to="/staff/notifications" icon={<Mail size={16} color="#DC2626" />} label="Email Notifications & Templates" />
+                  <ActionLink to="/staff/reports" icon={<BarChart2 size={16} color="#0284C7" />} label="Export Placement Reports (PDF/XLSX)" />
+>>>>>>> divya/main
                 </div>
               </div>
             </div>

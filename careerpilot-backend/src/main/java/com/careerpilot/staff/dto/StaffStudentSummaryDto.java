@@ -35,7 +35,10 @@ public class StaffStudentSummaryDto {
     private Integer mediumSolved;
     private Integer hardSolved;
     private Integer totalSolved;
+<<<<<<< HEAD
     private Integer totalSubmissions;
+=======
+>>>>>>> divya/main
     private BigDecimal contestRating;
     private Integer targetProblems;
     private Instant lastSnapshotDate;

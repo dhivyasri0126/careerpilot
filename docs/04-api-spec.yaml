@@ -3,11 +3,18 @@ info:
   title: CareerPilot API
   version: 0.1.0
   description: Machine-readable HTTP API contract for CareerPilot. This document is
+<<<<<<< HEAD
     the API source of truth. The initial compatibility baseline documents the existing
     authentication endpoints without silently changing their paths, role names, or
     successful response shapes. New domain resources are added only after their contracts
     are approved. Target future resource APIs use /api/v1, while the existing /api/auth/*
     endpoints remain compatibility-sensitive until a deliberate migration is approved.
+=======
+    the API source of truth. Authentication, company/role, profile, and skill-gap paths
+    reflect the current controllers and focused tests. New domain resources are added
+    only after their contracts are approved and use /api/v1. Existing paths and response
+    shapes remain compatibility-sensitive until a deliberate migration is approved.
+>>>>>>> divya/main
   license:
     name: Proprietary
 servers:
@@ -20,6 +27,7 @@ tags:
   description: Temporary development verification endpoint.
 - name: Learning Resources
   description: Shared learning links for students and staff-managed resource catalog.
+<<<<<<< HEAD
 - name: Study Materials
   description: Staff-uploaded files published for student study.
 paths:
@@ -33,6 +41,26 @@ paths:
         the path, request field names, or successful response media type without an
         explicit migration.
       operationId: registerStudent
+=======
+- name: Companies
+  description: Company and role context, including requirement provenance.
+- name: Student Profile
+  description: The authenticated student's profile and target company role.
+- name: Skill Gap
+  description: Deterministic, evidence-aware comparison of resume mentions and reviewed role requirements.
+- name: Super Admin
+  description: Super Admin management of company roles and reviewed skill requirements.
+paths:
+  /api/v1/auth/register:
+    post:
+      tags:
+      - Authentication
+      summary: Register an account
+      description: Creates an account and returns an access-token response. The refresh
+        token is set in an HttpOnly cookie and is omitted from the response body. The
+        request role is optional and defaults to STUDENT in the service.
+      operationId: registerAccount
+>>>>>>> divya/main
       requestBody:
         required: true
         content:
@@ -45,6 +73,7 @@ paths:
                 value:
                   name: Student Name
                   email: student@example.com
+<<<<<<< HEAD
                   password: password
       responses:
         '200':
@@ -60,13 +89,37 @@ paths:
         '409':
           description: Email already exists, if mapped to conflict by the implementation.
   /api/auth/login:
+=======
+                  password: secure-password
+                  role: STUDENT
+      responses:
+        '201':
+          description: Account created and authenticated.
+          headers:
+            Set-Cookie:
+              description: HttpOnly refreshToken cookie scoped to /api/v1/auth.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: Validation failure, unknown role, or email already registered.
+  /api/v1/auth/login:
+>>>>>>> divya/main
     post:
       tags:
       - Authentication
       summary: Authenticate a user
+<<<<<<< HEAD
       description: Existing compatibility endpoint. Successful responses contain token,
         email, and role. The current role values are STUDENT, STAFF, and SUPER_ADMIN.
         The response shape must not be changed silently.
+=======
+      description: Returns an access-token response. The refresh token is set in an
+        HttpOnly cookie and is omitted from the response body.
+>>>>>>> divya/main
       operationId: login
       requestBody:
         required: true
@@ -83,10 +136,19 @@ paths:
       responses:
         '200':
           description: Authentication succeeded.
+<<<<<<< HEAD
+=======
+          headers:
+            Set-Cookie:
+              description: HttpOnly refreshToken cookie scoped to /api/v1/auth.
+              schema:
+                type: string
+>>>>>>> divya/main
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/AuthResponse'
+<<<<<<< HEAD
               examples:
                 student:
                   value:
@@ -95,6 +157,326 @@ paths:
                     role: STUDENT
         '401':
           description: Authentication failed.
+=======
+        '401':
+          description: Authentication failed.
+        '400':
+          description: Request validation failure.
+  /api/v1/auth/refresh:
+    post:
+      tags:
+      - Authentication
+      summary: Refresh the access token
+      description: Accepts the refreshToken cookie or, for compatibility, a refreshToken
+        in the optional JSON request body. On success, returns a new access-token
+        response and sets a replacement HttpOnly refresh-token cookie.
+      operationId: refreshAuthentication
+      parameters:
+      - name: refreshToken
+        in: cookie
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshTokenRequest'
+      responses:
+        '200':
+          description: Access token refreshed.
+          headers:
+            Set-Cookie:
+              description: Rotated HttpOnly refreshToken cookie scoped to /api/v1/auth.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Refresh token is missing, invalid, or expired. Invalid tokens clear the cookie.
+  /api/v1/auth/logout:
+    post:
+      tags:
+      - Authentication
+      summary: Log out
+      description: Clears the refreshToken cookie. This endpoint does not require a request body.
+      operationId: logout
+      parameters:
+      - name: refreshToken
+        in: cookie
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Refresh-token cookie cleared.
+          headers:
+            Set-Cookie:
+              description: Expired HttpOnly refreshToken cookie scoped to /api/v1/auth.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - message
+                properties:
+                  message:
+                    type: string
+                    const: Logged out successfully
+  /api/v1/companies:
+    get:
+      tags:
+      - Companies
+      summary: List companies, roles, and skill requirements
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Company catalog with role requirement provenance and review status.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Company'
+        '401':
+          description: Authentication is missing or invalid.
+  /api/v1/students/me:
+    get:
+      tags:
+      - Student Profile
+      summary: Get the authenticated student's profile and selected target role
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: The authenticated student's profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentProfile'
+        '401':
+          description: Authentication is missing or invalid.
+    put:
+      tags:
+      - Student Profile
+      summary: Update the authenticated student's profile and target role
+      description: For targetCompanyId and targetCompanyRoleId, omission preserves the existing value; an explicit null clears it. A selected role must be active and belong to the selected target company.
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentProfileUpdate'
+      responses:
+        '200':
+          description: The updated student profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentProfile'
+        '400':
+          description: The company or role selection is invalid or inactive.
+        '401':
+          description: Authentication is missing or invalid.
+  /api/v1/admin/companies/{companyId}/roles:
+    post:
+      tags:
+      - Super Admin
+      summary: Create an active role for a company
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: companyId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCompanyRoleRequest'
+      responses:
+        '201':
+          description: The role was created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompanyRole'
+        '400':
+          description: The request is invalid.
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The authenticated user is not a Super Admin.
+        '404':
+          description: The company was not found.
+        '409':
+          description: Roles cannot be added to an inactive company.
+  /api/v1/admin/company-roles/{roleId}/requirements:
+    post:
+      tags:
+      - Super Admin
+      summary: Add a sourced requirement for a company role
+      description: New requirements start in PENDING review and are not included in student comparisons until approved.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: roleId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyRoleRequirementRequest'
+      responses:
+        '201':
+          description: The requirement was created in PENDING review.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkillRequirement'
+        '400':
+          description: The request is invalid.
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The authenticated user is not a Super Admin.
+        '404':
+          description: The company role was not found.
+        '409':
+          description: Requirements cannot be added to an inactive role.
+  /api/v1/admin/company-role-requirements/{requirementId}:
+    put:
+      tags:
+      - Super Admin
+      summary: Edit a company role requirement
+      description: Any edit clears the previous reviewer and timestamp and returns the requirement to PENDING review.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: requirementId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompanyRoleRequirementRequest'
+      responses:
+        '200':
+          description: The updated requirement in PENDING review.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkillRequirement'
+        '400':
+          description: The request is invalid.
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The authenticated user is not a Super Admin.
+        '404':
+          description: The requirement was not found.
+  /api/v1/admin/company-role-requirements/{requirementId}/review:
+    patch:
+      tags:
+      - Super Admin
+      summary: Approve or reject a pending requirement
+      description: Approval requires a specified source category and non-empty source reference. Only PENDING requirements can be reviewed.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: requirementId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewRequirementRequest'
+      responses:
+        '200':
+          description: The requirement review state was updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkillRequirement'
+        '400':
+          description: The review action is invalid.
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The authenticated user is not a Super Admin.
+        '404':
+          description: The requirement was not found.
+        '409':
+          description: The requirement is not pending or cannot be approved without source details.
+  /api/v1/students/me/skill-gap-analyses:
+    post:
+      tags:
+      - Skill Gap
+      summary: Generate a skill-gap comparison for the authenticated student
+      description: Uses the student's selected active company role, approved sourced requirements, and latest successfully extracted resume. Identity is derived from authentication; no user ID is accepted. Matching is deterministic and does not calculate a score.
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: A persisted comparison snapshot was created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkillGapAnalysis'
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The authenticated user is not a student.
+        '409':
+          description: The student must complete setup, provide a readable resume, or wait for approved sourced requirements.
+  /api/v1/students/me/skill-gap-analyses/latest:
+    get:
+      tags:
+      - Skill Gap
+      summary: Get the authenticated student's latest skill-gap snapshot
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: The latest saved comparison for this student.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkillGapAnalysis'
+        '401':
+          description: Authentication is missing or invalid.
+        '403':
+          description: The authenticated user is not a student.
+        '404':
+          description: No comparison is available yet.
+>>>>>>> divya/main
   /api/test/protected:
     get:
       tags:
@@ -211,6 +593,7 @@ paths:
           description: LeetCode returned an invalid or inconsistent response.
         '503':
           description: LeetCode could not be reached or did not return profile data.
+<<<<<<< HEAD
   /api/v1/staff/students/{studentId}/leetcode/refresh:
     post:
       tags:
@@ -275,6 +658,8 @@ paths:
           description: Authentication is missing or invalid.
         '403':
           description: The caller is not staff or the student is not assigned to them.
+=======
+>>>>>>> divya/main
   /api/v1/learning/catalog:
     get:
       tags:
@@ -371,6 +756,7 @@ paths:
           description: The user cannot manage this link.
         '404':
           description: The resource was not found.
+<<<<<<< HEAD
   /api/v1/staff/materials:
     get:
       tags:
@@ -631,6 +1017,8 @@ paths:
           description: Unpublished materials are not available to students.
         '404':
           description: Material or stored file not found.
+=======
+>>>>>>> divya/main
 components:
   securitySchemes:
     bearerAuth:
@@ -657,8 +1045,20 @@ components:
           format: email
         password:
           type: string
+<<<<<<< HEAD
           minLength: 1
           writeOnly: true
+=======
+          minLength: 6
+          writeOnly: true
+        role:
+          type: string
+          enum:
+          - STUDENT
+          - STAFF
+          - SUPER_ADMIN
+          default: STUDENT
+>>>>>>> divya/main
     LoginRequest:
       type: object
       additionalProperties: false
@@ -673,10 +1073,24 @@ components:
           type: string
           minLength: 1
           writeOnly: true
+<<<<<<< HEAD
+=======
+    RefreshTokenRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - refreshToken
+      properties:
+        refreshToken:
+          type: string
+          minLength: 1
+          writeOnly: true
+>>>>>>> divya/main
     AuthResponse:
       type: object
       additionalProperties: false
       required:
+<<<<<<< HEAD
       - token
       - email
       - role
@@ -687,6 +1101,34 @@ components:
         email:
           type: string
           format: email
+=======
+      - accessToken
+      - tokenType
+      - expiresIn
+      - userId
+      - email
+      - name
+      - role
+      properties:
+        accessToken:
+          type: string
+          description: JWT access token.
+        tokenType:
+          type: string
+          description: Token scheme returned by the authentication service.
+        expiresIn:
+          type: integer
+          format: int64
+          description: Access-token lifetime in milliseconds.
+        userId:
+          type: integer
+          format: int64
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+>>>>>>> divya/main
         role:
           type: string
           enum:
@@ -777,11 +1219,14 @@ components:
         totalSolved:
           type: integer
           minimum: 0
+<<<<<<< HEAD
         totalSubmissions:
           type: integer
           nullable: true
           minimum: 0
           description: Total LeetCode submissions reported in the latest automated snapshot; null if no automated count is available.
+=======
+>>>>>>> divya/main
         contestRating:
           type: number
           nullable: true
@@ -819,6 +1264,7 @@ components:
         diffTotal:
           type: integer
           nullable: true
+<<<<<<< HEAD
     LeetCodeSubmissionActivity:
       type: object
       required:
@@ -864,6 +1310,338 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/LeetCodeSubmissionActivity'
+=======
+    StudentProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        userId:
+          type: integer
+          format: int64
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        college:
+          type: string
+          nullable: true
+        department:
+          type: string
+          nullable: true
+        cgpa:
+          type: number
+          nullable: true
+        graduationYear:
+          type: integer
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+        bio:
+          type: string
+          nullable: true
+        targetCompanyId:
+          type: integer
+          format: int64
+          nullable: true
+        targetCompanyName:
+          type: string
+          nullable: true
+        targetCompanyRoleId:
+          type: integer
+          format: int64
+          nullable: true
+        targetCompanyRoleName:
+          type: string
+          nullable: true
+    StudentProfileUpdate:
+      type: object
+      additionalProperties: false
+      description: For targetCompanyId and targetCompanyRoleId, omitted fields are unchanged and explicit null clears the selection.
+      properties:
+        college:
+          type: string
+          nullable: true
+        department:
+          type: string
+          nullable: true
+        cgpa:
+          type: number
+          nullable: true
+        graduationYear:
+          type: integer
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+        bio:
+          type: string
+          nullable: true
+        targetCompanyId:
+          type: integer
+          format: int64
+          nullable: true
+        targetCompanyRoleId:
+          type: integer
+          format: int64
+          nullable: true
+    Company:
+      type: object
+      required:
+      - id
+      - name
+      - status
+      - roles
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        normalizedName:
+          type: string
+        description:
+          type: string
+          nullable: true
+        website:
+          type: string
+          nullable: true
+        status:
+          type: string
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/CompanyRole'
+    CompanyRole:
+      type: object
+      required:
+      - id
+      - name
+      - status
+      - skillRequirements
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        status:
+          type: string
+        skillRequirements:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillRequirement'
+    CreateCompanyRoleRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - name
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        description:
+          type: string
+          maxLength: 2000
+          nullable: true
+    CompanyRoleRequirementRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - skillName
+      - requirementType
+      - sourceType
+      - sourceReference
+      properties:
+        skillName:
+          type: string
+          minLength: 1
+          maxLength: 100
+        requirementType:
+          type: string
+          enum:
+          - REQUIRED
+          - PREFERRED
+        importance:
+          type: integer
+          minimum: 1
+          maximum: 5
+          default: 1
+        sourceType:
+          type: string
+          enum:
+          - OFFICIAL
+          - ADMIN_MAINTAINED
+          - EXTERNAL
+          - AI_INFERRED
+        source:
+          type: string
+          maxLength: 100
+          nullable: true
+        sourceReference:
+          type: string
+          minLength: 1
+          maxLength: 2000
+    SkillRequirement:
+      type: object
+      required:
+      - id
+      - skillName
+      - requirementType
+      - importance
+      - sourceType
+      - reviewStatus
+      properties:
+        id:
+          type: integer
+          format: int64
+        skillName:
+          type: string
+        requirementType:
+          type: string
+          enum:
+          - REQUIRED
+          - PREFERRED
+        importance:
+          type: integer
+          minimum: 1
+          maximum: 5
+        sourceType:
+          type: string
+          enum:
+          - OFFICIAL
+          - ADMIN_MAINTAINED
+          - EXTERNAL
+          - AI_INFERRED
+          - UNSPECIFIED
+        source:
+          type: string
+          nullable: true
+        sourceReference:
+          type: string
+          nullable: true
+        reviewStatus:
+          type: string
+          enum:
+          - PENDING
+          - APPROVED
+          - REJECTED
+        reviewedByName:
+          type: string
+          nullable: true
+        reviewedAt:
+          type: string
+          format: date-time
+          nullable: true
+    ReviewRequirementRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - action
+      properties:
+        action:
+          type: string
+          enum:
+          - APPROVE
+          - REJECT
+    SkillGapAnalysis:
+      type: object
+      required:
+      - id
+      - companyName
+      - roleName
+      - resumeId
+      - resumeFilename
+      - analysisMethod
+      - createdAt
+      - items
+      properties:
+        id:
+          type: integer
+          format: int64
+        companyName:
+          type: string
+        roleName:
+          type: string
+        resumeId:
+          type: integer
+          format: int64
+          nullable: true
+        resumeFilename:
+          type: string
+        analysisMethod:
+          type: string
+          enum:
+          - RULE_BASED
+        createdAt:
+          type: string
+          format: date-time
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillGapItem'
+    SkillGapItem:
+      type: object
+      required:
+      - id
+      - skillName
+      - requirementType
+      - importance
+      - sourceType
+      - sourceReference
+      - reviewStatus
+      - reviewedByName
+      - reviewedAt
+      - classification
+      - explanation
+      properties:
+        id:
+          type: integer
+          format: int64
+        skillName:
+          type: string
+        requirementType:
+          type: string
+          enum:
+          - REQUIRED
+          - PREFERRED
+        importance:
+          type: integer
+        sourceType:
+          type: string
+          enum:
+          - OFFICIAL
+          - ADMIN_MAINTAINED
+          - EXTERNAL
+          - AI_INFERRED
+        source:
+          type: string
+          nullable: true
+        sourceReference:
+          type: string
+        reviewStatus:
+          type: string
+          const: APPROVED
+        reviewedByName:
+          type: string
+        reviewedAt:
+          type: string
+          format: date-time
+        classification:
+          type: string
+          enum:
+          - INFERRED
+          - REQUIRES_VERIFICATION
+        explanation:
+          type: string
+>>>>>>> divya/main
     LearningCatalog:
       type: object
       required:
@@ -983,6 +1761,7 @@ components:
             type: string
             format: date-time
             nullable: true
+<<<<<<< HEAD
     StudyMaterial:
       type: object
       required:
@@ -1079,6 +1858,8 @@ components:
           nullable: true
         published:
           type: boolean
+=======
+>>>>>>> divya/main
     ProblemDetails:
       type: object
       description: Target standard error representation for new/modernized APIs, based
@@ -1105,15 +1886,37 @@ components:
           format: uri-reference
 x-careerpilot:
   documentId: CP-DOC-04
+<<<<<<< HEAD
   status: baseline-with-implemented-leetcode-progress-api
   contractPolicy:
     existingCompatibilityEndpoints:
     - /api/auth/register
     - /api/auth/login
+=======
+  status: baseline-with-implemented-leetcode-and-skill-gap-v1-apis
+  contractPolicy:
+    existingCompatibilityEndpoints:
+    - /api/v1/auth/register
+    - /api/v1/auth/login
+    - /api/v1/auth/refresh
+    - /api/v1/auth/logout
+>>>>>>> divya/main
     - /api/test/protected
     - /api/v1/students/leetcode/profile
     - /api/v1/students/leetcode/snapshots
     - /api/v1/students/leetcode/sync
+<<<<<<< HEAD
+=======
+    implementedFeaturePaths:
+    - /api/v1/companies
+    - /api/v1/students/me
+    - /api/v1/admin/companies/{companyId}/roles
+    - /api/v1/admin/company-roles/{roleId}/requirements
+    - /api/v1/admin/company-role-requirements/{requirementId}
+    - /api/v1/admin/company-role-requirements/{requirementId}/review
+    - /api/v1/students/me/skill-gap-analyses
+    - /api/v1/students/me/skill-gap-analyses/latest
+>>>>>>> divya/main
     futureResourceBasePath: /api/v1
     futureResourceStyle: noun-oriented resources with explicit authorization
     legacyMigration: No silent path or response-shape changes.

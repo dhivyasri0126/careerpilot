@@ -22,6 +22,10 @@ export const StudentCodingAssignments: React.FC = () => {
   const [submitModalOpen, setSubmitModalOpen] = useState(false);
   const [selectedAssignment, setSelectedAssignment] = useState<StudentAssignment | null>(null);
   const [submissionUrl, setSubmissionUrl] = useState('');
+<<<<<<< HEAD
+=======
+  const [solutionText, setSolutionText] = useState('');
+>>>>>>> divya/main
   const [notesOrEvidence, setNotesOrEvidence] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [modalError, setModalError] = useState<string | null>(null);
@@ -48,6 +52,10 @@ export const StudentCodingAssignments: React.FC = () => {
   const openSubmitModal = (assignment: StudentAssignment) => {
     setSelectedAssignment(assignment);
     setSubmissionUrl(assignment.latestSubmissionUrl || '');
+<<<<<<< HEAD
+=======
+    setSolutionText(assignment.latestSolutionText || '');
+>>>>>>> divya/main
     setNotesOrEvidence(assignment.latestNotesOrEvidence || '');
     setModalError(null);
     setSubmitModalOpen(true);
@@ -59,7 +67,16 @@ export const StudentCodingAssignments: React.FC = () => {
     setModalError(null);
 
     const trimmedUrl = submissionUrl.trim();
+<<<<<<< HEAD
     if (!trimmedUrl.startsWith('https://')) {
+=======
+    const trimmedSolution = solutionText.trim();
+    if (!trimmedUrl && !trimmedSolution) {
+      setModalError('Provide a submission HTTPS link or paste your solution/code below.');
+      return;
+    }
+    if (trimmedUrl && !trimmedUrl.startsWith('https://')) {
+>>>>>>> divya/main
       setModalError('Submission URL must use HTTPS (e.g. https://leetcode.com/submissions/detail/... or your public repo link)');
       return;
     }
@@ -67,7 +84,12 @@ export const StudentCodingAssignments: React.FC = () => {
     try {
       setSubmitting(true);
       await apiClient.post(`/students/assignments/${selectedAssignment.id}/submit`, {
+<<<<<<< HEAD
         submissionUrl: trimmedUrl,
+=======
+        submissionUrl: trimmedUrl || undefined,
+        solutionText: trimmedSolution || undefined,
+>>>>>>> divya/main
         notesOrEvidence: notesOrEvidence.trim() || undefined,
       });
 
@@ -126,7 +148,11 @@ export const StudentCodingAssignments: React.FC = () => {
           Assigned Coding Tasks
         </h1>
         <p style={{ margin: '0.25rem 0 0 0', color: 'var(--color-neutral-600, #52525B)', fontSize: '0.875rem' }}>
+<<<<<<< HEAD
           Complete your curated LeetCode assignments, submit solution URLs, and review feedback from placement mentors.
+=======
+          Complete your LeetCode, GeeksforGeeks, HackerRank, and custom assignments, submit solution links or code, and review staff feedback.
+>>>>>>> divya/main
         </p>
       </div>
 
@@ -208,6 +234,17 @@ export const StudentCodingAssignments: React.FC = () => {
                     <span style={{ fontSize: '0.75rem', color: 'var(--color-neutral-500, #71717A)', backgroundColor: 'var(--surface-sidebar, #F8FAFC)', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
                       {assignment.topic}
                     </span>
+<<<<<<< HEAD
+=======
+                    <span style={{ fontSize: '0.6875rem', fontWeight: 700, color: '#4338CA', backgroundColor: '#EEF2FF', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
+                      {assignment.platform || 'LEETCODE'}
+                    </span>
+                    {assignment.assignmentType === 'CUSTOM' && (
+                      <span style={{ fontSize: '0.6875rem', fontWeight: 700, color: '#7C3AED', backgroundColor: '#F5F3FF', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
+                        CUSTOM
+                      </span>
+                    )}
+>>>>>>> divya/main
                   </div>
                 </div>
 
@@ -220,6 +257,7 @@ export const StudentCodingAssignments: React.FC = () => {
                 </p>
               )}
 
+<<<<<<< HEAD
               {/* Problem Link and Due Date */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap', fontSize: '0.8125rem', marginBottom: '1rem' }}>
                 <a
@@ -239,6 +277,43 @@ export const StudentCodingAssignments: React.FC = () => {
                   <span>Solve on LeetCode</span>
                   <ExternalLink size={12} />
                 </a>
+=======
+              {assignment.expectedOutcomes && (
+                <div style={{ margin: '0 0 0.75rem 0', fontSize: '0.8125rem', color: '#334155', backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', padding: '0.5rem 0.75rem', borderRadius: '6px' }}>
+                  <strong>Expected Outcomes:</strong> {assignment.expectedOutcomes}
+                </div>
+              )}
+
+              {/* Problem Link and Due Date */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap', fontSize: '0.8125rem', marginBottom: '1rem' }}>
+                {assignment.problemUrl && (
+                  <a
+                    href={assignment.problemUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.25rem',
+                      color: 'var(--color-primary-600, #1D4ED8)',
+                      fontWeight: 600,
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <Code2 size={16} />
+                    <span>
+                      {assignment.platform === 'GEEKSFORGEEKS'
+                        ? 'Solve on GeeksforGeeks'
+                        : assignment.platform === 'HACKERRANK'
+                        ? 'Solve on HackerRank'
+                        : assignment.platform === 'CUSTOM'
+                        ? 'Open Task Reference'
+                        : 'Solve on LeetCode'}
+                    </span>
+                    <ExternalLink size={12} />
+                  </a>
+                )}
+>>>>>>> divya/main
 
                 {assignment.dueDate && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: 'var(--color-neutral-500, #71717A)' }}>
@@ -258,7 +333,11 @@ export const StudentCodingAssignments: React.FC = () => {
               {/* Action Bar */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--surface-divider, #E5E7EB)', paddingTop: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <div style={{ fontSize: '0.75rem', color: 'var(--color-neutral-500, #71717A)' }}>
+<<<<<<< HEAD
                   {assignment.latestSubmissionUrl ? (
+=======
+                  {assignment.latestSubmissionUrl || assignment.latestSolutionText ? (
+>>>>>>> divya/main
                     <span>Last submitted: {new Date(assignment.latestCompletedAt || '').toLocaleDateString()}</span>
                   ) : (
                     <span>Not submitted yet</span>
@@ -282,7 +361,11 @@ export const StudentCodingAssignments: React.FC = () => {
                   }}
                 >
                   <Send size={13} />
+<<<<<<< HEAD
                   <span>{assignment.latestSubmissionUrl ? 'Resubmit / Edit Solution' : 'Submit Problem Solution'}</span>
+=======
+                  <span>{assignment.latestSubmissionUrl || assignment.latestSolutionText ? 'Resubmit / Edit Solution' : 'Submit Solution'}</span>
+>>>>>>> divya/main
                 </button>
               </div>
             </div>
@@ -315,6 +398,7 @@ export const StudentCodingAssignments: React.FC = () => {
 
               <div style={{ marginBottom: '1rem' }}>
                 <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '0.375rem' }}>
+<<<<<<< HEAD
                   Submission or Solution URL (HTTPS) *
                 </label>
                 <input
@@ -330,6 +414,35 @@ export const StudentCodingAssignments: React.FC = () => {
                 </span>
               </div>
 
+=======
+                  Submission or Solution URL (HTTPS, optional if pasting solution)
+                </label>
+                <input
+                  type="url"
+                  placeholder="https://leetcode.com/submissions/detail/... or GitHub link"
+                  value={submissionUrl}
+                  onChange={(e) => setSubmissionUrl(e.target.value)}
+                  style={{ width: '100%', padding: '0.5rem 0.75rem', border: '1px solid var(--surface-divider, #E5E7EB)', borderRadius: '6px', fontSize: '0.875rem' }}
+                />
+                <span style={{ fontSize: '0.6875rem', color: 'var(--color-neutral-500, #71717A)', marginTop: '0.25rem', display: 'block' }}>
+                  Provide a link to your accepted submission/repo, or paste your solution below.
+                </span>
+              </div>
+
+              <div style={{ marginBottom: '1rem' }}>
+                <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '0.375rem' }}>
+                  Solution / Code (Optional if URL provided)
+                </label>
+                <textarea
+                  rows={5}
+                  placeholder="Paste your solution code or structured write-up here..."
+                  value={solutionText}
+                  onChange={(e) => setSolutionText(e.target.value)}
+                  style={{ width: '100%', padding: '0.5rem 0.75rem', border: '1px solid var(--surface-divider, #E5E7EB)', borderRadius: '6px', fontSize: '0.8125rem', fontFamily: 'monospace' }}
+                />
+              </div>
+
+>>>>>>> divya/main
               <div style={{ marginBottom: '1.25rem' }}>
                 <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '0.375rem' }}>
                   Evidence & Implementation Notes (Optional)

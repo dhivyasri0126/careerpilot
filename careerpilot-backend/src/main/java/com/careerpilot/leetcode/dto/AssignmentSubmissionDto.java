@@ -16,12 +16,20 @@ public class AssignmentSubmissionDto {
     private Long studentAssignmentId;
     private Long assignmentId;
     private String assignmentTitle;
+<<<<<<< HEAD
+=======
+    private String platform;
+>>>>>>> divya/main
     private String difficulty;
     private String topic;
     private Long studentId;
     private String studentName;
     private String studentEmail;
     private String submissionUrl;
+<<<<<<< HEAD
+=======
+    private String solutionText;
+>>>>>>> divya/main
     private String notesOrEvidence;
     private Instant completedAt;
     private String reviewStatus; // PENDING, APPROVED, NEEDS_CORRECTION

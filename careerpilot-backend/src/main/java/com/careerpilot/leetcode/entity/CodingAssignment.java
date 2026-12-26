@@ -29,9 +29,26 @@ public class CodingAssignment {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+<<<<<<< HEAD
     @Column(name = "problem_url", nullable = false, length = 500)
     private String problemUrl;
 
+=======
+    @Column(name = "problem_url", length = 500)
+    private String problemUrl;
+
+    @Builder.Default
+    @Column(nullable = false, length = 40)
+    private String platform = "LEETCODE"; // LEETCODE, GEEKSFORGEEKS, HACKERRANK, CUSTOM
+
+    @Builder.Default
+    @Column(name = "assignment_type", nullable = false, length = 40)
+    private String assignmentType = "CODING_PROBLEM"; // CODING_PROBLEM, CUSTOM
+
+    @Column(name = "expected_outcomes", columnDefinition = "TEXT")
+    private String expectedOutcomes;
+
+>>>>>>> divya/main
     @Column(nullable = false, length = 50)
     private String difficulty; // EASY, MEDIUM, HARD
 

@@ -230,11 +230,16 @@ export const StudentSubmissions: React.FC = () => {
                       <td style={td}>
                         <div style={{ fontWeight: 600, color: 'var(--color-neutral-900, #18181B)' }}>{sub.assignmentTitle}</div>
                         <div style={{ fontSize: '0.75rem', color: 'var(--color-neutral-500, #71717A)' }}>
+<<<<<<< HEAD
+=======
+                          {sub.platform && <span style={{ fontWeight: 700, color: '#4338CA', marginRight: '0.35rem' }}>{sub.platform}</span>}
+>>>>>>> divya/main
                           {sub.topic} • <span style={{ fontWeight: 600 }}>{sub.difficulty}</span>
                         </div>
                       </td>
 
                       <td style={td}>
+<<<<<<< HEAD
                         <a
                           href={sub.submissionUrl}
                           target="_blank"
@@ -252,6 +257,31 @@ export const StudentSubmissions: React.FC = () => {
                           <span>Open Solution</span>
                           <ExternalLink size={13} />
                         </a>
+=======
+                        {sub.submissionUrl ? (
+                          <a
+                            href={sub.submissionUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.25rem',
+                              color: 'var(--color-primary-600, #1D4ED8)',
+                              textDecoration: 'none',
+                              fontWeight: 500,
+                              fontSize: '0.8125rem',
+                            }}
+                          >
+                            <span>Open Solution</span>
+                            <ExternalLink size={13} />
+                          </a>
+                        ) : (
+                          <span style={{ fontSize: '0.75rem', color: '#64748B' }}>
+                            {sub.solutionText ? 'Inline Solution' : 'No link'}
+                          </span>
+                        )}
+>>>>>>> divya/main
                       </td>
 
                       <td style={td}>
@@ -377,6 +407,7 @@ export const StudentSubmissions: React.FC = () => {
 
               <form onSubmit={handleReviewSubmit} style={{ padding: '1.25rem' }}>
                 <div style={{ marginBottom: '1rem', padding: '0.75rem', backgroundColor: 'var(--surface-sidebar, #F8FAFC)', borderRadius: '6px', border: '1px solid var(--surface-divider, #E5E7EB)' }}>
+<<<<<<< HEAD
                   <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-neutral-500, #71717A)', marginBottom: '0.25rem' }}>
                     Submitted URL:
                   </div>
@@ -396,6 +427,41 @@ export const StudentSubmissions: React.FC = () => {
                     <span>{selectedSubmission.submissionUrl}</span>
                     <ExternalLink size={13} />
                   </a>
+=======
+                  {selectedSubmission.submissionUrl && (
+                    <>
+                      <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-neutral-500, #71717A)', marginBottom: '0.25rem' }}>
+                        Submitted URL:
+                      </div>
+                      <a
+                        href={selectedSubmission.submissionUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          fontSize: '0.875rem',
+                          color: 'var(--color-primary-600, #1D4ED8)',
+                          wordBreak: 'break-all',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.25rem',
+                        }}
+                      >
+                        <span>{selectedSubmission.submissionUrl}</span>
+                        <ExternalLink size={13} />
+                      </a>
+                    </>
+                  )}
+                  {selectedSubmission.solutionText && (
+                    <div style={{ marginTop: selectedSubmission.submissionUrl ? '0.65rem' : 0 }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-neutral-500, #71717A)', marginBottom: '0.25rem' }}>
+                        Inline Solution / Code:
+                      </div>
+                      <pre style={{ margin: 0, padding: '0.6rem', background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '6px', fontSize: '0.78rem', whiteSpace: 'pre-wrap', maxHeight: '180px', overflowY: 'auto' }}>
+                        {selectedSubmission.solutionText}
+                      </pre>
+                    </div>
+                  )}
+>>>>>>> divya/main
                   {selectedSubmission.notesOrEvidence && (
                     <div style={{ fontSize: '0.8125rem', color: 'var(--color-neutral-700, #3F3F46)', marginTop: '0.5rem' }}>
                       <strong>Student Evidence:</strong> {selectedSubmission.notesOrEvidence}

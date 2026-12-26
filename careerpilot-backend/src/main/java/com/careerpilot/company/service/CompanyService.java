@@ -66,6 +66,14 @@ public class CompanyService {
                                         .requirementType(req.getRequirementType())
                                         .importance(req.getImportance())
                                         .source(req.getSource())
+<<<<<<< HEAD
+=======
+                                        .sourceType(req.getSourceType())
+                                        .sourceReference(req.getSourceReference())
+                                        .reviewStatus(req.getReviewStatus())
+                                        .reviewedByName(req.getReviewedByName())
+                                        .reviewedAt(req.getReviewedAt())
+>>>>>>> divya/main
                                         .build())
                                 .toList())
                         .build())

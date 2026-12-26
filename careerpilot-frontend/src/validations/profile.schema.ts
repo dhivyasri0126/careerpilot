@@ -5,6 +5,13 @@ export const profileSchema = z.object({
     .string()
     .optional()
     .refine((val) => !val || !isNaN(Number(val)), 'Invalid company selected'),
+<<<<<<< HEAD
+=======
+  targetCompanyRoleId: z
+    .string()
+    .optional()
+    .refine((val) => !val || !isNaN(Number(val)), 'Invalid company role selected'),
+>>>>>>> divya/main
   college: z
     .string()
     .trim()

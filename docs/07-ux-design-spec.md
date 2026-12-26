@@ -773,6 +773,7 @@ from the staff sidebar to publish and maintain their own external links;
 Super Admin can manage all links. The resource form must identify the
 provider and require an HTTPS URL.
 
+<<<<<<< HEAD
 ## 20.1 Staff-uploaded study materials
 
 The file-material catalog is distinct from the shared external learning-link catalog.
@@ -786,6 +787,8 @@ ownership-aware management controls. Make the publication result explicit; draft
 materials must not appear in the student catalog. At small widths, filters and
 material actions reflow without relying on hover.
 
+=======
+>>>>>>> divya/main
 ---
 
 # 21. Mock Interview UX

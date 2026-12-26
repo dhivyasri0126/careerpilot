@@ -10,6 +10,10 @@ import {
   BarChart3,
   BookOpen,
   ShieldCheck,
+<<<<<<< HEAD
+=======
+  ClipboardList,
+>>>>>>> divya/main
   LogOut,
   Menu,
   X,
@@ -17,6 +21,12 @@ import {
   Search,
   Bell,
   Sparkles,
+<<<<<<< HEAD
+=======
+  TrendingUp,
+  Mail,
+  Video,
+>>>>>>> divya/main
 } from 'lucide-react';
 
 interface StaffLayoutProps {
@@ -55,6 +65,7 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({
   const navItems = [
     { to: '/staff/dashboard', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
     { to: '/staff/students', label: 'Students', icon: <Users size={18} /> },
+<<<<<<< HEAD
     { to: '/staff/tracking', label: 'LeetCode Monitoring', icon: <Code2 size={18} /> },
     { to: '/staff/notes', label: 'Study Materials', icon: <BookOpen size={18} /> },
     { to: '/staff/assignments/create', label: 'Assign Tasks', icon: <PlusCircle size={18} /> },
@@ -62,10 +73,27 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({
     { to: '/staff/reports', label: 'Reports & Analytics', icon: <BarChart3 size={18} /> },
     ...(isSuperAdmin
       ? [{ to: '/admin', label: 'Admin Panel', icon: <ShieldCheck size={18} /> }]
+=======
+    { to: '/staff/coding-profiles', label: 'Coding Profiles', icon: <Code2 size={18} /> },
+    { to: '/staff/tracking', label: 'LeetCode Monitor', icon: <TrendingUp size={18} /> },
+    { to: '/staff/notes', label: 'Study Materials', icon: <BookOpen size={18} /> },
+    { to: '/staff/assignments/create', label: 'Assign Tasks', icon: <PlusCircle size={18} /> },
+    { to: '/staff/submissions', label: 'Submissions', icon: <FileCheck2 size={18} /> },
+    { to: '/staff/assessments', label: 'Mock Interviews', icon: <Video size={18} /> },
+    { to: '/staff/skill-gap', label: 'Skill Gap', icon: <ClipboardList size={18} /> },
+    { to: '/staff/notifications', label: 'Notifications', icon: <Mail size={18} /> },
+    { to: '/staff/reports', label: 'Reports & Analytics', icon: <BarChart3 size={18} /> },
+    ...(isSuperAdmin
+      ? [
+          { to: '/admin', label: 'Admin Panel', icon: <ShieldCheck size={18} /> },
+          { to: '/admin/company-requirements', label: 'Role Requirements', icon: <ClipboardList size={18} /> },
+        ]
+>>>>>>> divya/main
       : []),
   ];
 
   return (
+<<<<<<< HEAD
     <div
       style={{
         display: 'flex',
@@ -73,6 +101,9 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({
         backgroundColor: 'var(--surface-app-bg, #F4F5FB)',
       }}
     >
+=======
+    <div className="cp-portal-shell">
+>>>>>>> divya/main
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
@@ -87,6 +118,7 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({
         />
       )}
 
+<<<<<<< HEAD
       {/* Deep Indigo Sidebar */}
       <aside
         style={{
@@ -104,6 +136,24 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({
           boxShadow: '4px 0 24px rgba(30, 27, 75, 0.12)',
         }}
         className={sidebarOpen ? '' : 'cp-staff-sidebar-desktop'}
+=======
+      {/* Deep Indigo Fixed Sidebar */}
+      <aside
+        style={{
+          width: '252px',
+          minWidth: '252px',
+          background: 'linear-gradient(180deg, #1E1B4B 0%, #272262 55%, #312E81 100%)',
+          color: '#FFFFFF',
+          position: sidebarOpen ? 'fixed' : 'relative',
+          top: 0,
+          left: 0,
+          bottom: sidebarOpen ? 0 : undefined,
+          height: sidebarOpen ? '100dvh' : '100%',
+          zIndex: sidebarOpen ? 50 : 20,
+          boxShadow: '4px 0 24px rgba(30, 27, 75, 0.12)',
+        }}
+        className={`cp-portal-sidebar ${sidebarOpen ? '' : 'cp-staff-sidebar-desktop'}`}
+>>>>>>> divya/main
       >
         {/* Brand Header */}
         <div
@@ -161,6 +211,7 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({
 
         {/* Navigation Links */}
         <nav
+<<<<<<< HEAD
           style={{
             padding: '1rem 0.75rem',
             flex: 1,
@@ -168,6 +219,14 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({
             flexDirection: 'column',
             gap: '0.25rem',
             overflowY: 'auto',
+=======
+          className="cp-portal-sidebar-nav"
+          style={{
+            padding: '1rem 0.75rem',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.25rem',
+>>>>>>> divya/main
           }}
         >
           {navItems.map((item) => (
@@ -244,6 +303,7 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({
       </aside>
 
       {/* Main Content Wrapper */}
+<<<<<<< HEAD
       <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
         {/* Top Bar */}
         <header
@@ -261,6 +321,11 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({
             zIndex: 15,
           }}
         >
+=======
+      <div className="cp-portal-main-column">
+        {/* Fixed Top Bar */}
+        <header className="cp-portal-header">
+>>>>>>> divya/main
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: 1, maxWidth: '420px' }}>
             <button
               onClick={() => setSidebarOpen(true)}
@@ -309,8 +374,14 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem' }}>
             <button
+<<<<<<< HEAD
               onClick={() => navigate('/staff/submissions')}
               title="Pending Submissions"
+=======
+              onClick={() => navigate('/staff/notifications')}
+              title="Notifications"
+              aria-label="View notifications"
+>>>>>>> divya/main
               style={{
                 width: '38px',
                 height: '38px',
@@ -367,7 +438,11 @@ export const StaffLayout: React.FC<StaffLayoutProps> = ({
           </div>
         </header>
 
+<<<<<<< HEAD
         <main style={{ flex: 1, padding: 'clamp(1rem, 2vw, 1.75rem)' }}>
+=======
+        <main className="cp-portal-scroll">
+>>>>>>> divya/main
           {children}
         </main>
       </div>

@@ -3,6 +3,10 @@ import axios from 'axios';
 import { useParams, Link } from 'react-router-dom';
 import { apiClient } from '../api/client';
 import type { StaffStudentSummary, LeetCodeProgressSnapshot } from '../types/staff';
+<<<<<<< HEAD
+=======
+import type { CodingProfile } from '../types/advanced';
+>>>>>>> divya/main
 import { StaffLayout } from '../components/StaffLayout';
 import {
   ArrowLeft,
@@ -10,12 +14,21 @@ import {
   CheckCircle2,
   Plus,
   X,
+<<<<<<< HEAD
+=======
+  FileDown,
+  Code2,
+>>>>>>> divya/main
 } from 'lucide-react';
 
 export const StudentDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const [student, setStudent] = useState<StaffStudentSummary | null>(null);
   const [snapshots, setSnapshots] = useState<LeetCodeProgressSnapshot[]>([]);
+<<<<<<< HEAD
+=======
+  const [codingProfiles, setCodingProfiles] = useState<CodingProfile[]>([]);
+>>>>>>> divya/main
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [snapshotError, setSnapshotError] = useState<string | null>(null);
@@ -40,9 +53,16 @@ export const StudentDetail: React.FC = () => {
     if (!id) return;
     try {
       setLoading(true);
+<<<<<<< HEAD
       const [detailResult, snapshotsResult] = await Promise.allSettled([
         apiClient.get<StaffStudentSummary>(`/staff/students/${id}`),
         apiClient.get<LeetCodeProgressSnapshot[]>(`/staff/students/${id}/snapshots`),
+=======
+      const [detailResult, snapshotsResult, profilesResult] = await Promise.allSettled([
+        apiClient.get<StaffStudentSummary>(`/staff/students/${id}`),
+        apiClient.get<LeetCodeProgressSnapshot[]>(`/staff/students/${id}/snapshots`),
+        apiClient.get<CodingProfile[]>(`/staff/coding-profiles/students/${id}`),
+>>>>>>> divya/main
       ]);
       if (detailResult.status === 'rejected') {
         throw detailResult.reason;
@@ -57,6 +77,14 @@ export const StudentDetail: React.FC = () => {
         setSnapshots([]);
         setSnapshotError('Progress history could not be loaded. Student details are still available; retry the page to try again.');
       }
+<<<<<<< HEAD
+=======
+      if (profilesResult.status === 'fulfilled') {
+        setCodingProfiles(profilesResult.value.data);
+      } else {
+        setCodingProfiles([]);
+      }
+>>>>>>> divya/main
 
       if (detail) {
         setEasySolved(detail.easySolved || 0);
@@ -194,7 +222,71 @@ export const StudentDetail: React.FC = () => {
                 </div>
               </div>
 
+<<<<<<< HEAD
               <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+=======
+              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                <button
+                  onClick={async () => {
+                    if (!id) return;
+                    const res = await apiClient.get(`/staff/reports/students/${id}/export-pdf`, { responseType: 'blob' });
+                    const url = window.URL.createObjectURL(new Blob([res.data]));
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `student-${id}-report.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    window.URL.revokeObjectURL(url);
+                  }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    padding: '0.5rem 0.9rem',
+                    backgroundColor: '#EEF2FF',
+                    border: '1px solid #C7D2FE',
+                    borderRadius: 'var(--radius-md, 6px)',
+                    fontSize: '0.8125rem',
+                    fontWeight: 600,
+                    color: '#4338CA',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <FileDown size={15} />
+                  <span>PDF Report</span>
+                </button>
+                <button
+                  onClick={async () => {
+                    if (!id) return;
+                    const res = await apiClient.get(`/staff/reports/students/${id}/export-excel`, { responseType: 'blob' });
+                    const url = window.URL.createObjectURL(new Blob([res.data]));
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `student-${id}-report.xlsx`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    window.URL.revokeObjectURL(url);
+                  }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    padding: '0.5rem 0.9rem',
+                    backgroundColor: '#ECFDF5',
+                    border: '1px solid #A7F3D0',
+                    borderRadius: 'var(--radius-md, 6px)',
+                    fontSize: '0.8125rem',
+                    fontWeight: 600,
+                    color: '#047857',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <FileDown size={15} />
+                  <span>Excel Report</span>
+                </button>
+>>>>>>> divya/main
                 <button
                   onClick={() => setVerifyModalOpen(true)}
                   style={{
@@ -237,6 +329,46 @@ export const StudentDetail: React.FC = () => {
               </div>
             </div>
 
+<<<<<<< HEAD
+=======
+            {/* Multi-Platform Coding Profiles Summary */}
+            {codingProfiles.length > 0 && (
+              <div style={{ marginBottom: '1.5rem' }}>
+                <h2 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#1E1B4B', margin: '0 0 0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <Code2 size={16} color="#5B4FE9" /> Linked Coding Profiles
+                </h2>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.75rem' }}>
+                  {codingProfiles.map((cp) => (
+                    <div
+                      key={cp.id}
+                      style={{
+                        backgroundColor: '#FFFFFF',
+                        border: '1px solid #E5E7EB',
+                        borderRadius: '8px',
+                        padding: '0.95rem 1rem',
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
+                        <strong style={{ fontSize: '0.875rem', color: '#0F172A' }}>{cp.platform}</strong>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: cp.status === 'VERIFIED' ? '#047857' : cp.status === 'NEEDS_CORRECTION' ? '#B91C1C' : '#4338CA' }}>
+                          {cp.status}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '0.8125rem', color: '#334155', marginBottom: '0.35rem' }}>
+                        <strong>{cp.totalSolved ?? '—'}</strong> solved ({cp.easySolved ?? '—'}E / {cp.mediumSolved ?? '—'}M / {cp.hardSolved ?? '—'}H)
+                        {cp.contestRating != null && <span> · Rating {cp.contestRating}</span>}
+                        {cp.score != null && <span> · Score {cp.score}</span>}
+                      </div>
+                      <a href={cp.profileUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.75rem', color: '#4F46E5', textDecoration: 'none' }}>
+                        {cp.username || cp.profileUrl} <ExternalLink size={11} />
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+>>>>>>> divya/main
             {/* Profile URL & Verification Status Banner */}
             <div
               style={{

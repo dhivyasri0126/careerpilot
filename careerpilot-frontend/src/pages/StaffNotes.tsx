@@ -3,7 +3,11 @@ import axios from 'axios';
 import { BookOpen, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react';
 import { apiClient } from '../api/client';
 import { StaffLayout } from '../components/StaffLayout';
+<<<<<<< HEAD
 import { StaffStudyMaterialsSection } from '../components/materials/StaffStudyMaterialsSection';
+=======
+import { StaffMaterialsManager } from '../components/StaffMaterialsManager';
+>>>>>>> divya/main
 import { useAuth } from '../context/AuthContext';
 import type {
   LearningCatalog,
@@ -137,7 +141,10 @@ export const StaffNotes: React.FC = () => {
   return (
     <StaffLayout>
       <div style={{ maxWidth: '1120px', margin: '0 auto', color: 'var(--color-neutral-900, #18181B)' }}>
+<<<<<<< HEAD
         <StaffStudyMaterialsSection />
+=======
+>>>>>>> divya/main
         <header style={{ marginBottom: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
             <div
@@ -187,6 +194,11 @@ export const StaffNotes: React.FC = () => {
           </div>
         )}
 
+<<<<<<< HEAD
+=======
+        <StaffMaterialsManager catalog={catalog} onUploaded={() => void loadCatalog()} />
+
+>>>>>>> divya/main
         <form onSubmit={saveResource} style={panelStyle}>
           <h2 id="staff-notes-title" tabIndex={-1} style={{ margin: '0 0 1rem', fontSize: '1.05rem' }}>
             {editingId === null ? 'Publish a resource link' : 'Edit resource link'}

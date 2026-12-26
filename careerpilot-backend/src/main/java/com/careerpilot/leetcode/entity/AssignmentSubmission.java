@@ -25,9 +25,18 @@ public class AssignmentSubmission {
     @JoinColumn(name = "student_assignment_id", nullable = false)
     private StudentAssignment studentAssignment;
 
+<<<<<<< HEAD
     @Column(name = "submission_url", nullable = false, length = 500)
     private String submissionUrl;
 
+=======
+    @Column(name = "submission_url", length = 500)
+    private String submissionUrl;
+
+    @Column(name = "solution_text", columnDefinition = "TEXT")
+    private String solutionText;
+
+>>>>>>> divya/main
     @Column(name = "notes_or_evidence", columnDefinition = "TEXT")
     private String notesOrEvidence;
 
